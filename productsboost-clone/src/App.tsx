@@ -16,7 +16,6 @@ import { PricingPage } from './pages/PricingPage';
 import { SponsorPage } from './pages/SponsorPage';
 import {
   ProductsReviewsPage,
-  GuidesPage,
   LeaderboardPage,
   SearchPage,
   ProductDetailPage,
@@ -32,7 +31,6 @@ import {
 const VALID_STATIC_ROUTES: RoutePath[] = [
   '/',
   '/products',
-  '/guides',
   '/leaderboard',
   '/categories',
   '/search',
@@ -391,8 +389,6 @@ export default function App() {
     switch (route) {
       case '/products':
         return <ProductsReviewsPage products={products} onNavigate={navigate} />;
-      case '/guides':
-        return <GuidesPage />;
       case '/leaderboard':
         return <LeaderboardPage onNavigate={navigate} />;
       case '/categories':

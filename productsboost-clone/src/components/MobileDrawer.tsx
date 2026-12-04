@@ -2,7 +2,6 @@ import React from 'react';
 import {
   Rocket,
   Sparkles,
-  Compass,
   Award,
   LayoutGrid,
   ArrowLeftRight,
@@ -31,7 +30,6 @@ interface MobileDrawerProps {
 const EXPLORE_ITEMS: { label: string; route: RoutePath; icon: LucideIcon }[] = [
   { label: 'Launch weeks', route: '/', icon: Rocket },
   { label: 'Product reviews', route: '/products', icon: Sparkles },
-  { label: 'Guides', route: '/guides', icon: Compass },
   { label: 'Hall of fame', route: '/leaderboard', icon: Award },
   { label: 'Categories', route: '/categories', icon: LayoutGrid },
   { label: 'Alternatives', route: '/alternatives', icon: ArrowLeftRight },

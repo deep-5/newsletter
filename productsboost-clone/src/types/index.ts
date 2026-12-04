@@ -3,7 +3,6 @@ export type ThemeMode = 'light' | 'system' | 'dark';
 export type RoutePath =
   | '/'
   | '/products'
-  | '/guides'
   | '/leaderboard'
   | '/categories'
   | '/search'
@@ -66,17 +65,6 @@ export interface WeekInfo {
   launchedCount: number;
   upvotesCount: number;
   sparkline: number[];
-}
-
-export interface GuideArticle {
-  id: string;
-  slug: string;
-  title: string;
-  excerpt: string;
-  readTime: string;
-  category: string;
-  updatedAt: string;
-  bullets: string[];
 }
 
 export interface WinnerArchiveWeek {

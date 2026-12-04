@@ -3,7 +3,6 @@ import {
   ArrowUpRight,
   Search,
   Trophy,
-  BookOpen,
   CheckCircle2,
   Share2,
   Check,
@@ -16,7 +15,6 @@ import {
 } from 'lucide-react';
 import { LaunchProduct, RoutePath } from '../types';
 import {
-  GUIDES_DATA,
   HALL_OF_FAME_WEEKS,
   PRODUCT_CATEGORIES,
 } from '../data/mockData';
@@ -214,83 +212,6 @@ export const ProductsReviewsPage: React.FC<{
             </button>
           </div>
         )}
-      </div>
-    </div>
-  );
-};
-
-/* ========================= 2. GUIDES (/guides) ========================= */
-export const GuidesPage: React.FC = () => {
-  const [selectedGuideId, setSelectedGuideId] = useState<string | null>(null);
-  const activeGuide = GUIDES_DATA.find((g) => g.id === selectedGuideId);
-
-  if (activeGuide) {
-    return (
-      <div className="px-4 sm:px-6 py-7 space-y-5 max-w-2xl">
-        <button
-          type="button"
-          onClick={() => setSelectedGuideId(null)}
-          className="inline-flex items-center gap-1.5 text-[12.5px] text-muted hover:text-ink"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" /> All guides
-        </button>
-        <div className="space-y-2">
-          <span className="rounded-full bg-sunk border border-line px-2.5 py-0.5 text-[11px] font-medium text-muted">
-            {activeGuide.category} · {activeGuide.readTime}
-          </span>
-          <h1 className="text-[24px] font-bold tracking-tight text-ink leading-snug">
-            {activeGuide.title}
-          </h1>
-          <p className="text-[13.5px] text-muted leading-relaxed">{activeGuide.excerpt}</p>
-        </div>
-        <div className="rounded-2xl border border-line bg-surface p-5 space-y-3">
-          <h2 className="text-[14px] font-semibold text-ink">Key checklist</h2>
-          <ul className="space-y-2.5 text-[13px] text-ink-soft">
-            {activeGuide.bullets.map((b) => (
-              <li key={b} className="flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-[#11704b] shrink-0 mt-0.5" />
-                <span>{b}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="px-4 sm:px-6 py-7 space-y-6">
-      <div>
-        <h1 className="text-[22px] font-bold tracking-tight text-ink">
-          Make better product decisions
-        </h1>
-        <p className="text-[13px] text-muted mt-1">
-          Practical guides on vetting new software tools, checking legitimacy, and picking alternatives.
-        </p>
-      </div>
-
-      <div className="space-y-3">
-        {GUIDES_DATA.map((guide) => (
-          <div
-            key={guide.id}
-            onClick={() => setSelectedGuideId(guide.id)}
-            className="row-card p-5 cursor-pointer flex items-start justify-between gap-4"
-          >
-            <div className="space-y-1.5">
-              <div className="flex items-center gap-2 text-[11px] text-muted">
-                <BookOpen className="w-3.5 h-3.5" />
-                <span>{guide.category}</span>
-                <span>·</span>
-                <span>{guide.readTime}</span>
-                <span>·</span>
-                <span>Updated {guide.updatedAt}</span>
-              </div>
-              <h2 className="text-[15.5px] font-semibold text-ink">{guide.title}</h2>
-              <p className="text-[12.5px] text-muted leading-relaxed">{guide.excerpt}</p>
-            </div>
-            <ArrowUpRight className="w-4 h-4 text-muted shrink-0 mt-1" />
-          </div>
-        ))}
       </div>
     </div>
   );

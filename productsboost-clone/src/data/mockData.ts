@@ -1,4 +1,4 @@
-import { GuideArticle, LaunchProduct, WeekInfo, WinnerArchiveWeek } from '../types';
+import { LaunchProduct, WeekInfo, WinnerArchiveWeek } from '../types';
 import { REAL_CATEGORIES, REAL_TOOLS_DATA, TOTAL_ALTERN_COUNT } from './realToolsData';
 
 export const PRODUCT_CATEGORIES = REAL_CATEGORIES;
@@ -157,52 +157,3 @@ export const WEEKS_DATA: WeekInfo[] = [
 export const PRODUCTS_DATA: LaunchProduct[] = REAL_TOOLS_DATA;
 
 export const HALL_OF_FAME_WEEKS: WinnerArchiveWeek[] = [];
-
-export const GUIDES_DATA: GuideArticle[] = [
-  {
-    id: 'g-1',
-    slug: 'check-website-legitimate',
-    title: 'How to Check if a Website Is Legitimate Before Signing Up',
-    excerpt:
-      'A practical 5-minute checklist for evaluating new SaaS tools, indie AI apps, and software domains before entering card details.',
-    readTime: '4 min read',
-    category: 'Safety & Trust',
-    updatedAt: 'Nov 2026',
-    bullets: [
-      'Inspect domain age, SSL certificate issuer, and public WHOIS/company footprint.',
-      'Look for real maker profiles on X, GitHub, or launch directories like AIRABoost.',
-      'Verify refund policy, cancellation paths, and transparent pricing tables.',
-      'Check if payment processing runs through verified processors like Stripe or Paddle.',
-    ],
-  },
-  {
-    id: 'g-2',
-    slug: 'compare-software-alternatives',
-    title: 'How to Compare Software Alternatives Without Falling for Affiliate Hype',
-    excerpt:
-      'Learn how to cut through SEO listicles and benchmark indie SaaS alternatives on total cost, export freedom, and uptime.',
-    readTime: '6 min read',
-    category: 'Software Buying',
-    updatedAt: 'Nov 2026',
-    bullets: [
-      'Test data import and CSV/JSON export before committing your team workflow.',
-      'Compare one-time vs subscription pricing over a 24-month window.',
-      'Review recent shipping velocity and changelog entries rather than static landing pages.',
-    ],
-  },
-  {
-    id: 'g-3',
-    slug: 'evaluate-new-ai-tools',
-    title: 'How to Discover and Evaluate New AI Tools Launched by Indie Makers',
-    excerpt:
-      'Why weekly indie launch boards uncover sharper vertical workflows faster than crowded enterprise marketplaces.',
-    readTime: '5 min read',
-    category: 'AI Discovery',
-    updatedAt: 'Dec 2026',
-    bullets: [
-      'Look for clear latency, privacy guarantees, and BYOK (Bring Your Own Key) options.',
-      'Separate thin API wrappers from tools solving real file, OS, or workflow friction.',
-      'Follow weekly top-ranked builders to spot category breakout tools early.',
-    ],
-  },
-];
