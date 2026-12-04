@@ -5,6 +5,7 @@ export type RoutePath =
   | '/products'
   | '/guides'
   | '/leaderboard'
+  | '/categories'
   | '/search'
   | '/alternatives'
   | `/alternatives/${string}`

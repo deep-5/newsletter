@@ -34,6 +34,7 @@ const VALID_STATIC_ROUTES: RoutePath[] = [
   '/products',
   '/guides',
   '/leaderboard',
+  '/categories',
   '/search',
   '/alternatives',
   '/pricing',
@@ -394,6 +395,7 @@ export default function App() {
         return <GuidesPage />;
       case '/leaderboard':
         return <LeaderboardPage onNavigate={navigate} />;
+      case '/categories':
       case '/search':
         return <SearchPage products={products} onNavigate={navigate} />;
       case '/pricing':
@@ -557,7 +559,7 @@ export default function App() {
                   })}
                   <button
                     type="button"
-                    onClick={() => navigate('/products')}
+                    onClick={() => navigate('/categories')}
                     className="rounded-full px-3 py-1 text-[11.5px] font-medium border border-dashed border-line-strong text-muted hover:text-ink whitespace-nowrap"
                   >
                     All {PRODUCT_CATEGORIES.length - 1} categories →

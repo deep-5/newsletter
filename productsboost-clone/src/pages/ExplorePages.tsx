@@ -377,33 +377,72 @@ export const LeaderboardPage: React.FC<{ onNavigate: (r: RoutePath) => void }> =
   );
 };
 
-/* ========================= 5. SEARCH PAGE (/search) ========================= */
+/* ========================= 5. CATEGORIES PAGE (/categories, /search) ========================= */
 export const SearchPage: React.FC<{
   products: LaunchProduct[];
   onNavigate: (r: RoutePath) => void;
 }> = ({ products, onNavigate }) => {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('All');
+  const [limit, setLimit] = useState(50);
+
+  const categoryCounts = React.useMemo(() => {
+    const map = new Map<string, number>();
+    for (const p of products) {
+      const cat = p.category || 'Others';
+      map.set(cat, (map.get(cat) || 0) + 1);
+      if (Array.isArray(p.tags)) {
+        for (const t of p.tags) {
+          if (t && t !== cat) {
+            map.set(t, (map.get(t) || 0) + 1);
+          }
+        }
+      }
+    }
+    return map;
+  }, [products]);
+
+  const allCategories = React.useMemo(() => {
+    const dynamicCats = Array.from(categoryCounts.entries())
+      .sort((a, b) => b[1] - a[1])
+      .map(([c]) => c);
+    return Array.from(new Set(['All', ...PRODUCT_CATEGORIES, ...dynamicCats]));
+  }, [categoryCounts]);
+
+  const q = query.trim().toLowerCase();
+
+  const visibleCategories = React.useMemo(() => {
+    if (!q) return allCategories;
+    const matched = allCategories.filter(
+      (c) => c === 'All' || c.toLowerCase().includes(q)
+    );
+    return matched.length > 1 ? matched : allCategories;
+  }, [allCategories, q]);
 
   const filtered = products.filter((p) => {
     const matchesCat =
       category === 'All' || p.category === category || p.tags?.includes(category);
-    const q = query.trim().toLowerCase();
     const matchesQuery =
       !q ||
       p.name.toLowerCase().includes(q) ||
       p.tagline.toLowerCase().includes(q) ||
+      p.category.toLowerCase().includes(q) ||
       p.domain.toLowerCase().includes(q);
     return matchesCat && matchesQuery;
   });
 
   return (
     <div className="px-4 sm:px-6 py-7 space-y-5">
-      <div>
-        <h1 className="text-[22px] font-bold tracking-tight text-ink">Search</h1>
-        <p className="text-[13px] text-muted mt-1">
-          Find any product, AI tool, or SaaS across {products.length.toLocaleString()} listings.
-        </p>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h1 className="text-[22px] font-bold tracking-tight text-ink">Categories</h1>
+          <p className="text-[13px] text-muted mt-1">
+            Browse all {allCategories.length - 1} categories across {products.length.toLocaleString()} live AI tools.
+          </p>
+        </div>
+        <span className="inline-flex items-center rounded-full border border-line bg-sunk px-2.5 py-0.5 text-[11px] font-medium text-muted">
+          {allCategories.length - 1} categories
+        </span>
       </div>
 
       <div className="relative">
@@ -411,31 +450,58 @@ export const SearchPage: React.FC<{
         <input
           type="text"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search by name, tagline, or domain…"
+          onChange={(e) => {
+            setQuery(e.target.value);
+            setLimit(50);
+          }}
+          placeholder="Search categories, tools, taglines, or domains…"
           className="w-full h-11 rounded-xl border border-line bg-surface pl-10 pr-4 text-[13.5px] text-ink focus:outline-none focus:border-ink"
         />
       </div>
 
+      {/* All Categories Grid */}
       <div className="flex flex-wrap gap-1.5">
-        {PRODUCT_CATEGORIES.slice(0, 12).map((c) => (
+        {visibleCategories.map((c) => {
+          const count = c === 'All' ? products.length : categoryCounts.get(c) || 0;
+          if (c !== 'All' && count === 0) return null;
+          return (
+            <button
+              key={c}
+              type="button"
+              onClick={() => {
+                setCategory(c);
+                setLimit(50);
+              }}
+              className={`rounded-full px-3 py-1 text-[11.5px] font-medium border transition-colors ${
+                category === c
+                  ? 'bg-ink text-paper border-ink'
+                  : 'bg-surface border-line text-ink-soft hover:border-line-strong'
+              }`}
+            >
+              {c} <span className="opacity-65 ml-0.5">({count})</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="flex items-center justify-between text-[12px] text-muted pt-1">
+        <span>
+          {category === 'All' ? 'All categories' : category} · {filtered.length}{' '}
+          {filtered.length === 1 ? 'tool' : 'tools'}
+        </span>
+        {category !== 'All' && (
           <button
-            key={c}
             type="button"
-            onClick={() => setCategory(c)}
-            className={`rounded-full px-3 py-1 text-[11.5px] font-medium border ${
-              category === c
-                ? 'bg-ink text-paper border-ink'
-                : 'bg-surface border-line text-ink-soft hover:border-line-strong'
-            }`}
+            onClick={() => setCategory('All')}
+            className="text-[11.5px] font-medium text-ink hover:underline"
           >
-            {c}
+            Clear category
           </button>
-        ))}
+        )}
       </div>
 
       <div className="space-y-2.5">
-        {filtered.slice(0, 50).map((item) => (
+        {filtered.slice(0, limit).map((item) => (
           <div
             key={item.id}
             onClick={() => onNavigate(`/p/${item.slug}`)}
@@ -455,12 +521,29 @@ export const SearchPage: React.FC<{
                 <div className="text-[12px] text-muted truncate">{item.tagline}</div>
               </div>
             </div>
-            <span className="rounded-md bg-sunk border border-line px-2 py-0.5 text-[11px] font-semibold shrink-0">
-              ^ {item.votes}
-            </span>
+            <div className="flex items-center gap-2 shrink-0">
+              <span className="hidden sm:inline rounded-md bg-sunk border border-line px-2 py-0.5 text-[10.5px] text-muted">
+                {item.category}
+              </span>
+              <span className="rounded-md bg-sunk border border-line px-2 py-0.5 text-[11px] font-semibold">
+                ^ {item.votes}
+              </span>
+            </div>
           </div>
         ))}
       </div>
+
+      {filtered.length > limit && (
+        <div className="flex justify-center pt-2">
+          <button
+            type="button"
+            onClick={() => setLimit((l) => l + 50)}
+            className="rounded-full border border-line bg-surface hover:bg-sunk px-5 py-2 text-[12.5px] font-semibold text-ink"
+          >
+            Load more ({filtered.length - limit} remaining)
+          </button>
+        </div>
+      )}
     </div>
   );
 };

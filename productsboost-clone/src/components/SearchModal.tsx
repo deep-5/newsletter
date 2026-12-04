@@ -180,11 +180,11 @@ export const SearchModal: React.FC<SearchModalProps> = ({
             type="button"
             onClick={() => {
               onClose();
-              onNavigate('/search');
+              onNavigate('/categories');
             }}
             className="inline-flex items-center gap-1 font-semibold text-ink hover:underline"
           >
-            <span>Open full search</span>
+            <span>Browse all categories</span>
             <ArrowRight className="w-3 h-3" />
           </button>
         </div>
