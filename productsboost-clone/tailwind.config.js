@@ -1,0 +1,42 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  darkMode: ['selector', '[data-theme="dark"]'],
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Geist', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['Geist', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['Geist Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+      },
+      colors: {
+        paper: 'var(--color-paper)',
+        surface: 'var(--color-surface)',
+        sunk: 'var(--color-sunk)',
+        line: 'var(--color-line)',
+        'line-strong': 'var(--color-line-strong)',
+        dot: 'var(--color-dot)',
+        ink: 'var(--color-ink)',
+        'ink-soft': 'var(--color-ink-soft)',
+        muted: 'var(--color-muted)',
+        faint: 'var(--color-faint)',
+        night: 'var(--color-night)',
+        'night-line': 'var(--color-night-line)',
+        volt: 'var(--color-volt)',
+        'volt-wash': 'var(--color-volt-wash)',
+        'volt-ink': 'var(--color-volt-ink)',
+        ember: 'var(--color-ember)',
+        'ember-wash': 'var(--color-ember-wash)',
+        'ember-text': 'var(--color-ember-text)',
+        gold: 'var(--color-gold)',
+        'gold-wash': 'var(--color-gold-wash)',
+        silver: 'var(--color-silver)',
+        'silver-wash': 'var(--color-silver-wash)',
+        bronze: 'var(--color-bronze)',
+        'bronze-wash': 'var(--color-bronze-wash)',
+        live: 'var(--color-live)',
+      },
+    },
+  },
+  plugins: [],
+};

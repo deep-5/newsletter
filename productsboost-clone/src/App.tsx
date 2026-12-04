@@ -1,0 +1,815 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { Search, X } from 'lucide-react';
+import { BookedAd, LaunchProduct, RoutePath, ThemeMode } from './types';
+import { PRODUCTS_DATA, PRODUCT_CATEGORIES, TOTAL_ALTERN_COUNT, WEEKS_DATA } from './data/mockData';
+import { LeftSidebar } from './components/LeftSidebar';
+import { RightSidebar } from './components/RightSidebar';
+import { TopHeader } from './components/TopHeader';
+import { MobileNav } from './components/MobileNav';
+import { MobileDrawer } from './components/MobileDrawer';
+import { LaunchWeeksStrip } from './components/LaunchWeeksStrip';
+import { StatsTrafficCard } from './components/StatsTrafficCard';
+import { LaunchRowCard } from './components/LaunchRowCard';
+import { FeaturedSpotAd } from './components/FeaturedSpotAd';
+import { SearchModal } from './components/SearchModal';
+import { PricingPage } from './pages/PricingPage';
+import { SponsorPage } from './pages/SponsorPage';
+import {
+  ProductsReviewsPage,
+  GuidesPage,
+  LeaderboardPage,
+  SearchPage,
+  ProductDetailPage,
+} from './pages/ExplorePages';
+import { AlternativesPage } from './pages/AlternativesPage';
+import {
+  SubmitPage,
+  DashboardPage,
+  LoginPage,
+  StaticInfoPage,
+} from './pages/WorkspacePages';
+
+const VALID_STATIC_ROUTES: RoutePath[] = [
+  '/',
+  '/products',
+  '/guides',
+  '/leaderboard',
+  '/search',
+  '/alternatives',
+  '/pricing',
+  '/sponsor',
+  '/submit',
+  '/dashboard',
+  '/login',
+  '/about',
+  '/boost-your-product',
+  '/privacy',
+  '/terms',
+  '/cookies',
+  '/refunds',
+  '/contact',
+];
+
+function getInitialRoute(): RoutePath {
+  const path = window.location.pathname as RoutePath;
+  if (
+    VALID_STATIC_ROUTES.includes(path) ||
+    path.startsWith('/p/') ||
+    path.startsWith('/alternatives/')
+  ) {
+    return path;
+  }
+  return '/';
+}
+
+export default function App() {
+  const [route, setRoute] = useState<RoutePath>(getInitialRoute);
+  const [selectedWeek, setSelectedWeek] = useState<number>(49);
+  const [toolsLoaded, setToolsLoaded] = useState(false);
+  const [products, setProducts] = useState<LaunchProduct[]>(() => {
+    let custom: LaunchProduct[] = [];
+    let stats: Record<string, { votes: number; visits: number }> = {};
+    try {
+      const savedCustom = localStorage.getItem('pb_custom_launches');
+      if (savedCustom) custom = JSON.parse(savedCustom);
+    } catch {
+      custom = [];
+    }
+    try {
+      const savedStats = localStorage.getItem('pb_tool_stats');
+      if (savedStats) stats = JSON.parse(savedStats);
+    } catch {
+      stats = {};
+    }
+    const merged = [...custom, ...PRODUCTS_DATA];
+    return merged.map((p) => {
+      const s = stats[p.id];
+      return s ? { ...p, votes: s.votes, visits: s.visits } : p;
+    });
+  });
+  const [votedIds, setVotedIds] = useState<string[]>(() => {
+    try {
+      const saved = localStorage.getItem('pb_votes');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+  const [savedIds, setSavedIds] = useState<string[]>(() => {
+    try {
+      const saved = localStorage.getItem('pb_saved_ids');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+  const [theme, setTheme] = useState<ThemeMode>(() => {
+    try {
+      const saved = localStorage.getItem('pb_theme') as ThemeMode | null;
+      return saved || 'light';
+    } catch {
+      return 'light';
+    }
+  });
+  const [userEmail, setUserEmail] = useState<string | null>(() => {
+    try {
+      return localStorage.getItem('pb_user');
+    } catch {
+      return null;
+    }
+  });
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(30);
+  const [selectedBoardCategory, setSelectedBoardCategory] = useState('All');
+  const [pricingFilter, setPricingFilter] = useState<'All' | 'Freemium' | 'Saved'>('All');
+  const [sortMode, setSortMode] = useState<'default' | 'votes' | 'az'>('default');
+  const [boardQuery, setBoardQuery] = useState('');
+  const [bookedAds, setBookedAds] = useState<BookedAd[]>(() => {
+    const defaultSpot1: BookedAd = {
+      id: 'default-airaboost-spotlight',
+      spot: 'sidebar',
+      brandName: 'AIRABoost Spotlight',
+      headline: 'Reach founders, developers, and makers exploring curated AI tools every week.',
+      url: '/sponsor',
+      ctaText: 'Sponsor this spot',
+      weekLabel: 'Week 49 · Nov 30 – Dec 6',
+    };
+    try {
+      const saved = localStorage.getItem('pb_ads_v3');
+      return saved ? JSON.parse(saved) : [defaultSpot1];
+    } catch {
+      return [defaultSpot1];
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('pb_ads_v3', JSON.stringify(bookedAds));
+    } catch {
+      // ignore storage error
+    }
+  }, [bookedAds]);
+
+  // Load full 3,374 verified Altern.ai tools dataset cleanly in background
+  useEffect(() => {
+    let active = true;
+    fetch('/data/altern_tools.json')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((fullList: LaunchProduct[] | null) => {
+        if (!active) return;
+        setToolsLoaded(true);
+        if (!Array.isArray(fullList) || fullList.length === 0) return;
+        let savedStats: Record<string, { votes: number; visits: number }> = {};
+        try {
+          const raw = localStorage.getItem('pb_tool_stats');
+          if (raw) savedStats = JSON.parse(raw);
+        } catch {
+          savedStats = {};
+        }
+        setProducts((prev) => {
+          const custom = prev.filter((p) => p.id.startsWith('custom-'));
+          const prevMap = new Map(prev.map((p) => [p.id, p]));
+          const merged = fullList.map((item) => {
+            const existing = prevMap.get(item.id);
+            const persisted = savedStats[item.id];
+            if (existing) {
+              return { ...item, votes: existing.votes, visits: existing.visits };
+            }
+            if (persisted) {
+              return { ...item, votes: persisted.votes, visits: persisted.visits };
+            }
+            return item;
+          });
+          return [...custom, ...merged];
+        });
+      })
+      .catch(() => {
+        if (active) setToolsLoaded(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Sync theme attribute on documentElement
+  useEffect(() => {
+    localStorage.setItem('pb_theme', theme);
+    const apply = (dark: boolean) => {
+      if (dark) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+    };
+
+    if (theme === 'dark') {
+      apply(true);
+    } else if (theme === 'light') {
+      apply(false);
+    } else {
+      const mq = window.matchMedia('(prefers-color-scheme: dark)');
+      apply(mq.matches);
+      const handler = (e: MediaQueryListEvent) => apply(e.matches);
+      mq.addEventListener('change', handler);
+      return () => mq.removeEventListener('change', handler);
+    }
+  }, [theme]);
+
+  // Sync browser back/forward history
+  useEffect(() => {
+    const onPopState = () => setRoute(getInitialRoute());
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  // Global Ctrl+K / Cmd+K search shortcut & Esc handler
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((v) => !v);
+      } else if (e.key === 'Escape') {
+        setSearchOpen(false);
+        setDrawerOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  useEffect(() => {
+    localStorage.setItem('pb_votes', JSON.stringify(votedIds));
+  }, [votedIds]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('pb_saved_ids', JSON.stringify(savedIds));
+    } catch {
+      // ignore storage failure
+    }
+  }, [savedIds]);
+
+  const navigate = (nextRoute: RoutePath) => {
+    setRoute(nextRoute);
+    if (window.location.pathname !== nextRoute) {
+      window.history.pushState({}, '', nextRoute);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const saveToolStat = (id: string, votes: number, visits: number) => {
+    try {
+      const raw = localStorage.getItem('pb_tool_stats');
+      const stats = raw ? JSON.parse(raw) : {};
+      stats[id] = { votes, visits };
+      localStorage.setItem('pb_tool_stats', JSON.stringify(stats));
+    } catch {
+      // ignore storage failure
+    }
+  };
+
+  const handleToggleVote = (id: string) => {
+    const alreadyVoted = votedIds.includes(id);
+    setVotedIds((prev) =>
+      alreadyVoted ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+    setProducts((prev) =>
+      prev.map((p) => {
+        if (p.id !== id) return p;
+        const nextVotes = Math.max(0, p.votes + (alreadyVoted ? -1 : 1));
+        saveToolStat(id, nextVotes, p.visits);
+        return { ...p, votes: nextVotes };
+      })
+    );
+  };
+
+  const handleTrackVisit = (id: string) => {
+    setProducts((prev) =>
+      prev.map((p) => {
+        if (p.id !== id) return p;
+        const nextVisits = p.visits + 1;
+        saveToolStat(id, p.votes, nextVisits);
+        return { ...p, visits: nextVisits };
+      })
+    );
+  };
+
+  const handleAddLaunch = (newProduct: LaunchProduct) => {
+    setProducts((prev) => {
+      const next = [newProduct, ...prev];
+      try {
+        const custom = next.filter((p) => p.id.startsWith('custom-'));
+        localStorage.setItem('pb_custom_launches', JSON.stringify(custom));
+      } catch {
+        // ignore storage failure
+      }
+      return next;
+    });
+    setSelectedWeek(49);
+  };
+
+  const handleToggleSave = (id: string) => {
+    setSavedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  const activeWeekInfo =
+    WEEKS_DATA.find((w) => w.week === selectedWeek) || WEEKS_DATA[8];
+
+  const weekProducts = useMemo(() => {
+    const matches = products.filter((p) => p.week === selectedWeek);
+    // Keep same order by votes descending, boosted priority among ties
+    return [...matches].sort((a, b) => {
+      if (b.votes !== a.votes) return b.votes - a.votes;
+      if (Boolean(b.boosted) !== Boolean(a.boosted)) return b.boosted ? 1 : -1;
+      return 0;
+    });
+  }, [products, selectedWeek]);
+
+  const weekTotalVotes = useMemo(
+    () => weekProducts.reduce((sum, p) => sum + p.votes, 0),
+    [weekProducts]
+  );
+
+  const weekTotalVisits = useMemo(
+    () => weekProducts.reduce((sum, p) => sum + p.visits, 0),
+    [weekProducts]
+  );
+
+  const detailSlug = route.startsWith('/p/') ? route.slice(3) : null;
+  const detailProduct = detailSlug
+    ? products.find((p) => p.slug === detailSlug) || null
+    : null;
+
+  const renderCenterContent = () => {
+    if (detailSlug) {
+      if (!detailProduct) {
+        return (
+          <div className="px-4 sm:px-6 py-10 max-w-2xl">
+            <div className="rounded-2xl dot-border bg-surface p-8 text-center space-y-3">
+              {!toolsLoaded ? (
+                <p className="text-[13px] text-muted">Loading product details...</p>
+              ) : (
+                <>
+                  <h1 className="text-[18px] font-bold text-ink">Product not found</h1>
+                  <p className="text-[13px] text-muted">
+                    No product matched &ldquo;{detailSlug}&rdquo;.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/')}
+                    className="rounded-lg bg-ink text-paper px-4 py-2 text-[12.5px] font-semibold"
+                  >
+                    Back to Launch weeks
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
+        );
+      }
+      return (
+        <ProductDetailPage
+          product={detailProduct}
+          hasVoted={votedIds.includes(detailProduct.id)}
+          isSaved={savedIds.includes(detailProduct.id)}
+          onToggleVote={handleToggleVote}
+          onToggleSave={handleToggleSave}
+          onTrackVisit={handleTrackVisit}
+          onNavigate={navigate}
+        />
+      );
+    }
+
+    if (route === '/alternatives' || route.startsWith('/alternatives/')) {
+      return <AlternativesPage currentRoute={route} onNavigate={navigate} />;
+    }
+
+    switch (route) {
+      case '/products':
+        return <ProductsReviewsPage products={products} onNavigate={navigate} />;
+      case '/guides':
+        return <GuidesPage />;
+      case '/leaderboard':
+        return <LeaderboardPage onNavigate={navigate} />;
+      case '/search':
+        return <SearchPage products={products} onNavigate={navigate} />;
+      case '/pricing':
+        return <PricingPage onNavigate={navigate} />;
+      case '/sponsor':
+        return (
+          <SponsorPage
+            onNavigate={navigate}
+            onBookAd={(ad) => setBookedAds((prev) => [ad, ...prev])}
+          />
+        );
+      case '/submit':
+        return (
+          <SubmitPage
+            onNavigate={navigate}
+            userEmail={userEmail}
+            onAddLaunch={handleAddLaunch}
+          />
+        );
+      case '/dashboard':
+        return (
+          <DashboardPage
+            products={products}
+            savedIds={savedIds}
+            onToggleSave={handleToggleSave}
+            userEmail={userEmail}
+            onNavigate={navigate}
+          />
+        );
+      case '/login':
+        return (
+          <LoginPage
+            onSignIn={(email) => {
+              setUserEmail(email);
+              localStorage.setItem('pb_user', email);
+            }}
+            onNavigate={navigate}
+          />
+        );
+      case '/about':
+        return (
+          <StaticInfoPage
+            title="About AIRABoost"
+            subtitle="A weekly launch board built for indie makers and early adopters."
+            body={[
+              'AIRABoost resets every Monday at 00:00 UTC so every new SaaS, AI tool, and side project gets seven full days of fair visibility.',
+              'Unlike noisy daily feeds dominated by VC launches, indie makers can launch free or Boost once for $4.99 with zero subscriptions.',
+            ]}
+            onNavigate={navigate}
+          />
+        );
+      case '/boost-your-product':
+        return <PricingPage onNavigate={navigate} />;
+      case '/privacy':
+      case '/terms':
+      case '/cookies':
+      case '/refunds':
+      case '/contact':
+        return (
+          <StaticInfoPage
+            title={route.slice(1).charAt(0).toUpperCase() + route.slice(2)}
+            subtitle="AIRABoost Legal & Support Information"
+            body={[
+              'AIRABoost collects only minimal operational analytics and account details needed to run weekly launch leaderboards and sponsorship bookings.',
+              'All featured listings and weekly ad slots are one-time purchases processed securely via Stripe. For support or refund inquiries, reach out to support@airaboost.com.',
+            ]}
+            onNavigate={navigate}
+          />
+        );
+      case '/':
+      default:
+        return (
+          <>
+            <LaunchWeeksStrip
+              selectedWeek={selectedWeek}
+              onSelectWeek={setSelectedWeek}
+            />
+
+            <div className="px-3 sm:px-5 pt-5 pb-10 space-y-5">
+              {/* Main Search Bar (moved from left sidebar to above Product launches this week) */}
+              <div className="relative flex items-center">
+                <Search className="pointer-events-none w-4 h-4 text-muted absolute left-3.5" />
+                <input
+                  type="text"
+                  value={boardQuery}
+                  onChange={(e) => {
+                    setBoardQuery(e.target.value);
+                    setVisibleCount(30);
+                  }}
+                  placeholder={`Search ${Math.max(products.length, TOTAL_ALTERN_COUNT).toLocaleString()} AI tools, categories, or domains…`}
+                  className="w-full h-11 rounded-xl border border-line bg-surface pl-10 pr-24 text-[13.5px] text-ink placeholder:text-faint focus:border-line-strong focus:outline-none shadow-2xs"
+                />
+                <div className="absolute right-2.5 flex items-center gap-1.5">
+                  {boardQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setBoardQuery('')}
+                      aria-label="Clear search"
+                      className="p-1 rounded-md text-muted hover:text-ink hover:bg-sunk"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setSearchOpen(true)}
+                    title="Open full quick search"
+                    className="rounded-md bg-sunk border border-line px-2 py-0.5 text-[10.5px] font-mono font-medium text-muted hover:text-ink transition-colors"
+                  >
+                    Ctrl K
+                  </button>
+                </div>
+              </div>
+
+              {/* Page Header Banner */}
+              <div>
+                <h1 className="text-[17px] font-semibold tracking-tight text-ink">
+                  Product launches this week
+                </h1>
+                <p className="mt-0.5 text-[12.5px] text-muted leading-relaxed">
+                  AIRABoost is a weekly launch board for indie makers. New SaaS, AI tools and side projects, ranked by upvotes from Monday to Sunday.
+                </p>
+              </div>
+
+              {/* Stats Summary Card */}
+              <StatsTrafficCard
+                weekInfo={activeWeekInfo}
+                totalVotes={weekTotalVotes}
+                totalProducts={Math.max(weekProducts.length, selectedWeek === 49 ? TOTAL_ALTERN_COUNT : 0)}
+                totalVisits={weekTotalVisits}
+                totalCategories={PRODUCT_CATEGORIES.length - 1}
+              />
+
+              {/* Category quick filter */}
+              {weekProducts.length > 0 && (
+                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+                  {Array.from(
+                    new Set([
+                      ...PRODUCT_CATEGORIES.slice(0, 14),
+                      ...(selectedBoardCategory !== 'All' ? [selectedBoardCategory] : []),
+                    ])
+                  ).map((cat) => {
+                    const active = selectedBoardCategory === cat;
+                    return (
+                      <button
+                        key={cat}
+                        type="button"
+                        onClick={() => {
+                          setSelectedBoardCategory(cat);
+                          setVisibleCount(30);
+                        }}
+                        className={`rounded-full px-3 py-1 text-[11.5px] font-medium border whitespace-nowrap transition-colors ${
+                          active
+                            ? 'bg-ink text-paper border-ink'
+                            : 'bg-surface border-line text-ink-soft hover:border-line-strong hover:text-ink'
+                        }`}
+                      >
+                        {cat}
+                      </button>
+                    );
+                  })}
+                  <button
+                    type="button"
+                    onClick={() => navigate('/products')}
+                    className="rounded-full px-3 py-1 text-[11.5px] font-medium border border-dashed border-line-strong text-muted hover:text-ink whitespace-nowrap"
+                  >
+                    All {PRODUCT_CATEGORIES.length - 1} categories →
+                  </button>
+                </div>
+              )}
+
+              {/* Filter & Sort Bar */}
+              {weekProducts.length > 0 && (
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {[
+                      { id: 'All' as const, label: 'All tools' },
+                      { id: 'Freemium' as const, label: 'Freemium' },
+                      { id: 'Saved' as const, label: `Saved (${savedIds.length})` },
+                    ].map((tier) => (
+                      <button
+                        key={tier.id}
+                        type="button"
+                        onClick={() => {
+                          setPricingFilter(tier.id);
+                          setVisibleCount(30);
+                        }}
+                        className={`rounded-lg px-2.5 py-1 text-[11.5px] font-medium border transition-colors ${
+                          pricingFilter === tier.id
+                            ? 'bg-ink text-paper border-ink'
+                            : 'bg-surface border-line text-ink-soft hover:border-line-strong'
+                        }`}
+                      >
+                        {tier.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <select
+                    aria-label="Sort week products"
+                    value={sortMode}
+                    onChange={(e) =>
+                      setSortMode(e.target.value as 'default' | 'votes' | 'az')
+                    }
+                    className="rounded-lg border border-line bg-surface px-2.5 py-1 text-[11.5px] font-medium text-ink focus:outline-none"
+                  >
+                    <option value="default">Sort: Featured</option>
+                    <option value="votes">Sort: Most upvoted</option>
+                    <option value="az">Sort: A – Z</option>
+                  </select>
+                </div>
+              )}
+
+              {/* Product Launch Feed with Inline Featured Ad after Rank #3 */}
+              {weekProducts.length > 0 ? (
+                (() => {
+                  const q = boardQuery.trim().toLowerCase();
+                  const searchedList = q
+                    ? weekProducts.filter(
+                        (p) =>
+                          p.name.toLowerCase().includes(q) ||
+                          p.tagline.toLowerCase().includes(q) ||
+                          p.category.toLowerCase().includes(q) ||
+                          p.domain.toLowerCase().includes(q)
+                      )
+                    : weekProducts;
+                  const categoryList =
+                    selectedBoardCategory === 'All'
+                      ? searchedList
+                      : searchedList.filter(
+                          (p) =>
+                            p.category === selectedBoardCategory ||
+                            p.tags?.includes(selectedBoardCategory)
+                        );
+                  const pricingList =
+                    pricingFilter === 'All'
+                      ? categoryList
+                      : pricingFilter === 'Freemium'
+                        ? categoryList.filter((p) =>
+                            (p.pricing || '').toLowerCase().includes('freemium')
+                          )
+                        : categoryList.filter((p) => savedIds.includes(p.id));
+                  const displayList =
+                    sortMode === 'votes'
+                      ? [...pricingList].sort((a, b) => b.votes - a.votes)
+                      : sortMode === 'az'
+                        ? [...pricingList].sort((a, b) => a.name.localeCompare(b.name))
+                        : pricingList;
+                  const pagedList = displayList.slice(0, visibleCount);
+                  if (displayList.length === 0) {
+                    return (
+                      <div className="rounded-2xl dot-border bg-surface p-8 text-center space-y-2.5">
+                        <div className="text-[14px] font-semibold text-ink">
+                          No tools match this filter
+                        </div>
+                        <p className="text-[12.5px] text-muted">
+                          {pricingFilter === 'Saved'
+                            ? 'Bookmark any tool card first, or reset filters to view all tools.'
+                            : 'Try another keyword, category, or reset active filters.'}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setBoardQuery('');
+                            setSelectedBoardCategory('All');
+                            setPricingFilter('All');
+                            setVisibleCount(30);
+                          }}
+                          className="rounded-lg bg-ink text-paper px-3.5 py-1.5 text-[12px] font-semibold"
+                        >
+                          Reset filters
+                        </button>
+                      </div>
+                    );
+                  }
+                  return (
+                    <div className="space-y-4">
+                      <ol className="space-y-3">
+                        {pagedList.map((product, idx) => {
+                          const rank = idx + 1;
+                          return (
+                            <React.Fragment key={product.id}>
+                              <LaunchRowCard
+                                product={product}
+                                rank={rank}
+                                hasVoted={votedIds.includes(product.id)}
+                                isSaved={savedIds.includes(product.id)}
+                                onToggleVote={handleToggleVote}
+                                onToggleSave={handleToggleSave}
+                                onNavigate={navigate}
+                                onTrackVisit={handleTrackVisit}
+                                onSelectCategory={(cat) => {
+                                  setSelectedBoardCategory(cat);
+                                  setVisibleCount(30);
+                                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                                }}
+                              />
+                              {rank === 3 && (
+                                <FeaturedSpotAd
+                                  onNavigate={navigate}
+                                  activeAd={bookedAds.find((a) => a.spot === 'featured')}
+                                />
+                              )}
+                            </React.Fragment>
+                          );
+                        })}
+                        {pagedList.length < 3 && (
+                          <FeaturedSpotAd
+                            onNavigate={navigate}
+                            activeAd={bookedAds.find((a) => a.spot === 'featured')}
+                          />
+                        )}
+                      </ol>
+
+                      {displayList.length > visibleCount && (
+                        <div className="flex justify-center pt-2">
+                          <button
+                            type="button"
+                            onClick={() => setVisibleCount((c) => c + 30)}
+                            className="rounded-full border border-line bg-surface hover:bg-sunk px-5 py-2.5 text-[12.5px] font-semibold text-ink transition-colors shadow-2xs"
+                          >
+                            Load more tools ({displayList.length - visibleCount} remaining)
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })()
+              ) : (
+                <div className="rounded-2xl dot-border bg-surface p-8 text-center space-y-2">
+                  <div className="text-[14px] font-semibold text-ink">
+                    {activeWeekInfo.status === 'upcoming'
+                      ? `${activeWeekInfo.label} opens soon`
+                      : `No tools listed for ${activeWeekInfo.label} yet`}
+                  </div>
+                  <p className="text-[12.5px] text-muted">
+                    This board is clean and ready for your own tools, or submit a launch now.
+                  </p>
+                  <div className="pt-2 flex items-center justify-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => navigate('/submit')}
+                      className="rounded-lg bg-ink text-paper px-3.5 py-1.5 text-[12px] font-semibold"
+                    >
+                      + Submit launch
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* Mobile embedded right sidebar */}
+              <RightSidebar
+                onNavigate={navigate}
+                embedded
+                sidebarAds={bookedAds.filter((a) => a.spot === 'sidebar')}
+              />
+            </div>
+          </>
+        );
+    }
+  };
+
+  return (
+    <div className="app-bg min-h-dvh pb-16 lg:pb-0 overflow-x-clip">
+      <div className="max-w-[1320px] mx-auto flex min-h-dvh w-full">
+        {/* Column 1: Left Sidebar */}
+        <LeftSidebar
+          currentRoute={route}
+          onNavigate={navigate}
+          onOpenSearch={() => setSearchOpen(true)}
+          theme={theme}
+          onChangeTheme={setTheme}
+        />
+
+        {/* Column 2: Center Main Content */}
+        <main className="flex-1 min-w-0 w-full flex flex-col">
+          <TopHeader
+            onNavigate={navigate}
+            onOpenSearch={() => setSearchOpen(true)}
+            onOpenMenu={() => setDrawerOpen(true)}
+            userEmail={userEmail}
+            onSignOut={() => {
+              setUserEmail(null);
+              localStorage.removeItem('pb_user');
+            }}
+          />
+          <div className="flex-1">{renderCenterContent()}</div>
+        </main>
+
+        {/* Column 3: Right Sidebar */}
+        <RightSidebar
+          onNavigate={navigate}
+          sidebarAds={bookedAds.filter((a) => a.spot === 'sidebar')}
+        />
+      </div>
+
+      {/* Mobile Bottom Nav */}
+      <MobileNav currentRoute={route} onNavigate={navigate} />
+
+      {/* Mobile Full Drawer Menu */}
+      <MobileDrawer
+        open={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        currentRoute={route}
+        onNavigate={navigate}
+        theme={theme}
+        onChangeTheme={setTheme}
+      />
+
+      {/* Quick Search Modal (Ctrl K) */}
+      <SearchModal
+        open={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        products={products}
+        onNavigate={navigate}
+      />
+    </div>
+  );
+}
