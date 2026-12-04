@@ -1,50 +1,23 @@
 import React from 'react';
 
 /**
- * 32x32 original geometric AIRABoost Spark-A mark
+ * Original AIRA lightning logo provided by user
  */
 export const AiraBoostLogo: React.FC<{
   className?: string;
   size?: number;
   darkTile?: boolean;
-}> = ({ className = '', size = 32, darkTile = false }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 32 32"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={className}
+}> = ({ className = '', size = 32 }) => (
+  <div
+    style={{ width: size, height: size }}
+    className={`rounded-[9px] bg-white border border-line overflow-hidden flex items-center justify-center shrink-0 shadow-2xs ${className}`}
   >
-    <defs>
-      <linearGradient id="aira-brand-grad" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#4F46E5" />
-        <stop offset="100%" stopColor="#7C3AED" />
-      </linearGradient>
-    </defs>
-    {!darkTile && (
-      <rect
-        x="0.5"
-        y="0.5"
-        width="31"
-        height="31"
-        rx="9"
-        fill="url(#aira-brand-grad)"
-        stroke="#FFFFFF"
-        strokeOpacity="0.16"
-      />
-    )}
-    {/* Geometric A */}
-    <path
-      d="M14.5 8.5L8.5 23.5H11.6L13 19.8H18.4L19.8 23.5H23L17 8.5H14.5ZM13.9 17.3L15.75 12.2L17.6 17.3H13.9Z"
-      fill="#FFFFFF"
+    <img
+      src="/aira-logo.jpg"
+      alt="AIRABoost logo"
+      className="w-full h-full object-contain"
     />
-    {/* 4-point Spark */}
-    <path
-      d="M24.2 5.5L25 7.7L27.2 8.5L25 9.3L24.2 11.5L23.4 9.3L21.2 8.5L23.4 7.7L24.2 5.5Z"
-      fill="#C4B5FD"
-    />
-  </svg>
+  </div>
 );
 
 /**
