@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   CirclePlus,
   ChevronDown,
@@ -18,9 +18,13 @@ export const SubmitPage: React.FC<{
   onNavigate: (r: RoutePath) => void;
   userEmail: string | null;
   onAddLaunch: (product: LaunchProduct) => void;
-}> = ({ onNavigate, userEmail, onAddLaunch }) => {
+  initialUrl?: string;
+}> = ({ onNavigate, userEmail, onAddLaunch, initialUrl = '' }) => {
   const [name, setName] = useState('');
-  const [url, setUrl] = useState('');
+  const [url, setUrl] = useState(initialUrl);
+  useEffect(() => {
+    if (initialUrl) setUrl(initialUrl);
+  }, [initialUrl]);
   const [tagline, setTagline] = useState('');
   const [category, setCategory] = useState('AI');
   const [boosted, setBoosted] = useState(false);

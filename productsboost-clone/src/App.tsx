@@ -2,12 +2,14 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import { BookedAd, LaunchProduct, RoutePath, ThemeMode } from './types';
 import { PRODUCTS_DATA, PRODUCT_CATEGORIES, TOTAL_ALTERN_COUNT, WEEKS_DATA } from './data/mockData';
+import { TOTAL_PROPRIETARY_COUNT } from './data/openAlternativesData';
 import { LeftSidebar } from './components/LeftSidebar';
 import { RightSidebar } from './components/RightSidebar';
 import { TopHeader } from './components/TopHeader';
 import { MobileNav } from './components/MobileNav';
 import { MobileDrawer } from './components/MobileDrawer';
 import { LaunchWeeksStrip } from './components/LaunchWeeksStrip';
+import { LaunchHeroCard } from './components/LaunchHeroCard';
 import { StatsTrafficCard } from './components/StatsTrafficCard';
 import { LaunchRowCard } from './components/LaunchRowCard';
 import { FeaturedSpotAd } from './components/FeaturedSpotAd';
@@ -124,6 +126,8 @@ export default function App() {
   const [pricingFilter, setPricingFilter] = useState<'All' | 'Freemium' | 'Saved'>('All');
   const [sortMode, setSortMode] = useState<'default' | 'votes' | 'az'>('default');
   const [boardQuery, setBoardQuery] = useState('');
+  const [statsOpen, setStatsOpen] = useState(false);
+  const [prefillSubmitUrl, setPrefillSubmitUrl] = useState('');
   const [bookedAds, setBookedAds] = useState<BookedAd[]>(() => {
     const defaultSpot1: BookedAd = {
       id: 'default-airaboost-spotlight',
@@ -409,6 +413,7 @@ export default function App() {
             onNavigate={navigate}
             userEmail={userEmail}
             onAddLaunch={handleAddLaunch}
+            initialUrl={prefillSubmitUrl}
           />
         );
       case '/dashboard':
@@ -470,8 +475,35 @@ export default function App() {
               onSelectWeek={setSelectedWeek}
             />
 
-            <div className="px-3 sm:px-5 pt-5 pb-10 space-y-5">
-              {/* Main Search Bar (moved from left sidebar to above Product launches this week) */}
+            <div className="px-3 sm:px-5 pt-4 pb-10 space-y-5">
+              {/* Launch Hero Card matching ShipX layout */}
+              <LaunchHeroCard
+                totalProducts={Math.max(
+                  weekProducts.length,
+                  selectedWeek === 49 ? TOTAL_ALTERN_COUNT : 0
+                )}
+                totalCategories={PRODUCT_CATEGORIES.length - 1}
+                totalAlternatives={TOTAL_PROPRIETARY_COUNT}
+                statsOpen={statsOpen}
+                onToggleStats={() => setStatsOpen((v) => !v)}
+                onQuickLaunch={(typedUrl) => {
+                  setPrefillSubmitUrl(typedUrl);
+                  navigate('/submit');
+                }}
+              />
+
+              {/* Expandable Stats Summary Card (toggled via "Open stats" pill) */}
+              {statsOpen && (
+                <StatsTrafficCard
+                  weekInfo={activeWeekInfo}
+                  totalVotes={weekTotalVotes}
+                  totalProducts={Math.max(weekProducts.length, selectedWeek === 49 ? TOTAL_ALTERN_COUNT : 0)}
+                  totalVisits={weekTotalVisits}
+                  totalCategories={PRODUCT_CATEGORIES.length - 1}
+                />
+              )}
+
+              {/* Inline Directory Search Bar */}
               <div className="relative flex items-center">
                 <Search className="pointer-events-none w-4 h-4 text-muted absolute left-3.5" />
                 <input
@@ -505,25 +537,6 @@ export default function App() {
                   </button>
                 </div>
               </div>
-
-              {/* Page Header Banner */}
-              <div>
-                <h1 className="text-[17px] font-semibold tracking-tight text-ink">
-                  Product launches this week
-                </h1>
-                <p className="mt-0.5 text-[12.5px] text-muted leading-relaxed">
-                  AIRABoost is a weekly launch board for indie makers. New SaaS, AI tools and side projects, ranked by upvotes from Monday to Sunday.
-                </p>
-              </div>
-
-              {/* Stats Summary Card */}
-              <StatsTrafficCard
-                weekInfo={activeWeekInfo}
-                totalVotes={weekTotalVotes}
-                totalProducts={Math.max(weekProducts.length, selectedWeek === 49 ? TOTAL_ALTERN_COUNT : 0)}
-                totalVisits={weekTotalVisits}
-                totalCategories={PRODUCT_CATEGORIES.length - 1}
-              />
 
               {/* Category quick filter */}
               {weekProducts.length > 0 && (
@@ -772,6 +785,8 @@ export default function App() {
             onNavigate={navigate}
             onOpenSearch={() => setSearchOpen(true)}
             onOpenMenu={() => setDrawerOpen(true)}
+            theme={theme}
+            onChangeTheme={setTheme}
             userEmail={userEmail}
             onSignOut={() => {
               setUserEmail(null);

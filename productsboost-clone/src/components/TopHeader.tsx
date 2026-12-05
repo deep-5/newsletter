@@ -1,13 +1,24 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { LayoutDashboard, LogOut, Megaphone, Menu, Plus, Search, CirclePlus } from 'lucide-react';
-import { RoutePath } from '../types';
+import {
+  CirclePlus,
+  LayoutDashboard,
+  LogIn,
+  LogOut,
+  Menu,
+  Moon,
+  Plus,
+  Search,
+  Sun,
+} from 'lucide-react';
+import { RoutePath, ThemeMode } from '../types';
 import { AiraBoostLogo } from './Icons';
-import { useWeekTimeLeft } from './Countdown';
 
 interface TopHeaderProps {
   onNavigate: (route: RoutePath) => void;
   onOpenSearch: () => void;
   onOpenMenu?: () => void;
+  theme: ThemeMode;
+  onChangeTheme: (t: ThemeMode) => void;
   userEmail: string | null;
   onSignOut: () => void;
 }
@@ -16,10 +27,11 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
   onNavigate,
   onOpenSearch,
   onOpenMenu,
+  theme,
+  onChangeTheme,
   userEmail,
   onSignOut,
 }) => {
-  const weekTimeLeft = useWeekTimeLeft();
   const [profileOpen, setProfileOpen] = useState(false);
   const profileRef = useRef<HTMLDivElement>(null);
 
@@ -34,11 +46,20 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
   }, [profileOpen]);
 
   const userInitial = userEmail ? userEmail.trim().charAt(0).toUpperCase() || 'U' : '';
+  const isDark =
+    theme === 'dark' ||
+    (theme === 'system' &&
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+  const handleToggleDark = () => {
+    onChangeTheme(isDark ? 'light' : 'dark');
+  };
 
   return (
     <header className="sticky top-0 z-30 h-16 px-3 sm:px-5 flex items-center justify-between gap-3 bg-[var(--color-glass-strong)] backdrop-blur-md border-b border-line">
-      {/* Left: Mobile Menu + Brand + Divider + Live Week Pill */}
-      <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+      {/* Left: Mobile Menu + Brand */}
+      <div className="flex items-center gap-2.5 min-w-0">
         {onOpenMenu && (
           <button
             type="button"
@@ -52,37 +73,21 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
         <button
           type="button"
           onClick={() => onNavigate('/')}
-          className="flex items-center gap-2 group shrink-0"
+          className="flex items-center gap-2.5 group shrink-0"
         >
-          <AiraBoostLogo size={28} />
-          <span className="tracking-[-0.03em] text-[17px] sm:text-[18px] text-ink leading-none">
-            <span className="font-extrabold">aira</span>
-            <span className="font-normal italic">boost</span>
+          <AiraBoostLogo size={30} />
+          <span className="tracking-[-0.03em] text-[18px] text-ink leading-none font-bold">
+            airaboost
           </span>
-        </button>
-
-        <div className="hidden sm:block h-5 w-px bg-line shrink-0" />
-
-        <button
-          type="button"
-          onClick={() => onNavigate('/')}
-          className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-line bg-sunk/70 hover:bg-sunk px-2.5 py-1 text-[12px] text-ink-soft transition-colors whitespace-nowrap"
-        >
-          <span className="relative flex h-1.5 w-1.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-live opacity-75" />
-            <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-live" />
-          </span>
-          <span className="font-semibold text-ink">Week 49</span>
-          <span className="text-muted">· {weekTimeLeft}</span>
         </button>
       </div>
 
-      {/* Right: Mobile Search + Advertise + Avatar/Sign in + Submit launch */}
-      <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+      {/* Right: Mobile Search + Launch Pill + Theme Toggle + Sign in / Profile */}
+      <div className="flex items-center gap-2 shrink-0">
         <button
           type="button"
           onClick={onOpenSearch}
-          className="lg:hidden w-8 h-8 sm:w-9 sm:h-9 rounded-lg border border-line bg-surface flex items-center justify-center text-muted hover:text-ink"
+          className="lg:hidden w-8 h-8 rounded-lg border border-line bg-surface flex items-center justify-center text-muted hover:text-ink"
           aria-label="Search"
         >
           <Search className="w-4 h-4" />
@@ -90,21 +95,22 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
 
         <button
           type="button"
-          onClick={() => onNavigate('/sponsor')}
-          className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface hover:bg-sunk px-2.5 py-1.5 text-[12.5px] font-medium text-ink-soft hover:text-ink transition-colors whitespace-nowrap"
+          onClick={() => onNavigate('/submit')}
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[#0f172a] dark:bg-white text-white dark:text-[#0f172a] pl-2 pr-3.5 py-1.5 text-[12.5px] font-semibold hover:opacity-90 transition-opacity shadow-xs whitespace-nowrap"
         >
-          <Megaphone className="w-3.5 h-3.5 text-muted" />
-          <span>Advertise</span>
+          <span className="w-5 h-5 rounded-full bg-[#a3e635] text-[#0f172a] flex items-center justify-center shrink-0">
+            <Plus className="w-3.5 h-3.5" strokeWidth={2.6} />
+          </span>
+          <span>Launch</span>
         </button>
 
         <button
           type="button"
-          onClick={() => onNavigate('/submit')}
-          className="inline-flex items-center gap-1 sm:gap-1.5 rounded-lg bg-ink text-paper px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-[12px] sm:text-[12.5px] font-semibold hover:opacity-90 transition-opacity shadow-xs whitespace-nowrap"
+          onClick={handleToggleDark}
+          aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+          className="w-9 h-9 rounded-xl border border-line bg-surface hover:bg-sunk flex items-center justify-center text-ink-soft hover:text-ink transition-colors shrink-0"
         >
-          <Plus className="w-3.5 h-3.5" strokeWidth={2.4} />
-          <span className="sm:hidden">Submit</span>
-          <span className="hidden sm:inline">Submit launch</span>
+          {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
         </button>
 
         {userEmail ? (
@@ -168,9 +174,10 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('/login')}
-            className="text-[12.5px] sm:text-[13px] font-medium text-ink-soft hover:text-ink px-1.5 sm:px-2 py-1.5 transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-surface hover:bg-sunk px-3 py-1.5 text-[12.5px] font-medium text-ink transition-colors whitespace-nowrap"
           >
-            Sign in
+            <LogIn className="w-3.5 h-3.5 text-muted" />
+            <span>Sign in</span>
           </button>
         )}
       </div>
