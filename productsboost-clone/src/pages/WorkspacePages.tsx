@@ -65,7 +65,7 @@ export const SubmitPage: React.FC<{
   };
 
   return (
-    <div className="px-4 sm:px-6 py-7 space-y-7 max-w-2xl">
+    <div className="px-4 sm:px-6 py-7 space-y-7 max-w-3xl mx-auto">
       <div>
         <h1 className="text-[24px] font-bold tracking-tight text-ink">Submit your product</h1>
         <p className="text-[13px] text-muted mt-1">
@@ -474,7 +474,7 @@ export const StaticInfoPage: React.FC<{
   body: string[];
   onNavigate: (r: RoutePath) => void;
 }> = ({ title, subtitle, body, onNavigate }) => (
-  <div className="px-4 sm:px-6 py-8 max-w-2xl space-y-5">
+  <div className="px-4 sm:px-6 py-8 max-w-3xl mx-auto space-y-5">
     <div>
       <h1 className="text-[24px] font-bold tracking-tight text-ink">{title}</h1>
       <p className="text-[13px] text-muted mt-1">{subtitle}</p>

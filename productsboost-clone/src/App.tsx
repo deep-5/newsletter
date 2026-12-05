@@ -374,6 +374,9 @@ export default function App() {
       return (
         <ProductDetailPage
           product={detailProduct}
+          allProducts={products}
+          votedIds={votedIds}
+          savedIds={savedIds}
           hasVoted={votedIds.includes(detailProduct.id)}
           isSaved={savedIds.includes(detailProduct.id)}
           onToggleVote={handleToggleVote}

@@ -62,11 +62,16 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
 
   return (
     <aside
-      className={`hidden lg:flex shrink-0 sticky top-0 h-dvh pb-5 pt-3 flex-col gap-4 dot-border-r select-none transition-all duration-200 ${
-        collapsed ? 'w-[68px] px-2.5' : 'w-64 px-4'
+      className={`hidden lg:block shrink-0 dot-border-r select-none transition-all duration-200 ${
+        collapsed ? 'w-[68px]' : 'w-64'
       }`}
     >
-      {/* Top Collapse / Expand Toggle Button */}
+      <div
+        className={`sticky top-0 max-h-dvh pb-5 pt-3 flex flex-col gap-4 overflow-y-auto no-scrollbar ${
+          collapsed ? 'px-2.5' : 'px-4'
+        }`}
+      >
+        {/* Top Collapse / Expand Toggle Button */}
       <div>
         <button
           type="button"
@@ -172,6 +177,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
             })}
           </nav>
         </div>
+      </div>
       </div>
     </aside>
   );

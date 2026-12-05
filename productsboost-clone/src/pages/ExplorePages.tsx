@@ -19,6 +19,7 @@ import {
   PRODUCT_CATEGORIES,
 } from '../data/mockData';
 import { VerifiedBadge, ProductLogoTile, VoteArrowIcon } from '../components/Icons';
+import { LaunchRowCard } from '../components/LaunchRowCard';
 
 /* ========================= 1. HALL OF FAME (/leaderboard) ========================= */
 export const LeaderboardPage: React.FC<{ onNavigate: (r: RoutePath) => void }> = ({
@@ -275,6 +276,9 @@ export const SearchPage: React.FC<{
 /* ========================= 6. PRODUCT DETAIL (/p/[slug]) ========================= */
 export const ProductDetailPage: React.FC<{
   product: LaunchProduct;
+  allProducts?: LaunchProduct[];
+  votedIds?: string[];
+  savedIds?: string[];
   hasVoted: boolean;
   isSaved?: boolean;
   onToggleVote: (id: string) => void;
@@ -283,6 +287,9 @@ export const ProductDetailPage: React.FC<{
   onNavigate: (r: RoutePath) => void;
 }> = ({
   product,
+  allProducts = [],
+  votedIds = [],
+  savedIds = [],
   hasVoted,
   isSaved = false,
   onToggleVote,
@@ -291,6 +298,33 @@ export const ProductDetailPage: React.FC<{
   onNavigate,
 }) => {
   const [copied, setCopied] = useState(false);
+  const [screenshotFailed, setScreenshotFailed] = useState(false);
+
+  React.useEffect(() => {
+    setScreenshotFailed(false);
+  }, [product.id]);
+
+  const similarProducts = React.useMemo(() => {
+    const others = allProducts.filter((p) => p.id !== product.id);
+    const sameCategory = others
+      .filter((p) => p.category === product.category)
+      .sort((a, b) => Number(Boolean(b.boosted)) - Number(Boolean(a.boosted)) || b.votes - a.votes);
+    if (sameCategory.length >= 5) return sameCategory.slice(0, 5);
+
+    const seen = new Set(sameCategory.map((p) => p.id));
+    const productTags = new Set(product.tags || []);
+    const tagMatches = others
+      .filter((p) => !seen.has(p.id) && p.tags?.some((t) => productTags.has(t)))
+      .sort((a, b) => b.votes - a.votes);
+    const combined = [...sameCategory, ...tagMatches];
+    if (combined.length >= 5) return combined.slice(0, 5);
+
+    const combinedIds = new Set(combined.map((p) => p.id));
+    const fallback = others
+      .filter((p) => !combinedIds.has(p.id))
+      .sort((a, b) => b.votes - a.votes);
+    return [...combined, ...fallback].slice(0, 5);
+  }, [allProducts, product.id, product.category, product.tags]);
 
   const handleCopy = () => {
     navigator.clipboard?.writeText(window.location.href).catch(() => {});
@@ -299,11 +333,11 @@ export const ProductDetailPage: React.FC<{
   };
 
   return (
-    <div className="px-4 sm:px-6 py-7 space-y-6 max-w-3xl">
+    <div className="px-3 sm:px-5 py-5 space-y-5">
       <button
         type="button"
         onClick={() => onNavigate('/')}
-        className="inline-flex items-center gap-1.5 text-[12.5px] text-muted hover:text-ink"
+        className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-muted hover:text-ink transition-colors"
       >
         <ArrowLeft className="w-3.5 h-3.5" /> Back to Week {product.week} board
       </button>
@@ -311,7 +345,7 @@ export const ProductDetailPage: React.FC<{
       {/* Main Header Card */}
       <div className={`row-card p-5 sm:p-6 space-y-5 ${product.boosted ? 'is-boosted' : ''}`}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 min-w-0">
             <ProductLogoTile
               name={product.name}
               bg={product.logoBg}
@@ -320,9 +354,9 @@ export const ProductDetailPage: React.FC<{
               domain={product.domain}
               size="lg"
             />
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <h1 className="text-[22px] font-bold text-ink">{product.name}</h1>
+                <h1 className="text-[22px] font-bold text-ink leading-tight">{product.name}</h1>
                 {product.verified && <VerifiedBadge className="w-5 h-5" />}
                 {product.boosted && (
                   <span className="rounded-md border border-[#0367FC]/30 bg-[#ebf3ff] dark:bg-[#0c1e3a] px-2 py-0.5 text-[11px] font-semibold text-[#0367FC] dark:text-[#66a3ff]">
@@ -357,7 +391,7 @@ export const ProductDetailPage: React.FC<{
                 aria-label={isSaved ? 'Remove bookmark' : 'Bookmark tool'}
                 className={`h-[54px] w-[46px] rounded-[10px] border inline-flex items-center justify-center transition-colors ${
                   isSaved
-                    ? 'border-ink bg-sunk text-ink'
+                    ? 'border-[#0367FC] bg-[#ebf3ff] dark:bg-[#0c1e3a] text-[#0367FC] dark:text-[#66a3ff]'
                     : 'border-line bg-surface text-muted hover:text-ink hover:bg-sunk'
                 }`}
               >
@@ -370,7 +404,7 @@ export const ProductDetailPage: React.FC<{
               target="_blank"
               rel={product.boosted ? 'noopener noreferrer' : 'noopener noreferrer nofollow'}
               onClick={() => onTrackVisit(product.id)}
-              className="h-[54px] rounded-[10px] bg-ink text-paper px-4 inline-flex items-center gap-1.5 text-[13px] font-semibold hover:opacity-90"
+              className="h-[54px] rounded-[10px] bg-[#0367FC] hover:bg-[#0255d4] text-white px-4 inline-flex items-center gap-1.5 text-[13px] font-semibold transition-colors shadow-2xs"
             >
               <span>Visit website</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -380,9 +414,13 @@ export const ProductDetailPage: React.FC<{
 
         {/* Metadata bar */}
         <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-line text-[12px] text-muted">
-          <span className="rounded-md bg-sunk border border-line px-2 py-0.5 text-ink-soft font-medium">
+          <button
+            type="button"
+            onClick={() => onNavigate('/categories')}
+            className="rounded-md bg-sunk border border-line px-2 py-0.5 text-ink-soft hover:border-line-strong font-medium transition-colors"
+          >
             {product.category}
-          </span>
+          </button>
           <span className="inline-flex items-center gap-1">
             <Globe className="w-3.5 h-3.5" /> {product.domain}
           </span>
@@ -431,20 +469,21 @@ export const ProductDetailPage: React.FC<{
             onClick={handleCopy}
             className="inline-flex items-center gap-1 rounded-lg border border-line bg-surface hover:bg-sunk px-2.5 py-1 text-[11.5px] font-medium text-ink"
           >
-            {copied ? <Check className="w-3 h-3 text-[#11704b]" /> : <Share2 className="w-3 h-3" />}
+            {copied ? <Check className="w-3 h-3 text-[#0367FC]" /> : <Share2 className="w-3 h-3" />}
             <span>{copied ? 'Copied!' : 'Copy link'}</span>
           </button>
         </div>
       </div>
 
       {/* Product Screenshot Preview */}
-      {product.screenshot && (
+      {product.screenshot && !screenshotFailed && (
         <div className="rounded-2xl border border-line bg-surface overflow-hidden shadow-xs">
           <img
             src={product.screenshot}
             alt={`${product.name} screenshot`}
             loading="lazy"
-            className="w-full max-h-[420px] object-cover object-top"
+            onError={() => setScreenshotFailed(true)}
+            className="w-full max-h-[440px] object-cover object-top bg-sunk"
           />
         </div>
       )}
@@ -454,7 +493,7 @@ export const ProductDetailPage: React.FC<{
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <h2 className="text-[16px] font-semibold text-ink">Overview — What is {product.name}?</h2>
           {product.pricing && (
-            <span className="rounded-full border border-emerald-200 dark:border-emerald-500/30 bg-surface px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+            <span className="rounded-full bg-[#D2F801] px-2.5 py-0.5 text-[11px] font-bold text-[#161616]">
               {product.pricing}
             </span>
           )}
@@ -467,12 +506,14 @@ export const ProductDetailPage: React.FC<{
         {product.tags && product.tags.length > 0 && (
           <div className="pt-2 flex flex-wrap gap-1.5">
             {product.tags.map((t) => (
-              <span
+              <button
                 key={t}
-                className="rounded-md bg-sunk border border-line px-2 py-0.5 text-[11px] font-medium text-ink-soft"
+                type="button"
+                onClick={() => onNavigate('/categories')}
+                className="rounded-md bg-sunk border border-line hover:border-line-strong px-2 py-0.5 text-[11px] font-medium text-ink-soft transition-colors"
               >
                 {t}
-              </span>
+              </button>
             ))}
           </div>
         )}
@@ -482,7 +523,7 @@ export const ProductDetailPage: React.FC<{
             <ul className="space-y-1.5 text-[12.5px] text-ink-soft">
               {product.features.map((f) => (
                 <li key={f} className="flex items-start gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#11704b] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#0367FC] dark:text-[#66a3ff] shrink-0 mt-0.5" />
                   <span>{f}</span>
                 </li>
               ))}
@@ -494,7 +535,7 @@ export const ProductDetailPage: React.FC<{
       {/* Official Domain Info */}
       <div className="rounded-2xl border border-line bg-surface p-5 space-y-2">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="w-4 h-4 text-[#11704b]" />
+          <ShieldCheck className="w-4 h-4 text-[#0367FC] dark:text-[#66a3ff]" />
           <h2 className="text-[16px] font-semibold text-ink">Official Link &amp; Verification</h2>
         </div>
         <p className="text-[13px] text-muted leading-relaxed">
@@ -502,6 +543,44 @@ export const ProductDetailPage: React.FC<{
           <span className="font-mono text-ink">{product.domain}</span>. Always verify pricing and terms directly on the official website before subscribing.
         </p>
       </div>
+
+      {/* Similar Launches */}
+      {similarProducts.length > 0 && (
+        <section aria-label="Similar launches" className="pt-2 space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <h2 className="text-[16px] font-bold tracking-tight text-ink">Similar launches</h2>
+              <p className="text-[12px] text-muted">
+                More tools in {product.category}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('/categories')}
+              className="text-[12px] font-semibold text-[#0367FC] dark:text-[#66a3ff] hover:underline"
+            >
+              Browse categories &gt;
+            </button>
+          </div>
+
+          <ol className="space-y-3">
+            {similarProducts.map((sim, idx) => (
+              <LaunchRowCard
+                key={sim.id}
+                product={sim}
+                rank={idx + 1}
+                hasVoted={votedIds.includes(sim.id)}
+                isSaved={savedIds.includes(sim.id)}
+                onToggleVote={onToggleVote}
+                onToggleSave={onToggleSave}
+                onNavigate={onNavigate}
+                onTrackVisit={onTrackVisit}
+                onSelectCategory={() => onNavigate('/categories')}
+              />
+            ))}
+          </ol>
+        </section>
+      )}
     </div>
   );
 };

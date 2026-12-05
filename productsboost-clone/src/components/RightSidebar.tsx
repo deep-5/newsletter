@@ -34,10 +34,11 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
     <aside
       className={
         embedded
-          ? 'w-full space-y-4 mt-6 lg:hidden'
-          : 'hidden lg:block w-[300px] shrink-0 px-4 pt-3 pb-8 dot-border-l space-y-4 sticky top-0 h-dvh overflow-y-auto no-scrollbar'
+          ? 'w-full mt-6 lg:hidden'
+          : 'hidden lg:block w-[300px] shrink-0 dot-border-l'
       }
     >
+      <div className={embedded ? 'space-y-4' : 'px-4 pt-3 pb-8 space-y-4'}>
       {/* Advertise Top Header */}
       <div className="flex items-center justify-between px-0.5 pt-1">
         <button
@@ -425,6 +426,7 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
         >
           Feature now
         </button>
+      </div>
       </div>
     </aside>
   );
