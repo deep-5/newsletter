@@ -1,5 +1,5 @@
 import React from 'react';
-import { Rocket, Sparkles, ArrowLeftRight, PlusSquare, Radio } from 'lucide-react';
+import { Rocket, LayoutGrid, ArrowLeftRight, PlusSquare, Radio } from 'lucide-react';
 import { RoutePath } from '../types';
 
 interface MobileNavProps {
@@ -10,7 +10,7 @@ interface MobileNavProps {
 export const MobileNav: React.FC<MobileNavProps> = ({ currentRoute, onNavigate }) => {
   const items: { label: string; route: RoutePath; icon: React.ComponentType<{ className?: string }> }[] = [
     { label: 'Weeks', route: '/', icon: Rocket },
-    { label: 'Reviews', route: '/products', icon: Sparkles },
+    { label: 'Categories', route: '/categories', icon: LayoutGrid },
     { label: 'Alternatives', route: '/alternatives', icon: ArrowLeftRight },
     { label: 'Submit', route: '/submit', icon: PlusSquare },
     { label: 'Advertise', route: '/sponsor', icon: Radio },
@@ -33,7 +33,7 @@ export const MobileNav: React.FC<MobileNavProps> = ({ currentRoute, onNavigate }
             type="button"
             onClick={() => onNavigate(item.route)}
             className={`flex flex-col items-center justify-center gap-0.5 text-[10.5px] ${
-              active ? 'text-[#4f46e5] dark:text-[#818cf8] font-semibold' : 'text-muted'
+              active ? 'text-[#0367FC] dark:text-[#66a3ff] font-semibold' : 'text-muted'
             }`}
           >
             <Icon className="w-4 h-4" />

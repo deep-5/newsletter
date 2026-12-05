@@ -83,17 +83,17 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('/sponsor')}
-                className="w-full block rounded-lg overflow-hidden border border-[#4f46e5]/30 bg-gradient-to-br from-[#1e1b4b] via-[#312e81] to-[#4f46e5] relative aspect-video text-left p-4 group"
+                className="w-full block rounded-lg overflow-hidden border border-[#0367FC]/35 bg-gradient-to-br from-[#161616] via-[#04368a] to-[#0367FC] relative aspect-video text-left p-4 group"
               >
                 <div className="flex flex-col justify-between h-full">
-                  <span className="inline-flex self-start items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 text-[9px] font-mono uppercase tracking-wider text-indigo-100">
+                  <span className="inline-flex self-start items-center gap-1 rounded-full bg-[#D2F801] px-2.5 py-0.5 text-[9px] font-mono font-bold uppercase tracking-wider text-[#161616]">
                     SPOTLIGHT AD
                   </span>
                   <div>
                     <div className="text-[13px] font-bold text-white leading-snug">
                       Feature your AI product here
                     </div>
-                    <div className="text-[10.5px] text-indigo-200 mt-0.5">
+                    <div className="text-[10.5px] text-white/80 mt-0.5">
                       Sidebar slot · $9 / week
                     </div>
                   </div>
@@ -140,11 +140,11 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
         );
       })}
 
-      {/* Self-Serve Ad Card: Your ad here */}
+      {/* Self-Serve Ad Card: Your ad here (styled with running ad banner + Book this spot CTA) */}
       <div className="rounded-xl dot-border bg-surface p-3.5 space-y-3">
         <div className="flex items-start gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-sunk border border-line flex items-center justify-center shrink-0">
-            <Megaphone className="w-3.5 h-3.5 text-ink-soft" />
+          <div className="w-8 h-8 rounded-lg bg-[#ebf3ff] dark:bg-[#0c1e3a] border border-[#0367FC]/25 flex items-center justify-center shrink-0">
+            <Megaphone className="w-3.5 h-3.5 text-[#0367FC] dark:text-[#66a3ff]" />
           </div>
           <div>
             <div className="text-[12.5px] font-semibold text-ink leading-tight">
@@ -155,6 +155,26 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
             </div>
           </div>
         </div>
+
+        <button
+          type="button"
+          onClick={() => onNavigate('/sponsor')}
+          className="w-full block rounded-lg overflow-hidden border border-[#0367FC]/35 bg-gradient-to-br from-[#161616] via-[#04368a] to-[#0367FC] relative aspect-video text-left p-4 group"
+        >
+          <div className="flex flex-col justify-between h-full">
+            <span className="inline-flex self-start items-center gap-1 rounded-full bg-[#D2F801] px-2.5 py-0.5 text-[9px] font-mono font-bold uppercase tracking-wider text-[#161616]">
+              YOUR AD HERE
+            </span>
+            <div>
+              <div className="text-[13px] font-bold text-white leading-snug">
+                Promote your product here
+              </div>
+              <div className="text-[10.5px] text-white/80 mt-0.5">
+                All week · $9 / week · Open spot
+              </div>
+            </div>
+          </div>
+        </button>
 
         <p className="text-[11.5px] leading-[1.45] text-muted">
           Seen by makers and early adopters next to every launch, all week. Each brand gets its own card.
@@ -177,11 +197,11 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
                 key={num}
                 type="button"
                 onClick={() => onNavigate('/sponsor')}
-                className="rounded-lg border border-dashed border-line-strong hover:border-ink-soft px-2.5 py-1.5 flex items-center justify-between text-ink transition-colors"
+                className="rounded-lg border border-dashed border-line-strong hover:border-[#0367FC] px-2.5 py-1.5 flex items-center justify-between text-ink transition-colors"
               >
                 <span className="font-medium">Spot {num}</span>
-                <span className="flex items-center gap-1 text-[#11704b] dark:text-[#6fdcae] font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#11704b] dark:bg-[#6fdcae]" />
+                <span className="flex items-center gap-1 text-[#0367FC] dark:text-[#66a3ff] font-medium">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#D2F801] ring-1 ring-[#161616]/25" />
                   Open
                 </span>
               </button>
@@ -196,9 +216,9 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('/sponsor')}
-            className="inline-flex items-center gap-1 rounded-lg bg-ink text-paper px-3 py-1.5 text-[12px] font-semibold hover:opacity-90 transition-opacity"
+            className="inline-flex items-center gap-1 rounded-lg bg-[#0367FC] hover:bg-[#0255d4] text-white px-3 py-1.5 text-[12px] font-semibold transition-colors shadow-2xs"
           >
-            <span>Book a spot</span>
+            <span>Book this spot</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -224,14 +244,14 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
             {/* #1 Top Tool of the week */}
             <div
               onClick={() => onNavigate(`/p/${first.slug}`)}
-              className="rounded-xl border border-[#4f46e5]/30 bg-[#eef2ff]/60 dark:bg-[#1e2246]/60 p-3 cursor-pointer hover:border-[#4f46e5]/60 transition-colors space-y-2.5"
+              className="rounded-xl border border-[#0367FC]/30 bg-[#ebf3ff]/70 dark:bg-[#0c1e3a]/70 p-3 cursor-pointer hover:border-[#0367FC]/60 transition-colors space-y-2.5"
             >
               <div className="flex items-center justify-between text-[10px]">
-                <span className="inline-flex items-center gap-1 font-bold tracking-wide text-[#4338ca] dark:text-[#c7d2fe]">
+                <span className="inline-flex items-center gap-1 font-bold tracking-wide text-[#0367FC] dark:text-[#66a3ff]">
                   <Trophy className="w-3 h-3" />
                   TOP TOOL OF THE WEEK
                 </span>
-                <span className="font-semibold text-[#4338ca] dark:text-[#c7d2fe]">#1 Ranked</span>
+                <span className="font-semibold text-[#0367FC] dark:text-[#66a3ff]">#1 Ranked</span>
               </div>
 
               <div className="flex items-center gap-2.5">
@@ -376,7 +396,7 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
       )}
 
       {/* Feature Promo Card (replaced compact footer) */}
-      <div className="rounded-xl dot-border bg-[#eef2ff] dark:bg-[#14172b] p-3.5">
+      <div className="rounded-xl dot-border bg-[#ebf3ff] dark:bg-[#0c1a30] p-3.5">
         <div className="flex items-center gap-2.5 mb-2.5">
           <AiraBoostLogo size={32} />
           <div className="min-w-0">
@@ -401,7 +421,7 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
         <button
           type="button"
           onClick={() => onNavigate('/pricing')}
-          className="w-full h-9 rounded-lg bg-[#4f46e5] text-white text-[12.5px] font-semibold hover:bg-[#4338ca] transition-colors"
+          className="w-full h-9 rounded-lg bg-[#0367FC] text-white text-[12.5px] font-semibold hover:bg-[#0255d4] transition-colors shadow-2xs"
         >
           Feature now
         </button>

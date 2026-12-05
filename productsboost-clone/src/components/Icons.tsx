@@ -42,7 +42,7 @@ export const VoteArrowIcon: React.FC<{ className?: string; active?: boolean; fea
 
 export const VerifiedBadge: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
   <svg viewBox="0 0 24 24" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
-    <circle cx="12" cy="12" r="10" fill="#4F46E5" />
+    <circle cx="12" cy="12" r="10" fill="#0367FC" />
     <path
       d="M8.5 12.4L10.9 14.8L15.6 9.8"
       stroke="#FFFFFF"
@@ -57,7 +57,7 @@ export const FeaturedSparkBadge: React.FC<{ className?: string }> = ({ className
   <svg viewBox="0 0 16 16" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
     <path
       d="M8 1L9.9 6.1L15 8L9.9 9.9L8 15L6.1 9.9L1 8L6.1 6.1L8 1Z"
-      fill="#4F46E5"
+      fill="#0367FC"
     />
   </svg>
 );

@@ -96,9 +96,9 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
         <button
           type="button"
           onClick={() => onNavigate('/submit')}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#0f172a] dark:bg-white text-white dark:text-[#0f172a] pl-2 pr-3.5 py-1.5 text-[12.5px] font-semibold hover:opacity-90 transition-opacity shadow-xs whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[#161616] dark:bg-white text-white dark:text-[#161616] pl-2 pr-3.5 py-1.5 text-[12.5px] font-semibold hover:opacity-90 transition-opacity shadow-xs whitespace-nowrap"
         >
-          <span className="w-5 h-5 rounded-full bg-[#a3e635] text-[#0f172a] flex items-center justify-center shrink-0">
+          <span className="w-5 h-5 rounded-full bg-[#D2F801] text-[#161616] flex items-center justify-center shrink-0">
             <Plus className="w-3.5 h-3.5" strokeWidth={2.6} />
           </span>
           <span>Launch</span>
@@ -120,7 +120,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
               onClick={() => setProfileOpen((v) => !v)}
               aria-label="Account menu"
               aria-expanded={profileOpen}
-              className="w-9 h-9 rounded-full bg-gradient-to-br from-[#4f46e5] to-[#7c3aed] text-white text-[13px] font-bold flex items-center justify-center border border-white/20 shadow-xs hover:opacity-90 transition-opacity shrink-0"
+              className="w-9 h-9 rounded-full bg-[#0367FC] text-white text-[13px] font-bold flex items-center justify-center border border-white/20 shadow-xs hover:opacity-90 transition-opacity shrink-0"
             >
               {userInitial}
             </button>

@@ -39,7 +39,7 @@ export const LaunchWeeksStrip: React.FC<LaunchWeeksStripProps> = ({
               title={`${w.label} (${w.dateRange})`}
               className={`px-3.5 py-1.5 rounded-full text-[12.5px] font-medium whitespace-nowrap transition-colors shrink-0 ${
                 active
-                  ? 'bg-[#0f172a] dark:bg-white text-white dark:text-[#0f172a] font-semibold shadow-2xs'
+                  ? 'bg-[#161616] dark:bg-white text-white dark:text-[#161616] font-semibold shadow-2xs'
                   : 'border border-line/80 bg-surface text-muted hover:text-ink hover:border-line-strong'
               }`}
             >

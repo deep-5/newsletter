@@ -36,7 +36,7 @@ export const LaunchRowCard: React.FC<LaunchRowCardProps> = ({
 
   const rankBadgeClass =
     rank === 1
-      ? 'bg-[#eef2ff] dark:bg-[#1e2246] text-[#4338ca] dark:text-[#c7d2fe] border border-[#4f46e5]/30'
+      ? 'bg-[#ebf3ff] dark:bg-[#0c1e3a] text-[#0367FC] dark:text-[#66a3ff] border border-[#0367FC]/30'
       : rank === 2
         ? 'bg-sunk text-ink-soft border border-line-strong'
         : rank === 3
@@ -103,7 +103,7 @@ export const LaunchRowCard: React.FC<LaunchRowCardProps> = ({
           {isBoosted && product.verified && <VerifiedBadge className="w-4 h-4 shrink-0" />}
 
           {isBoosted && (
-            <span className="inline-flex items-center gap-1 rounded-md border border-[#4f46e5]/30 bg-[#eef2ff] dark:bg-[#1e2246] px-1.5 py-0.5 text-[10.5px] font-semibold text-[#4338ca] dark:text-[#c7d2fe] leading-none">
+            <span className="inline-flex items-center gap-1 rounded-md border border-[#0367FC]/30 bg-[#ebf3ff] dark:bg-[#0c1e3a] px-1.5 py-0.5 text-[10.5px] font-semibold text-[#0367FC] dark:text-[#66a3ff] leading-none">
               <Sparkles className="w-2.5 h-2.5" />
               Featured
             </span>
@@ -124,7 +124,7 @@ export const LaunchRowCard: React.FC<LaunchRowCardProps> = ({
             onClick={() =>
               onSelectCategory
                 ? onSelectCategory(product.category)
-                : onNavigate('/products')
+                : onNavigate('/categories')
             }
             className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-medium border bg-sunk border-line text-ink-soft hover:border-line-strong transition-colors"
           >

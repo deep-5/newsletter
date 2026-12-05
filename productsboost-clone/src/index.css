@@ -9,14 +9,14 @@
   --color-line: #e6e6ea;
   --color-line-strong: #d2d2d8;
   --color-dot: #c4c4cc;
-  --color-ink: #0a0a0b;
+  --color-ink: #161616;
   --color-ink-soft: #3f3f46;
   --color-muted: #6b6b74;
   --color-faint: #a1a1aa;
-  --color-night: #111113;
+  --color-night: #161616;
   --color-night-line: #26262b;
-  --color-volt: #0a0a0b;
-  --color-volt-wash: #f4f4f5;
+  --color-volt: #0367fc;
+  --color-volt-wash: #ebf3ff;
   --color-volt-ink: #ffffff;
   --color-ember: #ff6a3d;
   --color-ember-wash: #fff1eb;
@@ -27,27 +27,27 @@
   --color-silver-wash: #f3f3f6;
   --color-bronze: #c2703a;
   --color-bronze-wash: #fdefe5;
-  --color-live: #0a0a0b;
+  --color-live: #d2f801;
   --color-glass-strong: #ffffffd1;
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --color-paper: #0a0a0b;
-  --color-surface: #141416;
-  --color-sunk: #1b1b1e;
-  --color-line: #26262a;
-  --color-line-strong: #34343a;
+  --color-paper: #161616;
+  --color-surface: #1d1d20;
+  --color-sunk: #242428;
+  --color-line: #2c2c31;
+  --color-line-strong: #3a3a41;
   --color-dot: #3c3c44;
-  --color-ink: #f4f4f5;
-  --color-ink-soft: #d0d0d5;
+  --color-ink: #ffffff;
+  --color-ink-soft: #d4d4d8;
   --color-muted: #9a9aa3;
   --color-faint: #6e6e77;
-  --color-night: #18181b;
+  --color-night: #161616;
   --color-night-line: #2c2c31;
-  --color-volt: #ffffff;
-  --color-volt-wash: #1b1b1e;
-  --color-volt-ink: #0a0a0b;
+  --color-volt: #0367fc;
+  --color-volt-wash: #0c1e3a;
+  --color-volt-ink: #ffffff;
   --color-ember: #ff6a3d;
   --color-ember-wash: #2a1610;
   --color-ember-text: #ffb59c;
@@ -57,8 +57,8 @@
   --color-silver-wash: #1b1b21;
   --color-bronze: #c2703a;
   --color-bronze-wash: #22160f;
-  --color-live: #ffffff;
-  --color-glass-strong: #18181ed6;
+  --color-live: #d2f801;
+  --color-glass-strong: #161616d9;
   color-scheme: dark;
 }
 
@@ -124,18 +124,18 @@
 }
 
 .row-card.is-boosted {
-  background: linear-gradient(90deg, rgba(79, 70, 229, 0.06), var(--color-surface) 65%);
-  border-color: rgba(79, 70, 229, 0.35);
+  background: linear-gradient(90deg, rgba(3, 103, 252, 0.06), var(--color-surface) 65%);
+  border-color: rgba(3, 103, 252, 0.35);
   overflow: hidden;
 }
 
 [data-theme="dark"] .row-card.is-boosted {
-  background: linear-gradient(90deg, rgba(99, 102, 241, 0.12), var(--color-surface) 70%);
-  border-color: rgba(129, 140, 248, 0.35);
+  background: linear-gradient(90deg, rgba(3, 103, 252, 0.14), var(--color-surface) 70%);
+  border-color: rgba(3, 103, 252, 0.45);
 }
 
 .row-card.is-boosted:hover {
-  border-color: rgba(79, 70, 229, 0.6);
+  border-color: rgba(3, 103, 252, 0.65);
 }
 
 /* Featured Rank #1 Frame */
@@ -143,8 +143,8 @@
   position: relative;
   padding: 2px;
   border-radius: 15px;
-  background: linear-gradient(135deg, #4f46e5, #8b5cf6);
-  box-shadow: 0 4px 14px -4px rgba(79, 70, 229, 0.35);
+  background: linear-gradient(135deg, #0367fc, #d2f801);
+  box-shadow: 0 4px 14px -4px rgba(3, 103, 252, 0.32);
 }
 
 .featured-frame-inner {
@@ -182,26 +182,26 @@
 }
 
 .vote-btn.vote-on {
-  border-color: #4f46e5;
-  background: #4f46e5;
+  border-color: #0367fc;
+  background: #0367fc;
   color: #ffffff;
 }
 
 .vote-btn.vote-featured {
-  border-color: rgba(79, 70, 229, 0.45);
-  background: linear-gradient(180deg, #f5f7ff 0%, #eef2ff 100%);
-  color: #3730a3;
+  border-color: rgba(3, 103, 252, 0.4);
+  background: linear-gradient(180deg, #f3f8ff 0%, #ebf3ff 100%);
+  color: #0367fc;
 }
 
 [data-theme="dark"] .vote-btn.vote-featured {
-  background: linear-gradient(180deg, #1b1e36 0%, #141628 100%);
-  color: #c7d2fe;
+  background: linear-gradient(180deg, #0f1d35 0%, #161616 100%);
+  color: #66a3ff;
 }
 
 .vote-btn.vote-featured.vote-on {
-  background: linear-gradient(180deg, #4f46e5 0%, #4338ca 100%);
+  background: linear-gradient(180deg, #0367fc 0%, #0255d4 100%);
   color: #ffffff;
-  border-color: #4338ca;
+  border-color: #0255d4;
 }
 
 /* Inline Ad Slot */

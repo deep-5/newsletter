@@ -30,12 +30,12 @@ export const LaunchHeroCard: React.FC<LaunchHeroCardProps> = ({
       aria-label="Launch your product"
       className="relative overflow-hidden rounded-2xl border border-line bg-surface p-5 sm:p-6 shadow-2xs"
     >
-      {/* Subtle lime-green ambient glow */}
+      {/* Click Lime ambient glow (#D2F801) */}
       <div
         className="pointer-events-none absolute -top-16 -right-16 w-72 h-72 rounded-full opacity-55 dark:opacity-15 blur-2xl"
         style={{
           background:
-            'radial-gradient(circle, rgba(190, 242, 100, 0.55) 0%, rgba(163, 230, 53, 0.15) 55%, transparent 75%)',
+            'radial-gradient(circle, rgba(210, 248, 1, 0.55) 0%, rgba(210, 248, 1, 0.14) 55%, transparent 75%)',
         }}
       />
 
@@ -64,7 +64,7 @@ export const LaunchHeroCard: React.FC<LaunchHeroCardProps> = ({
           </div>
           <button
             type="submit"
-            className="h-11 rounded-xl bg-[#0f172a] dark:bg-white text-white dark:text-[#0f172a] px-5 text-[13px] font-semibold hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 shadow-xs"
+            className="h-11 rounded-xl bg-[#161616] dark:bg-white text-white dark:text-[#161616] px-5 text-[13px] font-semibold hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 shadow-xs"
           >
             Launch your product free
           </button>
@@ -74,7 +74,7 @@ export const LaunchHeroCard: React.FC<LaunchHeroCardProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
           <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[12px] text-muted">
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-[#65a30d]" />
+              <span className="w-2 h-2 rounded-full bg-[#D2F801] ring-1 ring-[#161616]/25" />
               <strong className="font-semibold text-ink tabular-nums">
                 {totalProducts}
               </strong>{' '}
@@ -100,9 +100,11 @@ export const LaunchHeroCard: React.FC<LaunchHeroCardProps> = ({
             aria-expanded={statsOpen}
             className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/90 hover:bg-sunk px-3 py-1 text-[12px] font-semibold text-ink transition-colors shadow-2xs"
           >
-            <BarChart3 className="w-3.5 h-3.5 text-[#65a30d]" />
+            <span className="w-5 h-5 rounded-md bg-[#D2F801] text-[#161616] flex items-center justify-center">
+              <BarChart3 className="w-3.5 h-3.5" />
+            </span>
             <span>{statsOpen ? 'Hide stats' : 'Open stats'}</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#65a30d]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#0367FC]" />
           </button>
         </div>
       </div>

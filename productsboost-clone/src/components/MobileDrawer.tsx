@@ -1,7 +1,6 @@
 import React from 'react';
 import {
   Rocket,
-  Sparkles,
   Award,
   LayoutGrid,
   ArrowLeftRight,
@@ -29,7 +28,6 @@ interface MobileDrawerProps {
 
 const EXPLORE_ITEMS: { label: string; route: RoutePath; icon: LucideIcon }[] = [
   { label: 'Launch weeks', route: '/', icon: Rocket },
-  { label: 'Product reviews', route: '/products', icon: Sparkles },
   { label: 'Hall of fame', route: '/leaderboard', icon: Award },
   { label: 'Categories', route: '/categories', icon: LayoutGrid },
   { label: 'Alternatives', route: '/alternatives', icon: ArrowLeftRight },
@@ -99,13 +97,13 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
                   onClick={() => go(item.route)}
                   className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[13px] transition-colors ${
                     active
-                      ? 'bg-[#eef2ff] dark:bg-[#1b1e36] font-semibold text-[#4338ca] dark:text-[#c7d2fe]'
+                      ? 'bg-[#ebf3ff] dark:bg-[#0c1e3a] font-semibold text-[#0367FC] dark:text-[#66a3ff]'
                       : 'text-ink-soft hover:bg-sunk/60'
                   }`}
                 >
                   <Icon
                     className={`w-4 h-4 shrink-0 ${
-                      active ? 'text-[#4f46e5] dark:text-[#818cf8]' : 'text-muted'
+                      active ? 'text-[#0367FC] dark:text-[#66a3ff]' : 'text-muted'
                     }`}
                   />
                   <span>{item.label}</span>
@@ -129,13 +127,13 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
                     onClick={() => go(item.route)}
                     className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[13px] transition-colors ${
                       active
-                        ? 'bg-[#eef2ff] dark:bg-[#1b1e36] font-semibold text-[#4338ca] dark:text-[#c7d2fe]'
+                        ? 'bg-[#ebf3ff] dark:bg-[#0c1e3a] font-semibold text-[#0367FC] dark:text-[#66a3ff]'
                         : 'text-ink-soft hover:bg-sunk/60'
                     }`}
                   >
                     <Icon
                       className={`w-4 h-4 shrink-0 ${
-                        active ? 'text-[#4f46e5] dark:text-[#818cf8]' : 'text-muted'
+                        active ? 'text-[#0367FC] dark:text-[#66a3ff]' : 'text-muted'
                       }`}
                     />
                     <span>{item.label}</span>

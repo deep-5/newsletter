@@ -61,7 +61,7 @@ export const FeaturedSpotAd: React.FC<FeaturedSpotAdProps> = ({ onNavigate, acti
       <button
         type="button"
         onClick={() => onNavigate('/sponsor')}
-        className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-ink text-paper px-3.5 py-2 text-[12px] font-semibold hover:opacity-90 transition-opacity shrink-0"
+        className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#0367FC] hover:bg-[#0255d4] text-white px-3.5 py-2 text-[12px] font-semibold transition-colors shrink-0 shadow-2xs"
       >
         <span>Book this spot</span>
         <ArrowRight className="w-3.5 h-3.5" />

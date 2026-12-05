@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import {
   Rocket,
-  Sparkles,
   Award,
   LayoutGrid,
   ArrowLeftRight,
@@ -25,7 +24,6 @@ interface LeftSidebarProps {
 
 const EXPLORE_ITEMS: { label: string; route: RoutePath; icon: LucideIcon }[] = [
   { label: 'Launch weeks', route: '/', icon: Rocket },
-  { label: 'Product reviews', route: '/products', icon: Sparkles },
   { label: 'Hall of fame', route: '/leaderboard', icon: Award },
   { label: 'Categories', route: '/categories', icon: LayoutGrid },
   { label: 'Alternatives', route: '/alternatives', icon: ArrowLeftRight },
@@ -78,7 +76,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
           title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           className={`w-full rounded-xl border transition-colors flex items-center ${
             collapsed
-              ? 'h-9 justify-center border-[#4f46e5]/30 bg-[#eef2ff] dark:bg-[#1b1e36] text-[#4f46e5] dark:text-[#818cf8] hover:opacity-90'
+              ? 'h-9 justify-center border-[#0367FC]/30 bg-[#ebf3ff] dark:bg-[#0c1e3a] text-[#0367FC] dark:text-[#66a3ff] hover:opacity-90'
               : 'h-9 px-3 justify-between border-line bg-surface hover:bg-sunk hover:border-line-strong text-ink shadow-2xs'
           }`}
         >
@@ -87,12 +85,12 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
           ) : (
             <>
               <span className="flex items-center gap-2 text-[12.5px] font-medium text-ink">
-                <PanelLeftClose className="w-4 h-4 text-[#4f46e5] dark:text-[#818cf8]" strokeWidth={2} />
+                <PanelLeftClose className="w-4 h-4 text-[#0367FC] dark:text-[#66a3ff]" strokeWidth={2} />
                 <span>Sidebar</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="text-[10.5px] font-medium text-muted">On</span>
-                <span className="w-7 h-4 rounded-full bg-[#4f46e5] p-0.5 flex items-center justify-end transition-colors">
+                <span className="w-7 h-4 rounded-full bg-[#0367FC] p-0.5 flex items-center justify-end transition-colors">
                   <span className="w-3 h-3 rounded-full bg-white shadow-xs" />
                 </span>
               </span>
@@ -121,13 +119,13 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
                   collapsed ? 'justify-center px-0 py-2.5' : 'gap-2.5 px-2.5 py-2'
                 } ${
                   isActive
-                    ? 'bg-[#eef2ff] dark:bg-[#1b1e36] font-semibold text-[#4338ca] dark:text-[#c7d2fe]'
+                    ? 'bg-[#ebf3ff] dark:bg-[#0c1e3a] font-semibold text-[#0367FC] dark:text-[#66a3ff]'
                     : 'text-ink-soft hover:bg-sunk/70 hover:text-ink'
                 }`}
               >
                 <Icon
                   className={`w-[17px] h-[17px] shrink-0 ${
-                    isActive ? 'text-[#4f46e5] dark:text-[#818cf8]' : 'text-muted'
+                    isActive ? 'text-[#0367FC] dark:text-[#66a3ff]' : 'text-muted'
                   }`}
                   strokeWidth={1.9}
                 />
@@ -158,13 +156,13 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
                     collapsed ? 'justify-center px-0 py-2.5' : 'gap-2.5 px-2.5 py-2'
                   } ${
                     isActive
-                      ? 'bg-[#eef2ff] dark:bg-[#1b1e36] font-semibold text-[#4338ca] dark:text-[#c7d2fe]'
+                      ? 'bg-[#ebf3ff] dark:bg-[#0c1e3a] font-semibold text-[#0367FC] dark:text-[#66a3ff]'
                       : 'text-ink-soft hover:bg-sunk/70 hover:text-ink'
                   }`}
                 >
                   <Icon
                     className={`w-[17px] h-[17px] shrink-0 ${
-                      isActive ? 'text-[#4f46e5] dark:text-[#818cf8]' : 'text-muted'
+                      isActive ? 'text-[#0367FC] dark:text-[#66a3ff]' : 'text-muted'
                     }`}
                     strokeWidth={1.9}
                   />

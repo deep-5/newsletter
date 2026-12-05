@@ -2,7 +2,6 @@ export type ThemeMode = 'light' | 'system' | 'dark';
 
 export type RoutePath =
   | '/'
-  | '/products'
   | '/leaderboard'
   | '/categories'
   | '/search'
