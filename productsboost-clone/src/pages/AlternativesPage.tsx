@@ -441,7 +441,7 @@ export const AlternativesPage: React.FC<AlternativesPageProps> = ({
 
   return (
     <div className="px-4 sm:px-6 py-7 space-y-5">
-      {/* OpenAlternative Hero Header */}
+      {/* Alternatives Hero Header */}
       <div className="space-y-1.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h1 className="text-[22px] font-bold tracking-tight text-ink">
@@ -552,7 +552,7 @@ export const AlternativesPage: React.FC<AlternativesPageProps> = ({
         </div>
       )}
 
-      {/* Proprietary Alternatives Grid (OpenAlternative exact card style) */}
+      {/* Proprietary Alternatives Grid */}
       {activeTab === 'proprietary' ? (
         <>
           {displayedProprietary.length === 0 ? (

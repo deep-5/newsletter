@@ -181,7 +181,7 @@ export const WEEKS_DATA: WeekInfo[] = [
   },
 ];
 
-// 3,374 verified real AI tools from Altern.ai (real overview + official URL + real screenshots + 163 categories)
+// Self-contained AIRABoost AI tools dataset loaded from local repo JSON
 export const PRODUCTS_DATA: LaunchProduct[] = REAL_TOOLS_DATA;
 
 export const HALL_OF_FAME_WEEKS: WinnerArchiveWeek[] = [];

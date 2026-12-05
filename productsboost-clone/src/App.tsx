@@ -152,7 +152,7 @@ export default function App() {
     }
   }, [bookedAds]);
 
-  // Load full 3,374 verified Altern.ai tools dataset cleanly in background
+  // Load full verified AI tools dataset cleanly from local static data
   useEffect(() => {
     let active = true;
     fetch('/data/altern_tools.json')
@@ -475,7 +475,7 @@ export default function App() {
             />
 
             <div className="px-3 sm:px-5 pt-4 pb-10 space-y-5">
-              {/* Launch Hero Card matching ShipX layout */}
+              {/* Launch Hero Card */}
               <LaunchHeroCard
                 totalProducts={Math.max(
                   weekProducts.length,

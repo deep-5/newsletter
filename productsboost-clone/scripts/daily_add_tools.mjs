@@ -67,89 +67,6 @@ function markSeen(tool, seen) {
   if (tool.domain) seen.seenDomains.add(String(tool.domain).toLowerCase());
 }
 
-/**
- * Fallback real-tool fetcher from openalternative.co tool pages once queue is depleted.
- * Only imports verified real tools (never generates placeholder/fake copy).
- */
-async function fetchFreshRealTools(neededCount, seen) {
-  if (neededCount <= 0) return [];
-  const collected = [];
-  try {
-    const sitemapRes = await fetch('https://openalternative.co/sitemap/tools.xml', {
-      headers: { 'User-Agent': 'AIRABoost-DirectorySync/1.0' },
-    });
-    if (!sitemapRes.ok) return [];
-    const xml = await sitemapRes.text();
-    const locs = Array.from(xml.matchAll(/<loc>(https:\/\/openalternative\.co\/([^<]+))<\/loc>/g))
-      .map((m) => ({ pageUrl: m[1], slug: m[2] }))
-      .filter((item) => item.slug && !item.slug.includes('/'));
-
-    for (const candidate of locs) {
-      if (collected.length >= neededCount) break;
-      const slug = candidate.slug.toLowerCase();
-      if (seen.seenSlugs.has(slug) || seen.seenIds.has(`oa-${slug}`)) continue;
-
-      try {
-        const res = await fetch(candidate.pageUrl, {
-          headers: { 'User-Agent': 'AIRABoost-DirectorySync/1.0' },
-        });
-        if (!res.ok) continue;
-        const html = await res.text();
-
-        const titleMatch = html.match(/<h1[^>]*>([^<]+)<\/h1>/i);
-        const descMatch = html.match(/<meta[^>]+name="description"[^>]+content="([^"]+)"/i);
-        const siteMatch = html.match(/href="(https?:\/\/(?!openalternative\.co|github\.com)[^"]+)"[^>]*>[^<]*(?:Visit|Website)/i);
-        if (!titleMatch || !descMatch || !siteMatch) continue;
-
-        const name = titleMatch[1].trim();
-        const tagline = descMatch[1].trim();
-        const url = siteMatch[1].split('?')[0];
-        let domain = '';
-        try {
-          domain = new URL(url).hostname.replace(/^www\./, '');
-        } catch {
-          continue;
-        }
-        if (!domain || seen.seenDomains.has(domain.toLowerCase())) continue;
-
-        const tool = {
-          id: `oa-${slug}`,
-          slug,
-          name,
-          tagline,
-          description: tagline,
-          category: 'Open Source',
-          domain,
-          url,
-          visits: 0,
-          votes: 0,
-          makerName: domain,
-          makerInitial: name.charAt(0).toUpperCase(),
-          makerColor: '#0367FC',
-          boosted: false,
-          verified: false,
-          week: 49,
-          year: new Date().getUTCFullYear(),
-          logoBg: '#0367FC',
-          logoFg: '#FFFFFF',
-          logoIcon: name.charAt(0).toUpperCase(),
-          launchedAt: new Date().toISOString().slice(0, 10),
-          pricing: 'Open Source',
-          tags: ['Open Source'],
-        };
-
-        markSeen(tool, seen);
-        collected.push(tool);
-      } catch {
-        // skip transient individual page errors
-      }
-    }
-  } catch {
-    // ignore network failure cleanly
-  }
-  return collected;
-}
-
 async function main() {
   const args = process.argv.slice(2);
   const dryRun = args.includes('--dry-run');
@@ -217,11 +134,6 @@ async function main() {
     }
   }
 
-  if (selected.length < dailyCount) {
-    const fallbackTools = await fetchFreshRealTools(dailyCount - selected.length, seen);
-    selected.push(...fallbackTools);
-  }
-
   if (selected.length === 0) {
     console.log('No new non-duplicate tools available to add today.');
     return;
@@ -268,7 +180,9 @@ async function main() {
   );
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}

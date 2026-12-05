@@ -905,7 +905,7 @@ export const REAL_TOOLS_DATA: LaunchProduct[] = [
     "logoIcon": "A",
     "launchedAt": "2026-12-04",
     "pricing": "Freemium",
-    "screenshot": "https://data.altern.ai/ai-screenshots/fe178e03-a906-48ae-8011-2a6f5cc8b9ef.webp",
+    "screenshot": "/screenshots/anyword.webp",
     "tags": [
       "Copywriting"
     ]
@@ -933,7 +933,7 @@ export const REAL_TOOLS_DATA: LaunchProduct[] = [
     "logoIcon": "AF",
     "launchedAt": "2026-12-04",
     "pricing": "Freemium",
-    "screenshot": "https://data.altern.ai/ai-screenshots/305a9d1b-a5e1-4389-8a79-a9af83040a5d.webp",
+    "screenshot": "/screenshots/adobe-firefly.webp",
     "tags": [
       "Image Generation"
     ]
@@ -961,7 +961,7 @@ export const REAL_TOOLS_DATA: LaunchProduct[] = [
     "logoIcon": "MM",
     "launchedAt": "2026-12-04",
     "pricing": "Freemium",
-    "screenshot": "https://data.altern.ai/ai-screenshots/7acd0eda-99da-4966-b115-9170347858ba.webp",
+    "screenshot": "/screenshots/moonvalley.webp",
     "tags": [
       "Video Generator"
     ]
@@ -989,7 +989,7 @@ export const REAL_TOOLS_DATA: LaunchProduct[] = [
     "logoIcon": "BS",
     "launchedAt": "2026-12-04",
     "pricing": "Freemium",
-    "screenshot": "https://data.altern.ai/ai-screenshots/b0850e04-6420-4008-8fde-0e0f5784ac4f.webp",
+    "screenshot": "/screenshots/bambu-studio.webp",
     "tags": [
       "3D Printing"
     ]
@@ -1044,7 +1044,7 @@ export const REAL_TOOLS_DATA: LaunchProduct[] = [
     "logoIcon": "A",
     "launchedAt": "2026-12-04",
     "pricing": "Freemium",
-    "screenshot": "https://data.altern.ai/ai-screenshots/8e80c8c6-b83c-4622-829f-3f00d91239ae.webp",
+    "screenshot": "/screenshots/anna-ai.webp",
     "tags": [
       "AI Companion"
     ]
@@ -1072,7 +1072,6 @@ export const REAL_TOOLS_DATA: LaunchProduct[] = [
     "logoIcon": "V",
     "launchedAt": "2026-12-04",
     "pricing": "Freemium",
-    "screenshot": "https://www.google.com/s2/favicons?domain=vantage.sh&sz=128",
     "tags": [
       "Cloud Management"
     ]
@@ -1100,7 +1099,7 @@ export const REAL_TOOLS_DATA: LaunchProduct[] = [
     "logoIcon": "M",
     "launchedAt": "2026-12-04",
     "pricing": "Freemium",
-    "screenshot": "https://data.altern.ai/ai-screenshots/47e2fed5-b8d7-43dd-8c97-76e623a6562d.webp",
+    "screenshot": "/screenshots/moralis.webp",
     "tags": [
       "Web3"
     ]
@@ -1128,7 +1127,7 @@ export const REAL_TOOLS_DATA: LaunchProduct[] = [
     "logoIcon": "C",
     "launchedAt": "2026-12-04",
     "pricing": "Freemium",
-    "screenshot": "https://data.altern.ai/ai-screenshots/5ef0229f-1cd6-4ac9-a765-c1a0dc2217f6.webp",
+    "screenshot": "/screenshots/cursor.webp",
     "tags": [
       "Code Assistant"
     ]
@@ -1183,7 +1182,7 @@ export const REAL_TOOLS_DATA: LaunchProduct[] = [
     "logoIcon": "A",
     "launchedAt": "2026-12-04",
     "pricing": "Freemium",
-    "screenshot": "https://data.altern.ai/ai-screenshots/0b0037db-7ffd-4199-8f75-605349e4841e.webp",
+    "screenshot": "/screenshots/animaker.webp",
     "tags": [
       "Animation"
     ]
@@ -1211,7 +1210,7 @@ export const REAL_TOOLS_DATA: LaunchProduct[] = [
     "logoIcon": "U",
     "launchedAt": "2026-12-04",
     "pricing": "Freemium",
-    "screenshot": "https://data.altern.ai/ai-screenshots/a25bc510-19cb-4a10-bf83-cd1b3da5c488.webp",
+    "screenshot": "/screenshots/udio.webp",
     "tags": [
       "Music Generation"
     ]
@@ -1238,7 +1237,7 @@ export const REAL_TOOLS_DATA: LaunchProduct[] = [
     "logoFg": "#FFFFFF",
     "logoIcon": "O",
     "launchedAt": "2026-12-04",
-    "screenshot": "https://data.altern.ai/ai-screenshots/65ee5846-5145-462e-b831-b2c304b8a34a.webp",
+    "screenshot": "/screenshots/observe-ai.webp",
     "tags": [
       "Customer Support"
     ]
@@ -1293,7 +1292,7 @@ export const REAL_TOOLS_DATA: LaunchProduct[] = [
     "logoIcon": "A",
     "launchedAt": "2026-12-04",
     "pricing": "Freemium",
-    "screenshot": "https://data.altern.ai/ai-screenshots/40059b26-8b50-4b06-ba04-a3b373c14daa.webp",
+    "screenshot": "/screenshots/anima-ai.webp",
     "tags": [
       "DevTools"
     ]
@@ -1320,7 +1319,7 @@ export const REAL_TOOLS_DATA: LaunchProduct[] = [
     "logoFg": "#FFFFFF",
     "logoIcon": "A",
     "launchedAt": "2026-12-04",
-    "screenshot": "https://data.altern.ai/ai-screenshots/04a295ed-0f81-43ff-af23-d58ba2126be7.webp",
+    "screenshot": "/screenshots/akkio.webp",
     "tags": [
       "Data"
     ]
@@ -1348,7 +1347,7 @@ export const REAL_TOOLS_DATA: LaunchProduct[] = [
     "logoIcon": "P",
     "launchedAt": "2026-12-04",
     "pricing": "Freemium",
-    "screenshot": "https://data.altern.ai/ai-logos/bdf217f1-5d1c-4528-851a-4a8693e9d2fa.png",
+    "screenshot": "/screenshots/poststage.png",
     "tags": [
       "Lead Generation"
     ]
@@ -1403,7 +1402,7 @@ export const REAL_TOOLS_DATA: LaunchProduct[] = [
     "logoIcon": "AE",
     "launchedAt": "2026-12-04",
     "pricing": "Freemium",
-    "screenshot": "https://data.altern.ai/ai-screenshots/d44015f7-4b55-4ae9-b931-2e5878031750.webp",
+    "screenshot": "/screenshots/adobe-enhance-speech.webp",
     "tags": [
       "Audio"
     ]
@@ -1430,7 +1429,7 @@ export const REAL_TOOLS_DATA: LaunchProduct[] = [
     "logoFg": "#065F46",
     "logoIcon": "1",
     "launchedAt": "2026-12-04",
-    "screenshot": "https://data.altern.ai/ai-screenshots/cf68d6ac-f060-4ecd-8b21-33497c8b2f8b.webp",
+    "screenshot": "/screenshots/10web.webp",
     "tags": [
       "Website Builders"
     ]
@@ -1458,7 +1457,7 @@ export const REAL_TOOLS_DATA: LaunchProduct[] = [
     "logoIcon": "VB",
     "launchedAt": "2026-12-04",
     "pricing": "Freemium",
-    "screenshot": "https://data.altern.ai/ai-screenshots/20a774f7-74b7-478b-97c4-e3cd712fb097.webp",
+    "screenshot": "/screenshots/v0.webp",
     "tags": [
       "App Builders"
     ]
@@ -1512,7 +1511,7 @@ export const REAL_TOOLS_DATA: LaunchProduct[] = [
     "logoFg": "#FFFFFF",
     "logoIcon": "A",
     "launchedAt": "2026-12-04",
-    "screenshot": "https://data.altern.ai/ai-screenshots/0719af71-426c-47ca-bec1-c66cfb083936.webp",
+    "screenshot": "/screenshots/amwell.webp",
     "tags": [
       "Telemedicine"
     ]
@@ -1540,7 +1539,7 @@ export const REAL_TOOLS_DATA: LaunchProduct[] = [
     "logoIcon": "B",
     "launchedAt": "2026-12-04",
     "pricing": "Freemium",
-    "screenshot": "https://data.altern.ai/ai-screenshots/fd5eecde-868b-4e3c-9acf-6f0cf5fbaf37.webp",
+    "screenshot": "/screenshots/beehiiv.webp",
     "tags": [
       "Writing Assistants"
     ]
@@ -1568,7 +1567,7 @@ export const REAL_TOOLS_DATA: LaunchProduct[] = [
     "logoIcon": "A",
     "launchedAt": "2026-12-04",
     "pricing": "Freemium",
-    "screenshot": "https://data.altern.ai/ai-screenshots/466d504e-6cd6-4d90-8e74-70ec6e5bf21e.webp",
+    "screenshot": "/screenshots/activepieces.webp",
     "tags": [
       "Workflow Automation"
     ]
@@ -1623,7 +1622,7 @@ export const REAL_TOOLS_DATA: LaunchProduct[] = [
     "logoIcon": "A",
     "launchedAt": "2026-12-04",
     "pricing": "Freemium",
-    "screenshot": "https://data.altern.ai/ai-screenshots/fb083b8d-7c70-47f5-aa1e-593e44d3f978.webp",
+    "screenshot": "/screenshots/amplenote.webp",
     "tags": [
       "Note-Taking Apps"
     ]
@@ -1677,7 +1676,7 @@ export const REAL_TOOLS_DATA: LaunchProduct[] = [
     "logoFg": "#1D4ED8",
     "logoIcon": "B",
     "launchedAt": "2026-12-04",
-    "screenshot": "https://data.altern.ai/ai-screenshots/80f50c12-dd02-4478-8f01-2b199a189f54.webp",
+    "screenshot": "/screenshots/benevolentai.webp",
     "tags": [
       "Drug Discovery"
     ]
@@ -1705,7 +1704,7 @@ export const REAL_TOOLS_DATA: LaunchProduct[] = [
     "logoIcon": "B",
     "launchedAt": "2026-12-04",
     "pricing": "Freemium",
-    "screenshot": "https://data.altern.ai/ai-screenshots/a1639839-d0ea-4cfe-85c8-ce7d020379c8.webp",
+    "screenshot": "/screenshots/bestphoto-ai.webp",
     "tags": [
       "Image Editing"
     ]

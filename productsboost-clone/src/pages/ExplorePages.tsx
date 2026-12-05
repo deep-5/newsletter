@@ -475,8 +475,8 @@ export const ProductDetailPage: React.FC<{
         </div>
       </div>
 
-      {/* Product Screenshot Preview */}
-      {product.screenshot && !screenshotFailed && (
+      {/* Product Screenshot Preview (100% locally hosted, with built-in AIRABoost fallback preview) */}
+      {product.screenshot && !screenshotFailed ? (
         <div className="rounded-2xl border border-line bg-surface overflow-hidden shadow-xs">
           <img
             src={product.screenshot}
@@ -485,6 +485,57 @@ export const ProductDetailPage: React.FC<{
             onError={() => setScreenshotFailed(true)}
             className="w-full max-h-[440px] object-cover object-top bg-sunk"
           />
+        </div>
+      ) : (
+        <div className="rounded-2xl border border-line bg-surface overflow-hidden shadow-xs">
+          <div className="h-9 px-4 border-b border-line bg-sunk/70 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-line-strong" />
+              <span className="w-2.5 h-2.5 rounded-full bg-line-strong" />
+              <span className="w-2.5 h-2.5 rounded-full bg-line-strong" />
+            </div>
+            <div className="rounded-md border border-line bg-surface px-3 py-0.5 text-[11px] font-mono text-muted truncate max-w-[260px]">
+              {product.domain}
+            </div>
+            <span className="rounded-full bg-[#D2F801] px-2 py-0.5 text-[10px] font-bold text-[#161616] shrink-0">
+              Official Site
+            </span>
+          </div>
+          <div className="relative p-6 sm:p-8 bg-gradient-to-br from-[#161616] via-[#04368a] to-[#0367FC] text-white overflow-hidden">
+            <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+              <div className="flex items-start gap-4 min-w-0">
+                <ProductLogoTile
+                  name={product.name}
+                  bg={product.logoBg}
+                  fg={product.logoFg}
+                  icon={product.logoIcon}
+                  domain={product.domain}
+                  size="lg"
+                />
+                <div className="space-y-1.5 min-w-0">
+                  <span className="inline-flex items-center rounded-full bg-[#D2F801] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#161616]">
+                    {product.category}
+                  </span>
+                  <h3 className="text-[20px] font-bold leading-snug text-white">
+                    {product.name}
+                  </h3>
+                  <p className="text-[13px] text-white/85 leading-relaxed max-w-xl">
+                    {product.tagline}
+                  </p>
+                </div>
+              </div>
+              <a
+                href={product.url}
+                target="_blank"
+                rel={product.boosted ? 'noopener noreferrer' : 'noopener noreferrer nofollow'}
+                onClick={() => onTrackVisit(product.id)}
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#D2F801] text-[#161616] hover:opacity-90 px-4 py-2.5 text-[12.5px] font-bold transition-opacity shrink-0 shadow-xs"
+              >
+                <span>Open {product.domain}</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
         </div>
       )}
 
