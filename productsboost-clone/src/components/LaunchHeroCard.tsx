@@ -10,14 +10,6 @@ interface LaunchHeroCardProps {
   onQuickLaunch: (url: string) => void;
 }
 
-const AI_DISCOVERY_DOMAINS = [
-  { name: 'ChatGPT', domain: 'chatgpt.com' },
-  { name: 'Claude', domain: 'claude.ai' },
-  { name: 'Grok', domain: 'x.ai' },
-  { name: 'Perplexity', domain: 'perplexity.ai' },
-  { name: 'Google', domain: 'google.com' },
-];
-
 export const LaunchHeroCard: React.FC<LaunchHeroCardProps> = ({
   totalProducts,
   totalCategories,
@@ -38,7 +30,7 @@ export const LaunchHeroCard: React.FC<LaunchHeroCardProps> = ({
       aria-label="Launch your product"
       className="relative overflow-hidden rounded-2xl border border-line bg-surface p-5 sm:p-6 shadow-2xs"
     >
-      {/* Subtle lime-green ambient glow matching reference */}
+      {/* Subtle lime-green ambient glow */}
       <div
         className="pointer-events-none absolute -top-16 -right-16 w-72 h-72 rounded-full opacity-55 dark:opacity-15 blur-2xl"
         style={{
@@ -48,31 +40,13 @@ export const LaunchHeroCard: React.FC<LaunchHeroCardProps> = ({
       />
 
       <div className="relative space-y-4">
-        {/* Title + Overlapping AI Logos */}
+        {/* Old AIRABoost Headline & Subtitle */}
         <div>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-[19px] sm:text-[22px] font-bold tracking-tight text-ink leading-snug">
-              Get your startup discovered by makers &amp; AI
-            </h1>
-            <div className="flex items-center -space-x-1.5 shrink-0">
-              {AI_DISCOVERY_DOMAINS.map((ai) => (
-                <div
-                  key={ai.domain}
-                  title={ai.name}
-                  className="w-6 h-6 rounded-full border-2 border-surface bg-white shadow-2xs overflow-hidden flex items-center justify-center p-0.5"
-                >
-                  <img
-                    src={`https://www.google.com/s2/favicons?domain=${encodeURIComponent(ai.domain)}&sz=32`}
-                    alt={ai.name}
-                    className="w-full h-full object-contain rounded-full"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-
+          <h1 className="text-[19px] sm:text-[21px] font-bold tracking-tight text-ink leading-snug">
+            Product launches this week
+          </h1>
           <p className="mt-1 text-[13px] text-muted leading-relaxed">
-            Launch free: a permanent product page for the maker community and AI assistants.
+            AIRABoost is a weekly launch board for indie makers. New SaaS, AI tools and side projects, ranked by upvotes from Monday to Sunday.
           </p>
         </div>
 

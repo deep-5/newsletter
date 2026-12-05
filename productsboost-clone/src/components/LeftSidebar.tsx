@@ -11,9 +11,6 @@ import {
   FolderKanban,
   PanelLeftClose,
   PanelLeftOpen,
-  Sun,
-  Monitor,
-  Moon,
   type LucideIcon,
 } from 'lucide-react';
 import { RoutePath, ThemeMode } from '../types';
@@ -22,8 +19,8 @@ interface LeftSidebarProps {
   currentRoute: RoutePath;
   onNavigate: (route: RoutePath) => void;
   onOpenSearch?: () => void;
-  theme: ThemeMode;
-  onChangeTheme: (t: ThemeMode) => void;
+  theme?: ThemeMode;
+  onChangeTheme?: (t: ThemeMode) => void;
 }
 
 const EXPLORE_ITEMS: { label: string; route: RoutePath; icon: LucideIcon }[] = [
@@ -44,8 +41,6 @@ const WORKSPACE_ITEMS: { label: string; route: RoutePath; icon: LucideIcon }[] =
 export const LeftSidebar: React.FC<LeftSidebarProps> = ({
   currentRoute,
   onNavigate,
-  theme,
-  onChangeTheme,
 }) => {
   const [collapsed, setCollapsed] = useState<boolean>(() => {
     try {
@@ -66,14 +61,6 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
       return next;
     });
   };
-
-  const cycleTheme = () => {
-    const next: ThemeMode =
-      theme === 'light' ? 'system' : theme === 'system' ? 'dark' : 'light';
-    onChangeTheme(next);
-  };
-
-  const ActiveThemeIcon = theme === 'dark' ? Moon : theme === 'system' ? Monitor : Sun;
 
   return (
     <aside
@@ -116,7 +103,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
 
       {/* Scrollable Nav Lists */}
       <div className="flex-1 overflow-y-auto no-scrollbar space-y-5">
-        {/* Main Navigation (no EXPLORE label text) */}
+        {/* Main Navigation */}
         <nav className="space-y-1" aria-label="Main navigation">
           {EXPLORE_ITEMS.map((item) => {
             const Icon = item.icon;
@@ -187,55 +174,6 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
             })}
           </nav>
         </div>
-      </div>
-
-      {/* Bottom Sticky Stack: Theme Switcher */}
-      <div className="mt-auto">
-        {collapsed ? (
-          <button
-            type="button"
-            onClick={cycleTheme}
-            aria-label={`Switch color theme (current: ${theme})`}
-            title={`Theme: ${theme}`}
-            className="w-full h-9 rounded-xl border border-line bg-surface hover:bg-sunk flex items-center justify-center text-ink transition-colors"
-          >
-            <ActiveThemeIcon className="w-4 h-4" strokeWidth={1.9} />
-          </button>
-        ) : (
-          <div
-            role="radiogroup"
-            aria-label="Color theme"
-            className="grid grid-cols-3 rounded-xl border border-line bg-surface p-0.5"
-          >
-            {(
-              [
-                { id: 'light', icon: Sun, label: 'Light theme' },
-                { id: 'system', icon: Monitor, label: 'System theme' },
-                { id: 'dark', icon: Moon, label: 'Dark theme' },
-              ] as const
-            ).map((opt) => {
-              const Icon = opt.icon;
-              const active = theme === opt.id;
-              return (
-                <button
-                  key={opt.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={active}
-                  aria-label={opt.label}
-                  onClick={() => onChangeTheme(opt.id)}
-                  className={`h-8 rounded-lg flex items-center justify-center transition-colors ${
-                    active
-                      ? 'bg-sunk text-ink shadow-2xs'
-                      : 'text-muted hover:text-ink'
-                  }`}
-                >
-                  <Icon className="w-3.5 h-3.5" strokeWidth={1.9} />
-                </button>
-              );
-            })}
-          </div>
-        )}
       </div>
     </aside>
   );
