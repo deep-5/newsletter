@@ -67,6 +67,45 @@ function markSeen(tool, seen) {
   if (tool.domain) seen.seenDomains.add(String(tool.domain).toLowerCase());
 }
 
+/**
+ * Select `count` tools distributed round-robin across different categories
+ * so no daily batch is dominated by a single category.
+ */
+export function selectDiverseBatch(candidates, count, launchedAt) {
+  const buckets = new Map();
+  for (const item of candidates) {
+    const cat = item.category || 'Others';
+    if (!buckets.has(cat)) buckets.set(cat, []);
+    buckets.get(cat).push(item);
+  }
+
+  // Order categories by largest remaining pool first so each daily batch spans maximum variety
+  const catOrder = Array.from(buckets.keys()).sort(
+    (a, b) => buckets.get(b).length - buckets.get(a).length
+  );
+
+  const selected = [];
+  const selectedIds = new Set();
+
+  let addedInPass = true;
+  while (selected.length < count && addedInPass) {
+    addedInPass = false;
+    for (const cat of catOrder) {
+      if (selected.length >= count) break;
+      const list = buckets.get(cat);
+      if (list && list.length > 0) {
+        const nextItem = list.shift();
+        selected.push({ ...nextItem, launchedAt });
+        selectedIds.add(nextItem.id);
+        addedInPass = true;
+      }
+    }
+  }
+
+  const remaining = candidates.filter((item) => !selectedIds.has(item.id));
+  return { selected, remaining };
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const dryRun = args.includes('--dry-run');
@@ -119,20 +158,19 @@ async function main() {
   const seen = makeSeenSets(activeTools);
   const todayStr = new Date().toISOString().slice(0, 10);
 
-  const selected = [];
-  const remainingQueue = [];
-
+  const uniqueCandidates = [];
   for (const item of queueTools) {
-    if (selected.length < dailyCount && !isDuplicate(item, seen)) {
+    if (!isDuplicate(item, seen)) {
       markSeen(item, seen);
-      selected.push({
-        ...item,
-        launchedAt: todayStr,
-      });
-    } else if (!isDuplicate(item, seen)) {
-      remainingQueue.push(item);
+      uniqueCandidates.push(item);
     }
   }
+
+  const { selected, remaining: remainingQueue } = selectDiverseBatch(
+    uniqueCandidates,
+    dailyCount,
+    todayStr
+  );
 
   if (selected.length === 0) {
     console.log('No new non-duplicate tools available to add today.');
@@ -142,11 +180,13 @@ async function main() {
   const nextActive = [...selected, ...activeTools];
 
   if (dryRun) {
+    const selectedCats = Array.from(new Set(selected.map((t) => t.category)));
     console.log(
       JSON.stringify(
         {
           dryRun: true,
           addedToday: selected.length,
+          uniqueCategoriesAdded: selectedCats.length,
           firstAdded: selected[0]?.name,
           lastAdded: selected[selected.length - 1]?.name,
           previousLiveCount: activeTools.length,

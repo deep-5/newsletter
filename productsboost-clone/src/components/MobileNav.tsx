@@ -9,11 +9,11 @@ interface MobileNavProps {
 
 export const MobileNav: React.FC<MobileNavProps> = ({ currentRoute, onNavigate }) => {
   const items: { label: string; route: RoutePath; icon: React.ComponentType<{ className?: string }> }[] = [
-    { label: 'Weeks', route: '/', icon: Rocket },
+    { label: 'Daily', route: '/', icon: Rocket },
     { label: 'Categories', route: '/categories', icon: LayoutGrid },
     { label: 'Alternatives', route: '/alternatives', icon: ArrowLeftRight },
     { label: 'Submit', route: '/submit', icon: PlusSquare },
-    { label: 'Advertise', route: '/sponsor', icon: Radio },
+    { label: 'About', route: '/about', icon: Radio },
   ];
 
   return (

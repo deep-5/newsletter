@@ -69,7 +69,7 @@ export const SubmitPage: React.FC<{
       <div>
         <h1 className="text-[24px] font-bold tracking-tight text-ink">Submit your product</h1>
         <p className="text-[13px] text-muted mt-1">
-          Launch on this week&apos;s board in under a minute. Free forever or Boost for $4.99.
+          Add your AI tool to our daily directory in under a minute. Free forever or Boost for $4.99.
         </p>
       </div>
 
@@ -77,11 +77,11 @@ export const SubmitPage: React.FC<{
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         {[
           { step: '1', title: 'Add product details', desc: 'Name, URL, tagline & category.' },
-          { step: '2', title: 'Pick Free or Boost', desc: 'Free queue or $4.99 gold spot.' },
-          { step: '3', title: 'Go live Monday–Sunday', desc: 'Collect upvotes & traffic.' },
+          { step: '2', title: 'Pick Free or Boost', desc: 'Daily listing or $4.99 priority spot.' },
+          { step: '3', title: 'Go live in daily feed', desc: 'Get discovered & collect upvotes.' },
         ].map((s) => (
           <div key={s.step} className="rounded-xl border border-line bg-surface p-3.5">
-            <span className="w-5 h-5 rounded-full bg-ink text-paper text-[10.5px] font-bold inline-flex items-center justify-center">
+            <span className="w-5 h-5 rounded-full bg-[#0367FC] text-white text-[10.5px] font-bold inline-flex items-center justify-center">
               {s.step}
             </span>
             <div className="text-[13px] font-semibold text-ink mt-2">{s.title}</div>
@@ -92,18 +92,18 @@ export const SubmitPage: React.FC<{
 
       {done ? (
         <div className="rounded-2xl border border-line bg-surface p-6 text-center space-y-3">
-          <CheckCircle2 className="w-10 h-10 text-[#11704b] mx-auto" />
-          <h2 className="text-[18px] font-bold text-ink">Your product is live on Week 49!</h2>
+          <CheckCircle2 className="w-10 h-10 text-[#0367FC] mx-auto" />
+          <h2 className="text-[18px] font-bold text-ink">Your product is live on AIRABoost!</h2>
           <p className="text-[13px] text-muted">
-            We added <strong>{name}</strong> to the Week 49 board.
+            We added <strong>{name}</strong> to our daily AI directory.
           </p>
           <div className="flex justify-center gap-3 pt-2">
             <button
               type="button"
               onClick={() => onNavigate('/')}
-              className="rounded-lg bg-ink text-paper px-4 py-2 text-[12.5px] font-semibold"
+              className="rounded-lg bg-[#0367FC] text-white px-4 py-2 text-[12.5px] font-semibold"
             >
-              View on Launch Board
+              View on Daily Directory
             </button>
             <button
               type="button"

@@ -8,7 +8,7 @@ import { RightSidebar } from './components/RightSidebar';
 import { TopHeader } from './components/TopHeader';
 import { MobileNav } from './components/MobileNav';
 import { MobileDrawer } from './components/MobileDrawer';
-import { LaunchWeeksStrip } from './components/LaunchWeeksStrip';
+import { LaunchWeeksStrip, DailyFeedMode } from './components/LaunchWeeksStrip';
 import { LaunchHeroCard } from './components/LaunchHeroCard';
 import { StatsTrafficCard } from './components/StatsTrafficCard';
 import { LaunchRowCard } from './components/LaunchRowCard';
@@ -16,6 +16,7 @@ import { FeaturedSpotAd } from './components/FeaturedSpotAd';
 import { SearchModal } from './components/SearchModal';
 import { PricingPage } from './pages/PricingPage';
 import { SponsorPage } from './pages/SponsorPage';
+import { AboutPage } from './pages/AboutPage';
 import {
   LeaderboardPage,
   SearchPage,
@@ -63,7 +64,7 @@ function getInitialRoute(): RoutePath {
 
 export default function App() {
   const [route, setRoute] = useState<RoutePath>(getInitialRoute);
-  const [selectedWeek, setSelectedWeek] = useState<number>(49);
+  const [feedMode, setFeedMode] = useState<DailyFeedMode>('all');
   const [toolsLoaded, setToolsLoaded] = useState(false);
   const [products, setProducts] = useState<LaunchProduct[]>(() => {
     let custom: LaunchProduct[] = [];
@@ -307,7 +308,7 @@ export default function App() {
       }
       return next;
     });
-    setSelectedWeek(49);
+    setFeedMode('all');
   };
 
   const handleToggleSave = (id: string) => {
@@ -316,27 +317,56 @@ export default function App() {
     );
   };
 
-  const activeWeekInfo =
-    WEEKS_DATA.find((w) => w.week === selectedWeek) || WEEKS_DATA[8];
+  const activeWeekInfo = WEEKS_DATA[8];
 
-  const weekProducts = useMemo(() => {
-    const matches = products.filter((p) => p.week === selectedWeek);
-    // Keep same order by votes descending, boosted priority among ties
-    return [...matches].sort((a, b) => {
-      if (b.votes !== a.votes) return b.votes - a.votes;
-      if (Boolean(b.boosted) !== Boolean(a.boosted)) return b.boosted ? 1 : -1;
-      return 0;
-    });
-  }, [products, selectedWeek]);
+  const latestLaunchDate = useMemo(() => {
+    const dated = products
+      .map((p) => p.launchedAt)
+      .filter((d): d is string => Boolean(d))
+      .sort()
+      .reverse();
+    return dated[0] || '2026-12-05';
+  }, [products]);
 
-  const weekTotalVotes = useMemo(
-    () => weekProducts.reduce((sum, p) => sum + p.votes, 0),
-    [weekProducts]
+  const todayCount = useMemo(
+    () => products.filter((p) => p.launchedAt === latestLaunchDate).length || 30,
+    [products, latestLaunchDate]
   );
 
-  const weekTotalVisits = useMemo(
-    () => weekProducts.reduce((sum, p) => sum + p.visits, 0),
-    [weekProducts]
+  const feedProducts = useMemo(() => {
+    let base = products;
+    if (feedMode === 'today') {
+      const todayMatches = products.filter((p) => p.launchedAt === latestLaunchDate);
+      base = todayMatches.length > 0 ? todayMatches : products.slice(0, 30);
+    } else if (feedMode === 'freemium') {
+      base = products.filter((p) =>
+        (p.pricing || '').toLowerCase().includes('free')
+      );
+    }
+
+    if (feedMode === 'top') {
+      return [...base].sort((a, b) => {
+        if (b.votes !== a.votes) return b.votes - a.votes;
+        if (Boolean(b.boosted) !== Boolean(a.boosted)) return b.boosted ? 1 : -1;
+        return 0;
+      });
+    }
+
+    return [...base].sort((a, b) => {
+      if (Boolean(b.boosted) !== Boolean(a.boosted)) return b.boosted ? 1 : -1;
+      if (b.votes !== a.votes) return b.votes - a.votes;
+      return 0;
+    });
+  }, [products, feedMode, latestLaunchDate]);
+
+  const totalVotes = useMemo(
+    () => products.reduce((sum, p) => sum + p.votes, 0),
+    [products]
+  );
+
+  const totalVisits = useMemo(
+    () => products.reduce((sum, p) => sum + p.visits, 0),
+    [products]
   );
 
   const detailSlug = route.startsWith('/p/') ? route.slice(3) : null;
@@ -437,13 +467,10 @@ export default function App() {
         );
       case '/about':
         return (
-          <StaticInfoPage
-            title="About AIRABoost"
-            subtitle="A weekly launch board built for indie makers and early adopters."
-            body={[
-              'AIRABoost resets every Monday at 00:00 UTC so every new SaaS, AI tool, and side project gets seven full days of fair visibility.',
-              'Unlike noisy daily feeds dominated by VC launches, indie makers can launch free or Boost once for $4.99 with zero subscriptions.',
-            ]}
+          <AboutPage
+            totalProducts={Math.max(products.length, TOTAL_ALTERN_COUNT)}
+            totalCategories={PRODUCT_CATEGORIES.length - 1}
+            totalAlternatives={TOTAL_PROPRIETARY_COUNT}
             onNavigate={navigate}
           />
         );
@@ -470,17 +497,20 @@ export default function App() {
         return (
           <>
             <LaunchWeeksStrip
-              selectedWeek={selectedWeek}
-              onSelectWeek={setSelectedWeek}
+              activeMode={feedMode}
+              onSelectMode={(mode) => {
+                setFeedMode(mode);
+                setVisibleCount(30);
+              }}
+              totalCount={Math.max(products.length, TOTAL_ALTERN_COUNT)}
+              todayCount={todayCount}
+              latestDate={latestLaunchDate}
             />
 
             <div className="px-3 sm:px-5 pt-4 pb-10 space-y-5">
               {/* Launch Hero Card */}
               <LaunchHeroCard
-                totalProducts={Math.max(
-                  weekProducts.length,
-                  selectedWeek === 49 ? TOTAL_ALTERN_COUNT : 0
-                )}
+                totalProducts={Math.max(products.length, TOTAL_ALTERN_COUNT)}
                 totalCategories={PRODUCT_CATEGORIES.length - 1}
                 totalAlternatives={TOTAL_PROPRIETARY_COUNT}
                 statsOpen={statsOpen}
@@ -491,13 +521,13 @@ export default function App() {
                 }}
               />
 
-              {/* Expandable Stats Summary Card (toggled via "Open stats" pill) */}
+              {/* Expandable Stats Summary Card */}
               {statsOpen && (
                 <StatsTrafficCard
                   weekInfo={activeWeekInfo}
-                  totalVotes={weekTotalVotes}
-                  totalProducts={Math.max(weekProducts.length, selectedWeek === 49 ? TOTAL_ALTERN_COUNT : 0)}
-                  totalVisits={weekTotalVisits}
+                  totalVotes={totalVotes}
+                  totalProducts={Math.max(products.length, TOTAL_ALTERN_COUNT)}
+                  totalVisits={totalVisits}
                   totalCategories={PRODUCT_CATEGORIES.length - 1}
                 />
               )}
@@ -538,7 +568,7 @@ export default function App() {
               </div>
 
               {/* Category quick filter */}
-              {weekProducts.length > 0 && (
+              {feedProducts.length > 0 && (
                 <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
                   {Array.from(
                     new Set([
@@ -576,7 +606,7 @@ export default function App() {
               )}
 
               {/* Filter & Sort Bar */}
-              {weekProducts.length > 0 && (
+              {feedProducts.length > 0 && (
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-1.5">
                     {[
@@ -618,18 +648,18 @@ export default function App() {
               )}
 
               {/* Product Launch Feed with Inline Featured Ad after Rank #3 */}
-              {weekProducts.length > 0 ? (
+              {feedProducts.length > 0 ? (
                 (() => {
                   const q = boardQuery.trim().toLowerCase();
                   const searchedList = q
-                    ? weekProducts.filter(
+                    ? feedProducts.filter(
                         (p) =>
                           p.name.toLowerCase().includes(q) ||
                           p.tagline.toLowerCase().includes(q) ||
                           p.category.toLowerCase().includes(q) ||
                           p.domain.toLowerCase().includes(q)
                       )
-                    : weekProducts;
+                    : feedProducts;
                   const categoryList =
                     selectedBoardCategory === 'All'
                       ? searchedList
@@ -735,20 +765,18 @@ export default function App() {
               ) : (
                 <div className="rounded-2xl dot-border bg-surface p-8 text-center space-y-2">
                   <div className="text-[14px] font-semibold text-ink">
-                    {activeWeekInfo.status === 'upcoming'
-                      ? `${activeWeekInfo.label} opens soon`
-                      : `No tools listed for ${activeWeekInfo.label} yet`}
+                    No tools listed yet
                   </div>
                   <p className="text-[12.5px] text-muted">
-                    This board is clean and ready for your own tools, or submit a launch now.
+                    Add your tools or submit a new AI product now.
                   </p>
                   <div className="pt-2 flex items-center justify-center gap-2">
                     <button
                       type="button"
                       onClick={() => navigate('/submit')}
-                      className="rounded-lg bg-ink text-paper px-3.5 py-1.5 text-[12px] font-semibold"
+                      className="rounded-lg bg-[#0367FC] text-white px-3.5 py-1.5 text-[12px] font-semibold"
                     >
-                      + Submit launch
+                      + Submit tool
                     </button>
                   </div>
                 </div>

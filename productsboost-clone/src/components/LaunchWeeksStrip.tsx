@@ -1,79 +1,73 @@
 import React from 'react';
-import { ChevronLeft, ChevronRight, CalendarDays } from 'lucide-react';
-import { WEEKS_DATA } from '../data/mockData';
+import { CalendarCheck2 } from 'lucide-react';
+
+export type DailyFeedMode = 'all' | 'today' | 'top' | 'freemium';
 
 interface LaunchWeeksStripProps {
-  selectedWeek: number;
-  onSelectWeek: (week: number) => void;
+  activeMode: DailyFeedMode;
+  onSelectMode: (mode: DailyFeedMode) => void;
+  totalCount: number;
+  todayCount: number;
+  latestDate?: string;
 }
 
 export const LaunchWeeksStrip: React.FC<LaunchWeeksStripProps> = ({
-  selectedWeek,
-  onSelectWeek,
+  activeMode,
+  onSelectMode,
+  totalCount,
+  todayCount,
+  latestDate = '2026-12-05',
 }) => {
-  const pillWeeks = WEEKS_DATA.filter((w) => w.week >= 47 && w.week <= 52);
+  const tabs: { id: DailyFeedMode; label: string; dot?: boolean }[] = [
+    { id: 'all', label: `All tools (${totalCount})` },
+    { id: 'today', label: `Added today (+${todayCount})`, dot: true },
+    { id: 'top', label: 'Most upvoted' },
+    { id: 'freemium', label: 'Free & Freemium' },
+  ];
 
   return (
     <nav
-      aria-label="Launch weeks"
+      aria-label="Daily directory views"
       className="px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2.5 border-b border-line bg-surface/80"
     >
       <div className="hidden md:flex items-center gap-1.5 shrink-0 text-[11px] font-semibold uppercase tracking-wider text-muted">
-        <CalendarDays className="w-3.5 h-3.5 text-[#0367FC]" />
-        <span>Sprints</span>
+        <CalendarCheck2 className="w-3.5 h-3.5 text-[#0367FC]" />
+        <span>Daily feed</span>
       </div>
 
-      {/* Original segmented sprint switcher */}
+      {/* Segmented Daily View Switcher */}
       <div className="flex-1 flex items-center justify-start sm:justify-center overflow-x-auto no-scrollbar">
         <div className="inline-flex items-center gap-1 rounded-xl bg-sunk p-1 border border-line/80">
-          {pillWeeks.map((w) => {
-            const active = w.week === selectedWeek;
+          {tabs.map((tab) => {
+            const active = tab.id === activeMode;
             return (
               <button
-                key={w.week}
+                key={tab.id}
                 type="button"
-                onClick={() => onSelectWeek(w.week)}
-                title={`${w.label} (${w.dateRange})`}
+                onClick={() => onSelectMode(tab.id)}
                 className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[12px] font-medium whitespace-nowrap transition-all shrink-0 ${
                   active
                     ? 'bg-[#0367FC] text-white font-semibold shadow-2xs'
                     : 'text-muted hover:text-ink hover:bg-surface/80'
                 }`}
               >
-                {w.status === 'live' && (
+                {tab.dot && (
                   <span
                     className={`w-1.5 h-1.5 rounded-full ${
                       active ? 'bg-[#D2F801]' : 'bg-[#0367FC]'
                     }`}
                   />
                 )}
-                <span>{w.label}</span>
+                <span>{tab.label}</span>
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* Grouped stepper controls on right */}
-      <div className="inline-flex items-center rounded-lg border border-line bg-surface overflow-hidden shrink-0">
-        <button
-          type="button"
-          onClick={() => onSelectWeek(Math.max(41, selectedWeek - 1))}
-          disabled={selectedWeek <= 41}
-          aria-label="Previous week"
-          className="w-7 h-7 flex items-center justify-center text-muted hover:text-ink hover:bg-sunk disabled:opacity-35 transition-colors border-r border-line"
-        >
-          <ChevronLeft className="w-3.5 h-3.5" />
-        </button>
-        <button
-          type="button"
-          onClick={() => onSelectWeek(Math.min(52, selectedWeek + 1))}
-          disabled={selectedWeek >= 52}
-          aria-label="Next week"
-          className="w-7 h-7 flex items-center justify-center text-muted hover:text-ink hover:bg-sunk disabled:opacity-35 transition-colors"
-        >
-          <ChevronRight className="w-3.5 h-3.5" />
-        </button>
+      <div className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 py-1 text-[11px] font-medium text-muted shrink-0">
+        <span className="w-1.5 h-1.5 rounded-full bg-[#D2F801] ring-1 ring-[#161616]/25" />
+        <span>Updated {latestDate}</span>
       </div>
     </nav>
   );

@@ -27,7 +27,7 @@ export const LaunchHeroCard: React.FC<LaunchHeroCardProps> = ({
 
   return (
     <section
-      aria-label="Launch your product"
+      aria-label="Daily AI tools directory"
       className="grid grid-cols-1 md:grid-cols-12 gap-3"
     >
       {/* Left Main Command Bento (Black Charcoal + Vibrant Blue + Click Lime) */}
@@ -45,19 +45,19 @@ export const LaunchHeroCard: React.FC<LaunchHeroCardProps> = ({
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D2F801] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#161616]">
               <Sparkles className="w-3 h-3" />
-              AIRABoost Weekly Board
+              DAILY AI DIRECTORY
             </span>
-            <span className="text-[11px] font-medium text-white/60">
-              Mon – Sun · Ranked by upvotes
+            <span className="text-[11px] font-medium text-white/65">
+              Updated daily · +30 tools across categories
             </span>
           </div>
 
           <div>
             <h1 className="text-[20px] sm:text-[23px] font-bold tracking-tight text-white leading-snug">
-              Product launches this week
+              Daily AI tool discoveries
             </h1>
             <p className="mt-1.5 text-[13px] text-white/75 leading-relaxed">
-              AIRABoost is a weekly launch board for indie makers. New SaaS, AI tools and side projects, ranked by upvotes from Monday to Sunday.
+              I find, review, and add 30 new AI tools across different categories every single day — discover useful software, save your favorites, or submit your product anytime.
             </p>
           </div>
         </div>
@@ -81,7 +81,7 @@ export const LaunchHeroCard: React.FC<LaunchHeroCardProps> = ({
             type="submit"
             className="h-10 rounded-lg bg-[#D2F801] text-[#161616] hover:brightness-95 px-4 text-[12.5px] font-bold inline-flex items-center justify-center gap-1.5 transition-all whitespace-nowrap shrink-0 shadow-xs"
           >
-            <span>Launch free</span>
+            <span>Add your tool</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </form>
@@ -93,7 +93,7 @@ export const LaunchHeroCard: React.FC<LaunchHeroCardProps> = ({
           <span className="text-[12px] font-semibold text-ink">Directory pulse</span>
           <span className="inline-flex items-center gap-1 rounded-full bg-[#ebf3ff] dark:bg-[#0c1e3a] px-2 py-0.5 text-[10px] font-semibold text-[#0367FC] dark:text-[#66a3ff]">
             <span className="w-1.5 h-1.5 rounded-full bg-[#0367FC]" />
-            Live
+            Daily Live
           </span>
         </div>
 

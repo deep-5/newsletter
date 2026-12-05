@@ -339,7 +339,7 @@ export const ProductDetailPage: React.FC<{
         onClick={() => onNavigate('/')}
         className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-muted hover:text-ink transition-colors"
       >
-        <ArrowLeft className="w-3.5 h-3.5" /> Back to Week {product.week} board
+        <ArrowLeft className="w-3.5 h-3.5" /> Back to daily directory
       </button>
 
       {/* Main Header Card */}
@@ -427,7 +427,7 @@ export const ProductDetailPage: React.FC<{
           <span className="inline-flex items-center gap-1">
             <MousePointerClick className="w-3.5 h-3.5" /> {product.visits} visits
           </span>
-          <span>Launched Week {product.week}, {product.year}</span>
+          <span>Added {product.launchedAt || 'Daily'}</span>
           <span>by {product.makerName}</span>
         </div>
 
