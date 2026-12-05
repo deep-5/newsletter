@@ -1,12 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  CirclePlus,
   LayoutDashboard,
   LogIn,
   LogOut,
   Menu,
   Moon,
-  Plus,
+  Rocket,
   Search,
   Sun,
 } from 'lucide-react';
@@ -76,13 +75,17 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
           className="flex items-center gap-2.5 group shrink-0"
         >
           <AiraBoostLogo size={30} />
-          <span className="tracking-[-0.03em] text-[18px] text-ink leading-none font-bold">
-            airaboost
+          <span className="tracking-[-0.03em] text-[18px] leading-none font-extrabold flex items-center">
+            <span className="text-ink">AIRA</span>
+            <span className="text-[#0367FC]">Boost</span>
+          </span>
+          <span className="hidden sm:inline-flex items-center rounded-md bg-sunk border border-line px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted">
+            AI Directory
           </span>
         </button>
       </div>
 
-      {/* Right: Mobile Search + Launch Pill + Theme Toggle + Sign in / Profile */}
+      {/* Right: Mobile Search + Submit CTA + Theme Toggle + Sign in / Profile */}
       <div className="flex items-center gap-2 shrink-0">
         <button
           type="button"
@@ -96,12 +99,10 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
         <button
           type="button"
           onClick={() => onNavigate('/submit')}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#161616] dark:bg-white text-white dark:text-[#161616] pl-2 pr-3.5 py-1.5 text-[12.5px] font-semibold hover:opacity-90 transition-opacity shadow-xs whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[#0367FC] hover:bg-[#0255d4] text-white px-3.5 py-2 text-[12.5px] font-semibold transition-colors shadow-xs whitespace-nowrap"
         >
-          <span className="w-5 h-5 rounded-full bg-[#D2F801] text-[#161616] flex items-center justify-center shrink-0">
-            <Plus className="w-3.5 h-3.5" strokeWidth={2.6} />
-          </span>
-          <span>Launch</span>
+          <Rocket className="w-3.5 h-3.5 text-[#D2F801]" strokeWidth={2.3} />
+          <span>Submit tool</span>
         </button>
 
         <button
@@ -120,9 +121,10 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
               onClick={() => setProfileOpen((v) => !v)}
               aria-label="Account menu"
               aria-expanded={profileOpen}
-              className="w-9 h-9 rounded-full bg-[#0367FC] text-white text-[13px] font-bold flex items-center justify-center border border-white/20 shadow-xs hover:opacity-90 transition-opacity shrink-0"
+              className="relative w-9 h-9 rounded-xl bg-[#161616] dark:bg-white text-white dark:text-[#161616] text-[13px] font-bold flex items-center justify-center border border-line shadow-xs hover:opacity-90 transition-opacity shrink-0"
             >
               {userInitial}
+              <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#D2F801] ring-2 ring-paper" />
             </button>
 
             {profileOpen && (
@@ -152,7 +154,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
                   }}
                   className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-[12.5px] text-ink-soft hover:text-ink hover:bg-sunk text-left transition-colors"
                 >
-                  <CirclePlus className="w-3.5 h-3.5 text-muted" />
+                  <Rocket className="w-3.5 h-3.5 text-muted" />
                   <span>Submit launch</span>
                 </button>
                 <div className="my-1 border-t border-line" />
