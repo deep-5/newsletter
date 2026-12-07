@@ -22,6 +22,8 @@ export type RoutePath =
   | '/contact'
   | `/p/${string}`;
 
+export type ModerationStatus = 'pending' | 'approved' | 'rejected';
+
 export interface LaunchProduct {
   id: string;
   slug: string;
@@ -48,6 +50,9 @@ export interface LaunchProduct {
   screenshot?: string;
   tags?: string[];
   features?: string[];
+  moderationStatus?: ModerationStatus;
+  submittedByEmail?: string;
+  rejectionReason?: string;
 }
 
 export interface WeekInfo {
@@ -94,4 +99,61 @@ export interface BookedAd {
   ctaText: string;
   weekLabel: string;
   bannerUrl?: string;
+  ownerEmail?: string;
+}
+
+export interface RegisteredUser {
+  id: string;
+  name: string;
+  email: string;
+  role: 'user' | 'maker' | 'admin';
+  status: 'active' | 'banned';
+  joinedAt: string;
+  lastActiveAt: string;
+  launchesCount: number;
+  provider: 'local' | 'supabase';
+}
+
+export interface PaymentRecord {
+  id: string;
+  orderNumber: string;
+  userEmail: string;
+  plan: 'boost' | 'featured_ad' | 'sidebar_ad';
+  itemLabel: string;
+  amountUsd: number;
+  status: 'paid' | 'pending' | 'refunded';
+  gateway: 'checkout_pending' | 'stripe_live' | 'manual';
+  createdAt: string;
+}
+
+export interface NewsletterSubscriber {
+  id: string;
+  email: string;
+  source: string;
+  status: 'active' | 'unsubscribed';
+  subscribedAt: string;
+}
+
+export interface SearchLogEntry {
+  query: string;
+  count: number;
+  lastSearchedAt: string;
+}
+
+export interface AuditLogEntry {
+  id: string;
+  actorEmail: string;
+  action: string;
+  target: string;
+  details: string;
+  createdAt: string;
+}
+
+export interface SiteSettings {
+  boostPriceUsd: number;
+  featuredAdPriceUsd: number;
+  sidebarAdPriceUsd: number;
+  dailyDropSize: number;
+  autoApproveSubmissions: boolean;
+  maintenanceBanner: string;
 }

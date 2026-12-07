@@ -12,6 +12,7 @@ interface SearchModalProps {
   onClose: () => void;
   products: LaunchProduct[];
   onNavigate: (route: RoutePath) => void;
+  onRecordSearch?: (query: string) => void;
 }
 
 export const SearchModal: React.FC<SearchModalProps> = ({
@@ -19,6 +20,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
   onClose,
   products,
   onNavigate,
+  onRecordSearch,
 }) => {
   const [query, setQuery] = useState('');
   const [altTargets, setAltTargets] = useState<ProprietaryTarget[]>(
@@ -142,10 +144,11 @@ export const SearchModal: React.FC<SearchModalProps> = ({
             <button
               key={item.id}
               type="button"
-              onClick={() => {
-                onClose();
-                onNavigate(`/p/${item.slug}`);
-              }}
+                onClick={() => {
+                  if (q.length >= 2) onRecordSearch?.(q);
+                  onClose();
+                  onNavigate(`/p/${item.slug}`);
+                }}
               className="w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl hover:bg-sunk text-left transition-colors"
             >
               <div className="flex items-center gap-3 min-w-0">

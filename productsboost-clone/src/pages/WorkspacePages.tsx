@@ -19,7 +19,16 @@ export const SubmitPage: React.FC<{
   userEmail: string | null;
   onAddLaunch: (product: LaunchProduct) => void;
   initialUrl?: string;
-}> = ({ onNavigate, userEmail, onAddLaunch, initialUrl = '' }) => {
+  autoApprove?: boolean;
+  boostPriceUsd?: number;
+}> = ({
+  onNavigate,
+  userEmail,
+  onAddLaunch,
+  initialUrl = '',
+  autoApprove = false,
+  boostPriceUsd = 4.99,
+}) => {
   const [name, setName] = useState('');
   const [url, setUrl] = useState(initialUrl);
   useEffect(() => {
@@ -27,6 +36,8 @@ export const SubmitPage: React.FC<{
   }, [initialUrl]);
   const [tagline, setTagline] = useState('');
   const [category, setCategory] = useState('AI');
+  const [pricing, setPricing] = useState<'Free' | 'Freemium' | 'Paid'>('Freemium');
+  const [submitEmail, setSubmitEmail] = useState(userEmail || '');
   const [boosted, setBoosted] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [done, setDone] = useState(false);
@@ -36,6 +47,8 @@ export const SubmitPage: React.FC<{
     if (!name.trim() || !url.trim() || !tagline.trim()) return;
     let domain = url.replace(/^https?:\/\//, '').split('/')[0];
     if (!domain) domain = `${name.toLowerCase().replace(/\s+/g, '')}.com`;
+    const contactEmail = submitEmail.trim().toLowerCase() || userEmail || '';
+    const todayIst = new Date(Date.now() + 5.5 * 60 * 60 * 1000).toISOString().slice(0, 10);
 
     const newProduct: LaunchProduct = {
       id: `custom-${Date.now()}`,
@@ -44,21 +57,24 @@ export const SubmitPage: React.FC<{
       tagline: tagline.trim(),
       description: tagline.trim(),
       category,
+      pricing,
       domain,
       url: url.startsWith('http') ? url : `https://${url}`,
       visits: 1,
       votes: 1,
-      makerName: userEmail ? userEmail.split('@')[0] : 'Indie Maker',
-      makerInitial: (userEmail || name).charAt(0).toUpperCase(),
+      makerName: contactEmail ? contactEmail.split('@')[0] : 'Indie Maker',
+      makerInitial: (contactEmail || name).charAt(0).toUpperCase(),
       makerColor: '#09090b',
       boosted,
       verified: boosted,
       week: 49,
-      year: 2026,
+      year: new Date().getUTCFullYear(),
       logoBg: '#18181b',
       logoFg: '#ffffff',
       logoIcon: name.charAt(0).toUpperCase(),
-      launchedAt: '2026-12-03',
+      launchedAt: todayIst,
+      moderationStatus: autoApprove ? 'approved' : 'pending',
+      submittedByEmail: contactEmail || undefined,
     };
     onAddLaunch(newProduct);
     setDone(true);
@@ -93,9 +109,19 @@ export const SubmitPage: React.FC<{
       {done ? (
         <div className="rounded-2xl border border-line bg-surface p-6 text-center space-y-3">
           <CheckCircle2 className="w-10 h-10 text-[#0367FC] mx-auto" />
-          <h2 className="text-[18px] font-bold text-ink">Your product is live on AIRABoost!</h2>
+          <h2 className="text-[18px] font-bold text-ink">
+            {autoApprove ? 'Your product is live on AIRABoost!' : 'Submitted for Admin Review!'}
+          </h2>
           <p className="text-[13px] text-muted">
-            We added <strong>{name}</strong> to our daily AI directory.
+            {autoApprove ? (
+              <>
+                We added <strong>{name}</strong> to our daily AI directory.
+              </>
+            ) : (
+              <>
+                <strong>{name}</strong> has been placed in our moderation queue and will go live as soon as an admin approves it.
+              </>
+            )}
           </p>
           <div className="flex justify-center gap-3 pt-2">
             <button
@@ -168,12 +194,37 @@ export const SubmitPage: React.FC<{
             />
           </div>
 
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label className="block text-[12px] font-medium text-ink-soft mb-1">Pricing model</label>
+              <select
+                value={pricing}
+                onChange={(e) => setPricing(e.target.value as 'Free' | 'Freemium' | 'Paid')}
+                className="w-full h-10 rounded-xl border border-line bg-surface px-3 text-[13px] text-ink focus:outline-none focus:border-ink"
+              >
+                <option value="Freemium">Freemium</option>
+                <option value="Free">Free</option>
+                <option value="Paid">Paid</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-[12px] font-medium text-ink-soft mb-1">Maker contact email</label>
+              <input
+                type="email"
+                value={submitEmail}
+                onChange={(e) => setSubmitEmail(e.target.value)}
+                placeholder="you@yourdomain.com"
+                className="w-full h-10 rounded-xl border border-line bg-surface px-3 text-[13px] text-ink focus:outline-none focus:border-ink"
+              />
+            </div>
+          </div>
+
           <label className="flex items-center justify-between rounded-xl border border-[#0367FC]/35 bg-[#ebf3ff]/65 dark:bg-[#0c1e3a]/70 p-3.5 cursor-pointer">
             <div className="flex items-center gap-2.5">
               <Sparkles className="w-4 h-4 text-[#0367FC] dark:text-[#66a3ff]" />
               <div>
                 <div className="text-[13px] font-semibold text-ink">
-                  Boost this launch · $4.99 <span className="text-muted font-normal">one-time</span>
+                  Boost this launch · ${boostPriceUsd} <span className="text-muted font-normal">one-time</span>
                 </div>
                 <div className="text-[11.5px] text-muted">
                   Blue verified badge, priority daily placement &amp; permanent dofollow link
@@ -194,7 +245,7 @@ export const SubmitPage: React.FC<{
               className="h-10 rounded-full bg-ink text-paper px-5 text-[13px] font-semibold inline-flex items-center gap-1.5"
             >
               <CirclePlus className="w-4 h-4" />
-              <span>{boosted ? 'Submit & Boost · $4.99' : 'Submit launch'}</span>
+              <span>{boosted ? `Submit & Boost · $${boostPriceUsd}` : 'Submit launch'}</span>
             </button>
             {!userEmail && (
               <button
@@ -326,9 +377,27 @@ export const DashboardPage: React.FC<{
                   size="sm"
                 />
                 <div className="min-w-0">
-                  <div className="text-[14px] font-semibold text-ink truncate">{item.name}</div>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <div className="text-[14px] font-semibold text-ink truncate">{item.name}</div>
+                    {item.moderationStatus === 'pending' && (
+                      <span className="rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-300 px-2 py-0.5 text-[10px] font-semibold">
+                        Pending review
+                      </span>
+                    )}
+                    {item.moderationStatus === 'rejected' && (
+                      <span className="rounded-full bg-red-500/15 text-red-600 dark:text-red-300 px-2 py-0.5 text-[10px] font-semibold">
+                        Rejected
+                      </span>
+                    )}
+                    {(!item.moderationStatus || item.moderationStatus === 'approved') && (
+                      <span className="rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 px-2 py-0.5 text-[10px] font-semibold">
+                        Live
+                      </span>
+                    )}
+                  </div>
                   <div className="text-[12px] text-muted">
                     Added {item.launchedAt || 'Today'} · {item.votes} upvotes · {item.visits} visits
+                    {item.rejectionReason ? ` · Note: ${item.rejectionReason}` : ''}
                   </div>
                 </div>
               </div>
@@ -402,14 +471,25 @@ export const DashboardPage: React.FC<{
   );
 };
 
-/* ========================= LOGIN (/login) ========================= */
+/* ========================= LOGIN & SIGNUP (/login) ========================= */
 export const LoginPage: React.FC<{
   userEmail?: string | null;
-  onSignIn: (email: string) => void;
+  onAuthSubmit: (params: {
+    mode: 'signup' | 'login';
+    name: string;
+    email: string;
+    password: string;
+  }) => Promise<{ ok: boolean; message?: string }>;
   onSignOut?: () => void;
   onNavigate: (r: RoutePath) => void;
-}> = ({ userEmail, onSignIn, onSignOut, onNavigate }) => {
+}> = ({ userEmail, onAuthSubmit, onSignOut, onNavigate }) => {
+  const [mode, setMode] = useState<'signup' | 'login'>('signup');
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [infoMsg, setInfoMsg] = useState<string | null>(null);
 
   if (userEmail) {
     return (
@@ -445,28 +525,98 @@ export const LoginPage: React.FC<{
     );
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const trimmed = email.trim();
-    if (!trimmed || !trimmed.includes('@')) return;
-    onSignIn(trimmed);
+    setErrorMsg(null);
+    setInfoMsg(null);
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail || !trimmedEmail.includes('@')) {
+      setErrorMsg('Please enter a valid email address.');
+      return;
+    }
+    if (password.length < 6) {
+      setErrorMsg('Password must be at least 6 characters.');
+      return;
+    }
+    setLoading(true);
+    const res = await onAuthSubmit({
+      mode,
+      name: name.trim(),
+      email: trimmedEmail,
+      password,
+    });
+    setLoading(false);
+    if (!res.ok) {
+      setErrorMsg(res.message || 'Authentication failed.');
+      return;
+    }
+    if (res.message) {
+      setInfoMsg(res.message);
+      return;
+    }
     onNavigate('/dashboard');
   };
 
   return (
-    <div className="px-4 py-14 flex items-center justify-center">
+    <div className="px-4 py-12 flex items-center justify-center">
       <div className="w-full max-w-sm rounded-2xl border border-line bg-surface p-6 space-y-5 shadow-sm">
         <div className="space-y-1 text-center">
-          <h1 className="text-[20px] font-bold text-ink">Maker Workspace</h1>
+          <h1 className="text-[20px] font-bold text-ink">
+            {mode === 'signup' ? 'Create Maker Account' : 'Sign in to AIRABoost'}
+          </h1>
           <p className="text-[12.5px] text-muted">
-            Enter your email to save launches, bookmarks, and workspace details in this browser.
+            Save AI launches, upvotes, bookmarks, and maker workspace data.
           </p>
         </div>
 
+        <div className="grid grid-cols-2 rounded-xl bg-sunk p-1 border border-line text-[12px] font-semibold">
+          <button
+            type="button"
+            onClick={() => {
+              setMode('signup');
+              setErrorMsg(null);
+            }}
+            className={`py-1.5 rounded-lg transition-colors ${
+              mode === 'signup' ? 'bg-surface text-ink shadow-2xs' : 'text-muted hover:text-ink'
+            }`}
+          >
+            Sign Up
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setMode('login');
+              setErrorMsg(null);
+            }}
+            className={`py-1.5 rounded-lg transition-colors ${
+              mode === 'login' ? 'bg-surface text-ink shadow-2xs' : 'text-muted hover:text-ink'
+            }`}
+          >
+            Sign In
+          </button>
+        </div>
+
         <form onSubmit={handleSubmit} className="space-y-3">
+          {mode === 'signup' && (
+            <div>
+              <label htmlFor="maker-name" className="block text-[12px] font-medium text-ink-soft mb-1">
+                Full name
+              </label>
+              <input
+                id="maker-name"
+                type="text"
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Your name or studio"
+                className="w-full h-10 rounded-xl border border-line bg-surface px-3 text-[13px] text-ink placeholder:text-faint focus:outline-none focus:border-ink"
+              />
+            </div>
+          )}
+
           <div>
             <label htmlFor="maker-email" className="block text-[12px] font-medium text-ink-soft mb-1">
-              Work or maker email
+              Email address
             </label>
             <input
               id="maker-email"
@@ -479,16 +629,49 @@ export const LoginPage: React.FC<{
             />
           </div>
 
+          <div>
+            <label htmlFor="maker-password" className="block text-[12px] font-medium text-ink-soft mb-1">
+              Password
+            </label>
+            <input
+              id="maker-password"
+              type="password"
+              required
+              minLength={6}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Min 6 characters"
+              className="w-full h-10 rounded-xl border border-line bg-surface px-3 text-[13px] text-ink placeholder:text-faint focus:outline-none focus:border-ink"
+            />
+          </div>
+
+          {errorMsg && (
+            <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-[12px] text-red-600 dark:text-red-300">
+              {errorMsg}
+            </div>
+          )}
+
+          {infoMsg && (
+            <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-[12px] text-emerald-700 dark:text-emerald-300">
+              {infoMsg}
+            </div>
+          )}
+
           <button
             type="submit"
-            className="w-full h-10 rounded-xl bg-ink text-paper hover:opacity-90 text-[13px] font-semibold transition-opacity"
+            disabled={loading}
+            className="w-full h-10 rounded-xl bg-[#0367FC] hover:bg-[#0255d4] text-white text-[13px] font-semibold transition-colors disabled:opacity-60"
           >
-            Continue to workspace
+            {loading
+              ? 'Please wait...'
+              : mode === 'signup'
+                ? 'Create account'
+                : 'Sign in'}
           </button>
         </form>
 
         <p className="text-[11px] text-faint text-center">
-          Local browser profile only — by continuing, you agree to our{' '}
+          By continuing, you agree to our{' '}
           <button type="button" onClick={() => onNavigate('/terms')} className="underline">
             Terms
           </button>{' '}

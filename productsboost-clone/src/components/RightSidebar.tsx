@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Megaphone, ArrowUpRight, Share2, Check, Crown, Trophy, Shuffle } from 'lucide-react';
+import { Megaphone, ArrowUpRight, Share2, Check, Crown, Trophy, Shuffle, Mail } from 'lucide-react';
 import { BookedAd, RoutePath } from '../types';
 import { HALL_OF_FAME_WEEKS } from '../data/mockData';
 import { INITIAL_PROPRIETARY_TARGETS } from '../data/openAlternativesData';
@@ -9,14 +9,18 @@ interface RightSidebarProps {
   onNavigate: (route: RoutePath) => void;
   embedded?: boolean;
   sidebarAds?: BookedAd[];
+  onSubscribeNewsletter?: (email: string, source?: string) => { ok: boolean; duplicate?: boolean };
 }
 
 export const RightSidebar: React.FC<RightSidebarProps> = ({
   onNavigate,
   embedded = false,
   sidebarAds = [],
+  onSubscribeNewsletter,
 }) => {
   const [sharedCopied, setSharedCopied] = useState(false);
+  const [subEmail, setSubEmail] = useState('');
+  const [subStatus, setSubStatus] = useState<'idle' | 'subscribed' | 'duplicate'>('idle');
   const lastWeek = HALL_OF_FAME_WEEKS[0];
   const first = lastWeek?.winners?.[0];
   const second = lastWeek?.winners?.[1];
@@ -427,6 +431,69 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
           Feature now
         </button>
       </div>
+
+      {/* Daily AI Drops Newsletter Signup */}
+      {onSubscribeNewsletter && (
+        <div className="rounded-xl dot-border bg-surface p-3.5 space-y-2.5">
+          <div className="flex items-center gap-2">
+            <div className="w-7 h-7 rounded-lg bg-sunk border border-line flex items-center justify-center shrink-0">
+              <Mail className="w-3.5 h-3.5 text-[#0367FC]" />
+            </div>
+            <div className="min-w-0">
+              <div className="text-[12.5px] font-semibold text-ink leading-tight">
+                Daily AI Drops Digest
+              </div>
+              <div className="text-[10.5px] text-muted leading-tight mt-0.5">
+                Get 30 curated AI tools in your inbox
+              </div>
+            </div>
+          </div>
+
+          {subStatus === 'idle' ? (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                const res = onSubscribeNewsletter(subEmail, embedded ? 'Mobile Feed' : 'Right Sidebar');
+                if (res.ok) {
+                  setSubStatus(res.duplicate ? 'duplicate' : 'subscribed');
+                  setSubEmail('');
+                }
+              }}
+              className="flex gap-1.5"
+            >
+              <input
+                type="email"
+                required
+                value={subEmail}
+                onChange={(e) => setSubEmail(e.target.value)}
+                placeholder="you@email.com"
+                aria-label="Newsletter email"
+                className="flex-1 min-w-0 h-8 rounded-lg border border-line bg-sunk/50 px-2.5 text-[11.5px] text-ink placeholder:text-faint focus:outline-none focus:border-[#0367FC]"
+              />
+              <button
+                type="submit"
+                className="h-8 px-2.5 rounded-lg bg-ink text-paper text-[11px] font-semibold shrink-0 hover:opacity-90"
+              >
+                Join
+              </button>
+            </form>
+          ) : (
+            <div className="rounded-lg bg-sunk/70 border border-line px-2.5 py-2 text-[11px] text-ink flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5">
+                <Check className="w-3.5 h-3.5 text-[#11704b]" />
+                {subStatus === 'duplicate' ? 'Already subscribed!' : 'Subscribed to Daily Drops!'}
+              </span>
+              <button
+                type="button"
+                onClick={() => setSubStatus('idle')}
+                className="text-[10.5px] text-muted hover:text-ink underline"
+              >
+                Add another
+              </button>
+            </div>
+          )}
+        </div>
+      )}
       </div>
     </aside>
   );

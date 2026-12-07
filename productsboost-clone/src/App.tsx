@@ -1,6 +1,27 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
-import { BookedAd, LaunchProduct, RoutePath, ThemeMode } from './types';
+import {
+  AuditLogEntry,
+  BookedAd,
+  LaunchProduct,
+  NewsletterSubscriber,
+  PaymentRecord,
+  RegisteredUser,
+  RoutePath,
+  SearchLogEntry,
+  SiteSettings,
+  ThemeMode,
+} from './types';
+import {
+  clearStoredAuthToken,
+  isSupabaseConfigured,
+  supabaseDeleteRow,
+  supabaseFetchTable,
+  supabaseSignIn,
+  supabaseSignUp,
+  supabaseUpdateRow,
+  supabaseUpsertRow,
+} from './lib/supabase';
 import { PRODUCTS_DATA, PRODUCT_CATEGORIES, TOTAL_ALTERN_COUNT, WEEKS_DATA } from './data/mockData';
 import { TOTAL_PROPRIETARY_COUNT } from './data/openAlternativesData';
 import { LeftSidebar } from './components/LeftSidebar';
@@ -172,6 +193,129 @@ export default function App() {
       return [defaultSpot1];
     }
   });
+
+  const [registeredUsers, setRegisteredUsers] = useState<RegisteredUser[]>(() => {
+    try {
+      const raw = localStorage.getItem('pb_registered_users_v1');
+      if (raw) return JSON.parse(raw) as RegisteredUser[];
+    } catch {
+      // ignore
+    }
+    return [
+      {
+        id: 'owner-deep',
+        name: 'Deep Kumar (Owner)',
+        email: 'deepkumarnandvana8134@gmail.com',
+        role: 'admin',
+        status: 'active',
+        joinedAt: '2026-12-01T00:00:00Z',
+        lastActiveAt: new Date().toISOString(),
+        launchesCount: 0,
+        provider: 'local',
+      },
+    ];
+  });
+
+  const [payments, setPayments] = useState<PaymentRecord[]>(() => {
+    try {
+      const raw = localStorage.getItem('pb_payments_v1');
+      return raw ? (JSON.parse(raw) as PaymentRecord[]) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const [subscribers, setSubscribers] = useState<NewsletterSubscriber[]>(() => {
+    try {
+      const raw = localStorage.getItem('pb_subscribers_v1');
+      return raw ? (JSON.parse(raw) as NewsletterSubscriber[]) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const [auditLogs, setAuditLogs] = useState<AuditLogEntry[]>(() => {
+    try {
+      const raw = localStorage.getItem('pb_audit_logs_v1');
+      return raw ? (JSON.parse(raw) as AuditLogEntry[]) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const [searchLogs, setSearchLogs] = useState<SearchLogEntry[]>(() => {
+    try {
+      const raw = localStorage.getItem('pb_search_logs_v1');
+      return raw ? (JSON.parse(raw) as SearchLogEntry[]) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const [siteSettings, setSiteSettings] = useState<SiteSettings>(() => {
+    const defaults: SiteSettings = {
+      boostPriceUsd: 4.99,
+      featuredAdPriceUsd: 29,
+      sidebarAdPriceUsd: 9,
+      dailyDropSize: 30,
+      autoApproveSubmissions: false,
+      maintenanceBanner: '',
+    };
+    try {
+      const raw = localStorage.getItem('pb_site_settings_v1');
+      return raw ? { ...defaults, ...(JSON.parse(raw) as Partial<SiteSettings>) } : defaults;
+    } catch {
+      return defaults;
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('pb_registered_users_v1', JSON.stringify(registeredUsers));
+    } catch {
+      // ignore
+    }
+  }, [registeredUsers]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('pb_payments_v1', JSON.stringify(payments));
+    } catch {
+      // ignore
+    }
+  }, [payments]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('pb_subscribers_v1', JSON.stringify(subscribers));
+    } catch {
+      // ignore
+    }
+  }, [subscribers]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('pb_audit_logs_v1', JSON.stringify(auditLogs));
+    } catch {
+      // ignore
+    }
+  }, [auditLogs]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('pb_search_logs_v1', JSON.stringify(searchLogs));
+    } catch {
+      // ignore
+    }
+  }, [searchLogs]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('pb_site_settings_v1', JSON.stringify(siteSettings));
+    } catch {
+      // ignore
+    }
+  }, [siteSettings]);
 
   useEffect(() => {
     try {
@@ -395,17 +539,421 @@ export default function App() {
     );
   };
 
+  const appendAuditLog = React.useCallback(
+    (action: string, target: string, details: string, actor = 'deepkumarnandvana8134@gmail.com') => {
+      const entry: AuditLogEntry = {
+        id: `log-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        actorEmail: actor,
+        action,
+        target,
+        details,
+        createdAt: new Date().toISOString(),
+      };
+      setAuditLogs((prev) => [entry, ...prev].slice(0, 250));
+      void supabaseUpsertRow('audit_logs', {
+        id: entry.id,
+        actor_email: entry.actorEmail,
+        action: entry.action,
+        target: entry.target,
+        details: entry.details,
+        created_at: entry.createdAt,
+      });
+    },
+    []
+  );
+
+  const syncFromCloud = React.useCallback(async () => {
+    if (!isSupabaseConfigured()) return false;
+    const [profilesRows, subRows, payRows, adRows, logRows, settingsRows, toolRows] =
+      await Promise.all([
+        supabaseFetchTable<Record<string, unknown>>('profiles', 'joined_at.desc'),
+        supabaseFetchTable<Record<string, unknown>>('subscribers', 'subscribed_at.desc'),
+        supabaseFetchTable<Record<string, unknown>>('payments', 'created_at.desc'),
+        supabaseFetchTable<Record<string, unknown>>('booked_ads', 'created_at.desc'),
+        supabaseFetchTable<Record<string, unknown>>('audit_logs', 'created_at.desc'),
+        supabaseFetchTable<Record<string, unknown>>('site_settings'),
+        supabaseFetchTable<Record<string, unknown>>('submitted_tools', 'created_at.desc'),
+      ]);
+
+    if (Array.isArray(profilesRows) && profilesRows.length > 0) {
+      setRegisteredUsers(
+        profilesRows.map((r) => ({
+          id: String(r.id || r.email),
+          name: String(r.name || 'Maker'),
+          email: String(r.email || ''),
+          role: (r.role as RegisteredUser['role']) || 'user',
+          status: (r.status as RegisteredUser['status']) || 'active',
+          joinedAt: String(r.joined_at || new Date().toISOString()),
+          lastActiveAt: String(r.last_active_at || r.joined_at || new Date().toISOString()),
+          launchesCount: Number(r.launches_count || 0),
+          provider: 'supabase',
+        }))
+      );
+    }
+
+    if (Array.isArray(subRows) && subRows.length > 0) {
+      setSubscribers(
+        subRows.map((r) => ({
+          id: String(r.id),
+          email: String(r.email),
+          source: String(r.source || 'Website'),
+          status: (r.status as NewsletterSubscriber['status']) || 'active',
+          subscribedAt: String(r.subscribed_at || new Date().toISOString()),
+        }))
+      );
+    }
+
+    if (Array.isArray(payRows) && payRows.length > 0) {
+      setPayments(
+        payRows.map((r) => ({
+          id: String(r.id),
+          orderNumber: String(r.order_number || r.id),
+          userEmail: String(r.user_email || ''),
+          plan: (r.plan as PaymentRecord['plan']) || 'boost',
+          itemLabel: String(r.item_label || ''),
+          amountUsd: Number(r.amount_usd || 0),
+          status: (r.status as PaymentRecord['status']) || 'pending',
+          gateway: (r.gateway as PaymentRecord['gateway']) || 'checkout_pending',
+          createdAt: String(r.created_at || new Date().toISOString()),
+        }))
+      );
+    }
+
+    if (Array.isArray(adRows) && adRows.length > 0) {
+      setBookedAds(
+        adRows.map((r) => ({
+          id: String(r.id),
+          spot: (r.spot as BookedAd['spot']) || 'sidebar',
+          brandName: String(r.brand_name || ''),
+          headline: String(r.headline || ''),
+          url: String(r.url || ''),
+          ctaText: String(r.cta_text || 'Try now'),
+          weekLabel: String(r.week_label || '7 Days'),
+          bannerUrl: r.banner_url ? String(r.banner_url) : undefined,
+          ownerEmail: r.owner_email ? String(r.owner_email) : undefined,
+        }))
+      );
+    }
+
+    if (Array.isArray(logRows) && logRows.length > 0) {
+      setAuditLogs(
+        logRows.map((r) => ({
+          id: String(r.id),
+          actorEmail: String(r.actor_email || ''),
+          action: String(r.action || ''),
+          target: String(r.target || ''),
+          details: String(r.details || ''),
+          createdAt: String(r.created_at || new Date().toISOString()),
+        }))
+      );
+    }
+
+    if (Array.isArray(settingsRows) && settingsRows[0]) {
+      const s = settingsRows[0];
+      setSiteSettings({
+        boostPriceUsd: Number(s.boost_price_usd ?? 4.99),
+        featuredAdPriceUsd: Number(s.featured_ad_price_usd ?? 29),
+        sidebarAdPriceUsd: Number(s.sidebar_ad_price_usd ?? 9),
+        dailyDropSize: Number(s.daily_drop_size ?? 30),
+        autoApproveSubmissions: Boolean(s.auto_approve_submissions),
+        maintenanceBanner: String(s.maintenance_banner || ''),
+      });
+    }
+
+    if (Array.isArray(toolRows) && toolRows.length > 0) {
+      const cloudTools: LaunchProduct[] = toolRows.map((r) => ({
+        id: String(r.id),
+        slug: String(r.slug),
+        name: String(r.name),
+        tagline: String(r.tagline),
+        description: String(r.description || r.tagline),
+        category: String(r.category || 'AI'),
+        domain: String(r.domain || ''),
+        url: String(r.url || ''),
+        pricing: (r.pricing as LaunchProduct['pricing']) || 'Freemium',
+        visits: Number(r.visits || 0),
+        votes: Number(r.votes || 0),
+        makerName: String(r.maker_name || 'Maker'),
+        makerInitial: String(r.name || 'A').charAt(0).toUpperCase(),
+        makerColor: '#0367FC',
+        boosted: Boolean(r.boosted),
+        verified: Boolean(r.verified),
+        week: 49,
+        year: new Date().getUTCFullYear(),
+        logoBg: '#0367FC',
+        logoFg: '#FFFFFF',
+        logoIcon: String(r.name || 'A').charAt(0).toUpperCase(),
+        launchedAt: String(r.launched_at || getTodayDateIST()),
+        moderationStatus: (r.moderation_status as LaunchProduct['moderationStatus']) || 'approved',
+        submittedByEmail: r.submitted_by_email ? String(r.submitted_by_email) : undefined,
+        rejectionReason: r.rejection_reason ? String(r.rejection_reason) : undefined,
+      }));
+      setProducts((prev) => {
+        const cloudIds = new Set(cloudTools.map((c) => c.id));
+        return [...cloudTools, ...prev.filter((p) => !cloudIds.has(p.id))];
+      });
+    }
+
+    return true;
+  }, []);
+
+  useEffect(() => {
+    void syncFromCloud();
+  }, [syncFromCloud]);
+
+  const handleUserAuth = async (params: {
+    mode: 'signup' | 'login';
+    name: string;
+    email: string;
+    password: string;
+  }): Promise<{ ok: boolean; message?: string }> => {
+    const cleanEmail = params.email.trim().toLowerCase();
+    const existing = registeredUsers.find((u) => u.email.toLowerCase() === cleanEmail);
+    if (existing?.status === 'banned') {
+      return { ok: false, message: 'This account has been suspended by an administrator.' };
+    }
+
+    if (isSupabaseConfigured()) {
+      const authRes =
+        params.mode === 'signup'
+          ? await supabaseSignUp(cleanEmail, params.password, params.name)
+          : await supabaseSignIn(cleanEmail, params.password);
+      if (!authRes.ok) {
+        return { ok: false, message: authRes.error || 'Authentication failed.' };
+      }
+      setUserEmail(cleanEmail);
+      localStorage.setItem('pb_user', cleanEmail);
+      const nowIso = new Date().toISOString();
+      const userObj: RegisteredUser = existing
+        ? { ...existing, lastActiveAt: nowIso, name: params.name.trim() || existing.name, provider: 'supabase' }
+        : {
+            id: `usr-${Date.now()}`,
+            name: params.name.trim() || cleanEmail.split('@')[0],
+            email: cleanEmail,
+            role: cleanEmail === 'deepkumarnandvana8134@gmail.com' ? 'admin' : 'user',
+            status: 'active',
+            joinedAt: nowIso,
+            lastActiveAt: nowIso,
+            launchesCount: 0,
+            provider: 'supabase',
+          };
+      setRegisteredUsers((prev) => [userObj, ...prev.filter((u) => u.email.toLowerCase() !== cleanEmail)]);
+      appendAuditLog(
+        params.mode === 'signup' ? 'USER_SIGNUP' : 'USER_LOGIN',
+        cleanEmail,
+        'Authenticated via Supabase Auth',
+        cleanEmail
+      );
+      return {
+        ok: true,
+        message:
+          'needsEmailConfirm' in authRes && authRes.needsEmailConfirm
+            ? 'Check your email to confirm your Supabase signup link.'
+            : undefined,
+      };
+    }
+
+    // Local Sandbox Account Creation / Login
+    const nowIso = new Date().toISOString();
+    const userObj: RegisteredUser = existing
+      ? { ...existing, lastActiveAt: nowIso, name: params.name.trim() || existing.name }
+      : {
+          id: `usr-${Date.now()}`,
+          name: params.name.trim() || cleanEmail.split('@')[0],
+          email: cleanEmail,
+          role: cleanEmail === 'deepkumarnandvana8134@gmail.com' ? 'admin' : 'user',
+          status: 'active',
+          joinedAt: nowIso,
+          lastActiveAt: nowIso,
+          launchesCount: 0,
+          provider: 'local',
+        };
+    setRegisteredUsers((prev) => [userObj, ...prev.filter((u) => u.email.toLowerCase() !== cleanEmail)]);
+    setUserEmail(cleanEmail);
+    localStorage.setItem('pb_user', cleanEmail);
+    appendAuditLog(
+      params.mode === 'signup' ? 'USER_SIGNUP' : 'USER_LOGIN',
+      cleanEmail,
+      `${params.mode === 'signup' ? 'Registered' : 'Signed in'} (Local browser workspace)`,
+      cleanEmail
+    );
+    return { ok: true };
+  };
+
+  const handleBookAd = (ad: BookedAd) => {
+    setBookedAds((prev) => [ad, ...prev]);
+    const amount =
+      ad.spot === 'featured' ? siteSettings.featuredAdPriceUsd : siteSettings.sidebarAdPriceUsd;
+    const pay: PaymentRecord = {
+      id: `pay-${Date.now()}`,
+      orderNumber: `AB-${Date.now().toString().slice(-6)}`,
+      userEmail: ad.ownerEmail || userEmail || 'sponsor@unknown.com',
+      plan: ad.spot === 'featured' ? 'featured_ad' : 'sidebar_ad',
+      itemLabel: `${ad.brandName} (${ad.weekLabel})`,
+      amountUsd: amount,
+      status: 'pending',
+      gateway: 'checkout_pending',
+      createdAt: new Date().toISOString(),
+    };
+    setPayments((prev) => [pay, ...prev]);
+    appendAuditLog(
+      'AD_BOOKED',
+      ad.brandName,
+      `${ad.spot} slot (${ad.weekLabel}) — $${amount}`,
+      pay.userEmail
+    );
+    void supabaseUpsertRow('booked_ads', {
+      id: ad.id,
+      spot: ad.spot,
+      brand_name: ad.brandName,
+      headline: ad.headline,
+      url: ad.url,
+      cta_text: ad.ctaText,
+      week_label: ad.weekLabel,
+      banner_url: ad.bannerUrl || null,
+      owner_email: pay.userEmail,
+    });
+    void supabaseUpsertRow('payments', {
+      id: pay.id,
+      order_number: pay.orderNumber,
+      user_email: pay.userEmail,
+      plan: pay.plan,
+      item_label: pay.itemLabel,
+      amount_usd: pay.amountUsd,
+      status: pay.status,
+      gateway: pay.gateway,
+    });
+  };
+
+  const handleSubscribeNewsletter = (
+    email: string,
+    source = 'Right Sidebar'
+  ): { ok: boolean; duplicate?: boolean } => {
+    const clean = email.trim().toLowerCase();
+    if (!clean || !clean.includes('@')) return { ok: false };
+    const already = subscribers.some((s) => s.email.toLowerCase() === clean);
+    if (already) return { ok: true, duplicate: true };
+    const sub: NewsletterSubscriber = {
+      id: `sub-${Date.now()}`,
+      email: clean,
+      source,
+      status: 'active',
+      subscribedAt: new Date().toISOString(),
+    };
+    setSubscribers((prev) => [sub, ...prev]);
+    appendAuditLog('NEWSLETTER_SIGNUP', clean, `Subscribed via ${source}`, clean);
+    void supabaseUpsertRow('subscribers', {
+      id: sub.id,
+      email: sub.email,
+      source: sub.source,
+      status: sub.status,
+      subscribed_at: sub.subscribedAt,
+    });
+    fetch('/api/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: clean, source }),
+    }).catch(() => {});
+    return { ok: true };
+  };
+
+  const handleRecordSearch = (query: string) => {
+    const clean = query.trim().toLowerCase();
+    if (clean.length < 2) return;
+    setSearchLogs((prev) => {
+      const idx = prev.findIndex((item) => item.query === clean);
+      const now = new Date().toISOString();
+      if (idx >= 0) {
+        const next = [...prev];
+        next[idx] = { ...next[idx], count: next[idx].count + 1, lastSearchedAt: now };
+        return next;
+      }
+      return [{ query: clean, count: 1, lastSearchedAt: now }, ...prev].slice(0, 100);
+    });
+  };
+
   const handleAddLaunch = (newProduct: LaunchProduct) => {
+    const approvedNow = siteSettings.autoApproveSubmissions;
+    const prepared: LaunchProduct = {
+      ...newProduct,
+      moderationStatus: approvedNow ? 'approved' : 'pending',
+      submittedByEmail: newProduct.submittedByEmail || userEmail || undefined,
+      launchedAt: newProduct.launchedAt || todayDateKey,
+    };
+
     setProducts((prev) => {
-      const next = [newProduct, ...prev];
+      const next = [prepared, ...prev];
       try {
-        const custom = next.filter((p) => p.id.startsWith('custom-'));
+        const custom = next.filter((p) => p.id.startsWith('custom-') || p.id.startsWith('admin-'));
         localStorage.setItem('pb_custom_launches', JSON.stringify(custom));
       } catch {
         // ignore storage failure
       }
       return next;
     });
+
+    if (prepared.submittedByEmail) {
+      setRegisteredUsers((prev) =>
+        prev.map((u) =>
+          u.email.toLowerCase() === prepared.submittedByEmail?.toLowerCase()
+            ? { ...u, launchesCount: u.launchesCount + 1, role: u.role === 'user' ? 'maker' : u.role }
+            : u
+        )
+      );
+    }
+
+    if (prepared.boosted) {
+      const pay: PaymentRecord = {
+        id: `pay-${Date.now()}`,
+        orderNumber: `BST-${Date.now().toString().slice(-6)}`,
+        userEmail: prepared.submittedByEmail || 'maker@unknown.com',
+        plan: 'boost',
+        itemLabel: `Launch Boost: ${prepared.name}`,
+        amountUsd: siteSettings.boostPriceUsd,
+        status: 'pending',
+        gateway: 'checkout_pending',
+        createdAt: new Date().toISOString(),
+      };
+      setPayments((prev) => [pay, ...prev]);
+      void supabaseUpsertRow('payments', {
+        id: pay.id,
+        order_number: pay.orderNumber,
+        user_email: pay.userEmail,
+        plan: pay.plan,
+        item_label: pay.itemLabel,
+        amount_usd: pay.amountUsd,
+        status: pay.status,
+        gateway: pay.gateway,
+      });
+    }
+
+    appendAuditLog(
+      'TOOL_SUBMITTED',
+      prepared.name,
+      `${approvedNow ? 'Auto-approved' : 'Queued for admin review'} (${prepared.category})`,
+      prepared.submittedByEmail || 'anonymous'
+    );
+
+    void supabaseUpsertRow('submitted_tools', {
+      id: prepared.id,
+      slug: prepared.slug,
+      name: prepared.name,
+      tagline: prepared.tagline,
+      description: prepared.description,
+      category: prepared.category,
+      domain: prepared.domain,
+      url: prepared.url,
+      pricing: prepared.pricing || 'Freemium',
+      visits: prepared.visits,
+      votes: prepared.votes,
+      maker_name: prepared.makerName,
+      submitted_by_email: prepared.submittedByEmail || null,
+      boosted: Boolean(prepared.boosted),
+      verified: Boolean(prepared.verified),
+      moderation_status: prepared.moderationStatus || 'pending',
+      launched_at: prepared.launchedAt,
+    });
+
     setFeedMode('all');
   };
 
@@ -415,29 +963,37 @@ export default function App() {
     );
   };
 
+  const publicProducts = useMemo(
+    () =>
+      products.filter(
+        (p) => p.moderationStatus !== 'pending' && p.moderationStatus !== 'rejected'
+      ),
+    [products]
+  );
+
   const activeWeekInfo = WEEKS_DATA[8];
 
   const latestLaunchDate = useMemo(() => {
-    const dated = products
+    const dated = publicProducts
       .map((p) => p.launchedAt)
       .filter((d): d is string => Boolean(d))
       .sort()
       .reverse();
     return dated[0] || '2026-12-05';
-  }, [products]);
+  }, [publicProducts]);
 
   const todayCount = useMemo(
-    () => products.filter((p) => p.launchedAt === latestLaunchDate).length || 30,
-    [products, latestLaunchDate]
+    () => publicProducts.filter((p) => p.launchedAt === latestLaunchDate).length || 30,
+    [publicProducts, latestLaunchDate]
   );
 
   const feedProducts = useMemo(() => {
-    let base = products;
+    let base = publicProducts;
     if (feedMode === 'today') {
-      const todayMatches = products.filter((p) => p.launchedAt === latestLaunchDate);
-      base = todayMatches.length > 0 ? todayMatches : products.slice(0, 30);
+      const todayMatches = publicProducts.filter((p) => p.launchedAt === latestLaunchDate);
+      base = todayMatches.length > 0 ? todayMatches : publicProducts.slice(0, 30);
     } else if (feedMode === 'freemium') {
-      base = products.filter((p) =>
+      base = publicProducts.filter((p) =>
         (p.pricing || '').toLowerCase().includes('free')
       );
     }
@@ -457,21 +1013,21 @@ export default function App() {
       if (dateCmp !== 0) return dateCmp;
       return 0;
     });
-  }, [products, feedMode, latestLaunchDate]);
+  }, [publicProducts, feedMode, latestLaunchDate]);
 
   const totalVotes = useMemo(
-    () => products.reduce((sum, p) => sum + p.votes, 0),
-    [products]
+    () => publicProducts.reduce((sum, p) => sum + p.votes, 0),
+    [publicProducts]
   );
 
   const totalVisits = useMemo(
-    () => products.reduce((sum, p) => sum + p.visits, 0),
-    [products]
+    () => publicProducts.reduce((sum, p) => sum + p.visits, 0),
+    [publicProducts]
   );
 
   const detailSlug = route.startsWith('/p/') ? route.slice(3) : null;
   const detailProduct = detailSlug
-    ? products.find((p) => p.slug === detailSlug) || null
+    ? publicProducts.find((p) => p.slug === detailSlug) || null
     : null;
 
   const renderCenterContent = () => {
@@ -504,7 +1060,7 @@ export default function App() {
       return (
         <ProductDetailPage
           product={detailProduct}
-          allProducts={products}
+          allProducts={publicProducts}
           votedIds={votedIds}
           savedIds={savedIds}
           hasVoted={votedIds.includes(detailProduct.id)}
@@ -525,7 +1081,7 @@ export default function App() {
       case '/leaderboard':
         return (
           <LeaderboardPage
-            products={products}
+            products={publicProducts}
             votedIds={votedIds}
             savedIds={savedIds}
             onToggleVote={handleToggleVote}
@@ -536,7 +1092,7 @@ export default function App() {
         );
       case '/categories':
       case '/search':
-        return <SearchPage products={products} onNavigate={navigate} />;
+        return <SearchPage products={publicProducts} onNavigate={navigate} />;
       case '/pricing':
         return <PricingPage onNavigate={navigate} />;
       case '/sponsor':
@@ -547,7 +1103,10 @@ export default function App() {
               4 - bookedAds.filter((a) => a.spot === 'sidebar').length
             )}
             onNavigate={navigate}
-            onBookAd={(ad) => setBookedAds((prev) => [ad, ...prev])}
+            onBookAd={handleBookAd}
+            userEmail={userEmail}
+            featuredPriceUsd={siteSettings.featuredAdPriceUsd}
+            sidebarPriceUsd={siteSettings.sidebarAdPriceUsd}
           />
         );
       case '/submit':
@@ -557,6 +1116,8 @@ export default function App() {
             userEmail={userEmail}
             onAddLaunch={handleAddLaunch}
             initialUrl={prefillSubmitUrl}
+            autoApprove={siteSettings.autoApproveSubmissions}
+            boostPriceUsd={siteSettings.boostPriceUsd}
           />
         );
       case '/dashboard':
@@ -573,13 +1134,11 @@ export default function App() {
         return (
           <LoginPage
             userEmail={userEmail}
-            onSignIn={(email) => {
-              setUserEmail(email);
-              localStorage.setItem('pb_user', email);
-            }}
+            onAuthSubmit={handleUserAuth}
             onSignOut={() => {
               setUserEmail(null);
               localStorage.removeItem('pb_user');
+              clearStoredAuthToken();
             }}
             onNavigate={navigate}
           />
@@ -587,7 +1146,7 @@ export default function App() {
       case '/about':
         return (
           <AboutPage
-            totalProducts={Math.max(products.length, TOTAL_ALTERN_COUNT)}
+            totalProducts={Math.max(publicProducts.length, TOTAL_ALTERN_COUNT)}
             totalCategories={PRODUCT_CATEGORIES.length - 1}
             totalAlternatives={TOTAL_PROPRIETARY_COUNT}
             onNavigate={navigate}
@@ -621,7 +1180,7 @@ export default function App() {
                 setFeedMode(mode);
                 setVisibleCount(30);
               }}
-              totalCount={Math.max(products.length, TOTAL_ALTERN_COUNT)}
+              totalCount={Math.max(publicProducts.length, TOTAL_ALTERN_COUNT)}
               todayCount={todayCount}
               latestDate={latestLaunchDate}
             />
@@ -629,7 +1188,7 @@ export default function App() {
             <div className="px-3 sm:px-5 pt-4 pb-10 space-y-5">
               {/* Launch Hero Card */}
               <LaunchHeroCard
-                totalProducts={Math.max(products.length, TOTAL_ALTERN_COUNT)}
+                totalProducts={Math.max(publicProducts.length, TOTAL_ALTERN_COUNT)}
                 totalCategories={PRODUCT_CATEGORIES.length - 1}
                 totalAlternatives={TOTAL_PROPRIETARY_COUNT}
                 statsOpen={statsOpen}
@@ -645,7 +1204,7 @@ export default function App() {
                 <StatsTrafficCard
                   weekInfo={activeWeekInfo}
                   totalVotes={totalVotes}
-                  totalProducts={Math.max(products.length, TOTAL_ALTERN_COUNT)}
+                  totalProducts={Math.max(publicProducts.length, TOTAL_ALTERN_COUNT)}
                   totalVisits={totalVisits}
                   totalCategories={PRODUCT_CATEGORIES.length - 1}
                 />
@@ -661,7 +1220,17 @@ export default function App() {
                     setBoardQuery(e.target.value);
                     setVisibleCount(30);
                   }}
-                  placeholder={`Search ${Math.max(products.length, TOTAL_ALTERN_COUNT).toLocaleString()} AI tools, categories, or domains…`}
+                  onBlur={() => {
+                    if (boardQuery.trim().length >= 2) {
+                      handleRecordSearch(boardQuery);
+                    }
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && boardQuery.trim().length >= 2) {
+                      handleRecordSearch(boardQuery);
+                    }
+                  }}
+                  placeholder={`Search ${Math.max(publicProducts.length, TOTAL_ALTERN_COUNT).toLocaleString()} AI tools, categories, or domains…`}
                   className="w-full h-11 rounded-xl border border-line bg-surface pl-10 pr-24 text-[13.5px] text-ink placeholder:text-faint focus:border-line-strong focus:outline-none shadow-2xs"
                 />
                 <div className="absolute right-2.5 flex items-center gap-1.5">
@@ -910,6 +1479,7 @@ export default function App() {
                 onNavigate={navigate}
                 embedded
                 sidebarAds={bookedAds.filter((a) => a.spot === 'sidebar')}
+                onSubscribeNewsletter={handleSubscribeNewsletter}
               />
             </div>
           </>
@@ -923,13 +1493,23 @@ export default function App() {
         products={products}
         queuedDrops={queuedDrops}
         bookedAds={bookedAds}
+        registeredUsers={registeredUsers}
+        payments={payments}
+        subscribers={subscribers}
+        auditLogs={auditLogs}
+        searchLogs={searchLogs}
+        siteSettings={siteSettings}
         categories={PRODUCT_CATEGORIES}
         releasedUntil={effectiveReleaseDate}
         theme={theme}
         onChangeTheme={setTheme}
         onAddTool={(newTool) => {
+          const readyTool: LaunchProduct = {
+            ...newTool,
+            moderationStatus: 'approved',
+          };
           setProducts((prev) => {
-            const next = [newTool, ...prev];
+            const next = [readyTool, ...prev];
             try {
               const custom = next.filter(
                 (p) => p.id.startsWith('custom-') || p.id.startsWith('admin-')
@@ -939,6 +1519,25 @@ export default function App() {
               // ignore storage failure
             }
             return next;
+          });
+          appendAuditLog('ADMIN_ADD_TOOL', readyTool.name, `Added to ${readyTool.category}`);
+          void supabaseUpsertRow('submitted_tools', {
+            id: readyTool.id,
+            slug: readyTool.slug,
+            name: readyTool.name,
+            tagline: readyTool.tagline,
+            description: readyTool.description,
+            category: readyTool.category,
+            domain: readyTool.domain,
+            url: readyTool.url,
+            pricing: readyTool.pricing || 'Freemium',
+            visits: readyTool.visits,
+            votes: readyTool.votes,
+            maker_name: readyTool.makerName,
+            boosted: Boolean(readyTool.boosted),
+            verified: Boolean(readyTool.verified),
+            moderation_status: 'approved',
+            launched_at: readyTool.launchedAt,
           });
         }}
         onUpdateTool={(id, patch) => {
@@ -950,9 +1549,40 @@ export default function App() {
           } catch {
             // ignore
           }
-          setProducts((prev) =>
-            prev.map((p) => (p.id === id ? { ...p, ...patch } : p))
+          setProducts((prev) => {
+            const next = prev.map((p) => (p.id === id ? { ...p, ...patch } : p));
+            try {
+              const custom = next.filter(
+                (p) => p.id.startsWith('custom-') || p.id.startsWith('admin-')
+              );
+              localStorage.setItem('pb_custom_launches', JSON.stringify(custom));
+            } catch {
+              // ignore
+            }
+            return next;
+          });
+          appendAuditLog(
+            'ADMIN_UPDATE_TOOL',
+            id,
+            Object.keys(patch).join(', ') || 'Updated fields'
           );
+          if (id.startsWith('custom-') || id.startsWith('admin-')) {
+            const dbPatch: Record<string, unknown> = {};
+            if (patch.name !== undefined) dbPatch.name = patch.name;
+            if (patch.tagline !== undefined) dbPatch.tagline = patch.tagline;
+            if (patch.category !== undefined) dbPatch.category = patch.category;
+            if (patch.pricing !== undefined) dbPatch.pricing = patch.pricing;
+            if (patch.url !== undefined) dbPatch.url = patch.url;
+            if (patch.boosted !== undefined) dbPatch.boosted = patch.boosted;
+            if (patch.verified !== undefined) dbPatch.verified = patch.verified;
+            if (patch.moderationStatus !== undefined) {
+              dbPatch.moderation_status = patch.moderationStatus;
+            }
+            if (patch.rejectionReason !== undefined) {
+              dbPatch.rejection_reason = patch.rejectionReason;
+            }
+            void supabaseUpdateRow('submitted_tools', 'id', id, dbPatch);
+          }
         }}
         onDeleteTool={(id) => {
           try {
@@ -966,6 +1596,46 @@ export default function App() {
             // ignore
           }
           setProducts((prev) => prev.filter((p) => p.id !== id));
+          appendAuditLog('ADMIN_DELETE_TOOL', id, 'Removed from catalog');
+          if (id.startsWith('custom-') || id.startsWith('admin-')) {
+            void supabaseDeleteRow('submitted_tools', 'id', id);
+          }
+        }}
+        onBulkUpdateTools={(ids, patch) => {
+          try {
+            const raw = localStorage.getItem('pb_admin_overrides');
+            const ov = raw ? JSON.parse(raw) : {};
+            ids.forEach((id) => {
+              ov[id] = { ...(ov[id] || {}), ...patch };
+            });
+            localStorage.setItem('pb_admin_overrides', JSON.stringify(ov));
+          } catch {
+            // ignore
+          }
+          const idSet = new Set(ids);
+          setProducts((prev) =>
+            prev.map((p) => (idSet.has(p.id) ? { ...p, ...patch } : p))
+          );
+          appendAuditLog(
+            'ADMIN_BULK_UPDATE',
+            `${ids.length} tools`,
+            `Applied ${Object.keys(patch).join(', ')}`
+          );
+        }}
+        onBulkDeleteTools={(ids) => {
+          try {
+            const raw = localStorage.getItem('pb_admin_deleted_ids');
+            const del: string[] = raw ? JSON.parse(raw) : [];
+            ids.forEach((id) => {
+              if (!del.includes(id)) del.push(id);
+            });
+            localStorage.setItem('pb_admin_deleted_ids', JSON.stringify(del));
+          } catch {
+            // ignore
+          }
+          const idSet = new Set(ids);
+          setProducts((prev) => prev.filter((p) => !idSet.has(p.id)));
+          appendAuditLog('ADMIN_BULK_DELETE', `${ids.length} tools`, 'Bulk deleted from catalog');
         }}
         onReleaseNextBatch={() => {
           const futureDates = Array.from(
@@ -986,12 +1656,109 @@ export default function App() {
             // ignore
           }
           setReleasedUntilOverride(nextDate);
+          appendAuditLog('ADMIN_RELEASE_BATCH', nextDate, `Released +${count} daily tools`);
           return { date: nextDate, count };
         }}
-        onAddAd={(ad) => setBookedAds((prev) => [ad, ...prev])}
-        onRemoveAd={(id) =>
-          setBookedAds((prev) => prev.filter((ad) => ad.id !== id))
-        }
+        onAddAd={(ad) => {
+          setBookedAds((prev) => [ad, ...prev]);
+          appendAuditLog('ADMIN_ADD_AD', ad.brandName, `${ad.spot} spot added`);
+          void supabaseUpsertRow('booked_ads', {
+            id: ad.id,
+            spot: ad.spot,
+            brand_name: ad.brandName,
+            headline: ad.headline,
+            url: ad.url,
+            cta_text: ad.ctaText,
+            week_label: ad.weekLabel,
+            owner_email: ad.ownerEmail || 'deepkumarnandvana8134@gmail.com',
+          });
+        }}
+        onRemoveAd={(id) => {
+          setBookedAds((prev) => prev.filter((ad) => ad.id !== id));
+          appendAuditLog('ADMIN_REMOVE_AD', id, 'Removed sponsor slot');
+          void supabaseDeleteRow('booked_ads', 'id', id);
+        }}
+        onUpdateUser={(id, patch) => {
+          setRegisteredUsers((prev) =>
+            prev.map((u) => {
+              if (u.id !== id) return u;
+              const next = { ...u, ...patch };
+              void supabaseUpdateRow('profiles', 'email', u.email, {
+                role: next.role,
+                status: next.status,
+              });
+              appendAuditLog('ADMIN_UPDATE_USER', u.email, JSON.stringify(patch));
+              return next;
+            })
+          );
+        }}
+        onDeleteUser={(id) => {
+          setRegisteredUsers((prev) => {
+            const target = prev.find((u) => u.id === id);
+            if (target) appendAuditLog('ADMIN_DELETE_USER', target.email, 'Removed user record');
+            return prev.filter((u) => u.id !== id);
+          });
+        }}
+        onAddPayment={(payment) => {
+          setPayments((prev) => [payment, ...prev]);
+          appendAuditLog('ADMIN_ADD_PAYMENT', payment.orderNumber, `$${payment.amountUsd} (${payment.status})`);
+          void supabaseUpsertRow('payments', {
+            id: payment.id,
+            order_number: payment.orderNumber,
+            user_email: payment.userEmail,
+            plan: payment.plan,
+            item_label: payment.itemLabel,
+            amount_usd: payment.amountUsd,
+            status: payment.status,
+            gateway: payment.gateway,
+          });
+        }}
+        onUpdatePaymentStatus={(id, status) => {
+          setPayments((prev) =>
+            prev.map((p) => {
+              if (p.id !== id) return p;
+              appendAuditLog('ADMIN_PAYMENT_STATUS', p.orderNumber, `Marked ${status}`);
+              void supabaseUpdateRow('payments', 'id', id, { status });
+              return { ...p, status };
+            })
+          );
+        }}
+        onAddSubscriber={(sub) => {
+          setSubscribers((prev) => [sub, ...prev.filter((s) => s.email !== sub.email)]);
+          appendAuditLog('ADMIN_ADD_SUBSCRIBER', sub.email, `Source: ${sub.source}`);
+          void supabaseUpsertRow('subscribers', {
+            id: sub.id,
+            email: sub.email,
+            source: sub.source,
+            status: sub.status,
+            subscribed_at: sub.subscribedAt,
+          });
+        }}
+        onRemoveSubscriber={(id) => {
+          setSubscribers((prev) => {
+            const target = prev.find((s) => s.id === id);
+            if (target) appendAuditLog('ADMIN_REMOVE_SUBSCRIBER', target.email, 'Unsubscribed / removed');
+            return prev.filter((s) => s.id !== id);
+          });
+          void supabaseDeleteRow('subscribers', 'id', id);
+        }}
+        onUpdateSiteSettings={(patch) => {
+          setSiteSettings((prev) => {
+            const next = { ...prev, ...patch };
+            appendAuditLog('ADMIN_UPDATE_SETTINGS', 'site_settings', Object.keys(patch).join(', '));
+            void supabaseUpsertRow('site_settings', {
+              id: 1,
+              boost_price_usd: next.boostPriceUsd,
+              featured_ad_price_usd: next.featuredAdPriceUsd,
+              sidebar_ad_price_usd: next.sidebarAdPriceUsd,
+              daily_drop_size: next.dailyDropSize,
+              auto_approve_submissions: next.autoApproveSubmissions,
+              maintenance_banner: next.maintenanceBanner,
+            });
+            return next;
+          });
+        }}
+        onSyncCloud={syncFromCloud}
         onResetAdmin={() => {
           try {
             localStorage.removeItem('pb_admin_overrides');
@@ -1002,6 +1769,7 @@ export default function App() {
           }
           setReleasedUntilOverride(null);
           syncProductsForDate(getTodayDateIST());
+          appendAuditLog('ADMIN_RESET', 'local_overrides', 'Reset local overrides and release date');
         }}
         onNavigate={navigate}
       />
@@ -1010,6 +1778,11 @@ export default function App() {
 
   return (
     <div className="app-bg min-h-dvh pb-16 lg:pb-0 overflow-x-clip">
+      {siteSettings.maintenanceBanner.trim() && (
+        <div className="bg-[#0367FC] text-white text-center text-[12px] font-medium px-4 py-2">
+          {siteSettings.maintenanceBanner}
+        </div>
+      )}
       <div className="max-w-[1320px] mx-auto flex min-h-dvh w-full">
         {/* Column 1: Left Sidebar */}
         <LeftSidebar
@@ -1032,6 +1805,7 @@ export default function App() {
             onSignOut={() => {
               setUserEmail(null);
               localStorage.removeItem('pb_user');
+              clearStoredAuthToken();
             }}
           />
           <div className="flex-1">{renderCenterContent()}</div>
@@ -1041,6 +1815,7 @@ export default function App() {
         <RightSidebar
           onNavigate={navigate}
           sidebarAds={bookedAds.filter((a) => a.spot === 'sidebar')}
+          onSubscribeNewsletter={handleSubscribeNewsletter}
         />
       </div>
 
@@ -1061,8 +1836,9 @@ export default function App() {
       <SearchModal
         open={searchOpen}
         onClose={() => setSearchOpen(false)}
-        products={products}
+        products={publicProducts}
         onNavigate={navigate}
+        onRecordSearch={handleRecordSearch}
       />
     </div>
   );

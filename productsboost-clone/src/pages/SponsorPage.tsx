@@ -17,24 +17,31 @@ interface SponsorPageProps {
   onNavigate: (route: RoutePath) => void;
   onBookAd?: (ad: BookedAd) => void;
   openSidebarSlots?: number;
+  userEmail?: string | null;
+  featuredPriceUsd?: number;
+  sidebarPriceUsd?: number;
 }
 
 export const SponsorPage: React.FC<SponsorPageProps> = ({
   onNavigate,
   onBookAd,
   openSidebarSlots = 3,
+  userEmail = null,
+  featuredPriceUsd = 29,
+  sidebarPriceUsd = 9,
 }) => {
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
   const [spot, setSpot] = useState<'featured' | 'sidebar'>('sidebar');
   const [selectedWindow, setSelectedWindow] = useState('Starting Today · 7 Days');
   const [brandName, setBrandName] = useState('');
   const [targetUrl, setTargetUrl] = useState('');
+  const [ownerEmail, setOwnerEmail] = useState(userEmail || '');
   const [headline, setHeadline] = useState('');
   const [bannerUrl, setBannerUrl] = useState('');
   const [ctaText, setCtaText] = useState('Try now');
   const [submitted, setSubmitted] = useState(false);
 
-  const price = spot === 'featured' ? '$29' : '$9';
+  const price = spot === 'featured' ? `$${featuredPriceUsd}` : `$${sidebarPriceUsd}`;
 
   const windows = [
     'Starting Today · 7 Days',
@@ -321,7 +328,7 @@ export const SponsorPage: React.FC<SponsorPageProps> = ({
           {/* STEP 3: Link */}
           {step === 3 && (
             <div className="rounded-2xl border border-line bg-surface p-5 space-y-4">
-              <div className="text-[14px] font-bold text-ink">Destination URL</div>
+              <div className="text-[14px] font-bold text-ink">Destination URL &amp; Contact</div>
               <div>
                 <label className="block text-[12px] text-muted mb-1.5">
                   Product or landing page URL
@@ -331,6 +338,18 @@ export const SponsorPage: React.FC<SponsorPageProps> = ({
                   value={targetUrl}
                   onChange={(e) => setTargetUrl(e.target.value)}
                   placeholder="https://yourproduct.com"
+                  className="w-full h-10 rounded-xl border border-line bg-surface px-3 text-[13px] text-ink focus:outline-none focus:border-[#0367FC]"
+                />
+              </div>
+              <div>
+                <label className="block text-[12px] text-muted mb-1.5">
+                  Billing / Sponsor contact email
+                </label>
+                <input
+                  type="email"
+                  value={ownerEmail}
+                  onChange={(e) => setOwnerEmail(e.target.value)}
+                  placeholder="founder@yourproduct.com"
                   className="w-full h-10 rounded-xl border border-line bg-surface px-3 text-[13px] text-ink focus:outline-none focus:border-[#0367FC]"
                 />
               </div>
@@ -427,6 +446,7 @@ export const SponsorPage: React.FC<SponsorPageProps> = ({
                         ctaText: ctaText.trim() || 'Try now',
                         weekLabel: selectedWindow,
                         bannerUrl: bannerUrl.trim() || undefined,
+                        ownerEmail: ownerEmail.trim() || userEmail || undefined,
                       });
                       setSubmitted(true);
                     }}
