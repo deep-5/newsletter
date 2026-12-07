@@ -140,14 +140,20 @@ export default function App() {
       id: 'default-airaboost-spotlight',
       spot: 'sidebar',
       brandName: 'AIRABoost Spotlight',
-      headline: 'Reach founders, developers, and makers exploring curated AI tools every week.',
+      headline: 'Reach founders, developers, and makers exploring our daily AI directory.',
       url: '/sponsor',
       ctaText: 'Sponsor this spot',
-      weekLabel: 'Week 49 · Nov 30 – Dec 6',
+      weekLabel: '7-Day Spotlight',
     };
     try {
       const saved = localStorage.getItem('pb_ads_v3');
-      return saved ? JSON.parse(saved) : [defaultSpot1];
+      if (saved) {
+        const parsed = JSON.parse(saved) as BookedAd[];
+        return parsed.map((ad) =>
+          ad.id === 'default-airaboost-spotlight' ? defaultSpot1 : ad
+        );
+      }
+      return [defaultSpot1];
     } catch {
       return [defaultSpot1];
     }
@@ -445,7 +451,7 @@ export default function App() {
                     onClick={() => navigate('/')}
                     className="rounded-lg bg-ink text-paper px-4 py-2 text-[12.5px] font-semibold"
                   >
-                    Back to Launch weeks
+                    Back to daily directory
                   </button>
                 </>
               )}
@@ -475,7 +481,17 @@ export default function App() {
 
     switch (route) {
       case '/leaderboard':
-        return <LeaderboardPage onNavigate={navigate} />;
+        return (
+          <LeaderboardPage
+            products={products}
+            votedIds={votedIds}
+            savedIds={savedIds}
+            onToggleVote={handleToggleVote}
+            onToggleSave={handleToggleSave}
+            onTrackVisit={handleTrackVisit}
+            onNavigate={navigate}
+          />
+        );
       case '/categories':
       case '/search':
         return <SearchPage products={products} onNavigate={navigate} />;
@@ -484,6 +500,10 @@ export default function App() {
       case '/sponsor':
         return (
           <SponsorPage
+            openSidebarSlots={Math.max(
+              0,
+              4 - bookedAds.filter((a) => a.spot === 'sidebar').length
+            )}
             onNavigate={navigate}
             onBookAd={(ad) => setBookedAds((prev) => [ad, ...prev])}
           />
@@ -510,9 +530,14 @@ export default function App() {
       case '/login':
         return (
           <LoginPage
+            userEmail={userEmail}
             onSignIn={(email) => {
               setUserEmail(email);
               localStorage.setItem('pb_user', email);
+            }}
+            onSignOut={() => {
+              setUserEmail(null);
+              localStorage.removeItem('pb_user');
             }}
             onNavigate={navigate}
           />
@@ -538,8 +563,8 @@ export default function App() {
             title={route.slice(1).charAt(0).toUpperCase() + route.slice(2)}
             subtitle="AIRABoost Legal & Support Information"
             body={[
-              'AIRABoost collects only minimal operational analytics and account details needed to run weekly launch leaderboards and sponsorship bookings.',
-              'All featured listings and weekly ad slots are one-time purchases processed securely via Stripe. For support or refund inquiries, reach out to support@airaboost.com.',
+              'AIRABoost collects only minimal operational analytics and account details needed to run our daily AI directory and sponsorship bookings.',
+              'All featured boost listings and 7-day ad placements are one-time purchases processed securely via Stripe. For support or refund inquiries, reach out to support@airaboost.com.',
             ]}
             onNavigate={navigate}
           />
@@ -612,7 +637,7 @@ export default function App() {
                     type="button"
                     onClick={() => setSearchOpen(true)}
                     title="Open full quick search"
-                    className="rounded-md bg-sunk border border-line px-2 py-0.5 text-[10.5px] font-mono font-medium text-muted hover:text-ink transition-colors"
+                    className="hidden sm:inline-block rounded-md bg-sunk border border-line px-2 py-0.5 text-[10.5px] font-mono font-medium text-muted hover:text-ink transition-colors"
                   >
                     Ctrl K
                   </button>
@@ -735,6 +760,10 @@ export default function App() {
                         ? [...pricingList].sort((a, b) => a.name.localeCompare(b.name))
                         : pricingList;
                   const pagedList = displayList.slice(0, visibleCount);
+                  const showFeedAd =
+                    !q &&
+                    selectedBoardCategory === 'All' &&
+                    pricingFilter === 'All';
                   if (displayList.length === 0) {
                     return (
                       <div className="rounded-2xl dot-border bg-surface p-8 text-center space-y-2.5">
@@ -783,7 +812,7 @@ export default function App() {
                                   window.scrollTo({ top: 0, behavior: 'smooth' });
                                 }}
                               />
-                              {rank === 3 && (
+                              {showFeedAd && rank === 3 && (
                                 <FeaturedSpotAd
                                   onNavigate={navigate}
                                   activeAd={bookedAds.find((a) => a.spot === 'featured')}
@@ -792,7 +821,7 @@ export default function App() {
                             </React.Fragment>
                           );
                         })}
-                        {pagedList.length < 3 && (
+                        {showFeedAd && pagedList.length < 3 && (
                           <FeaturedSpotAd
                             onNavigate={navigate}
                             activeAd={bookedAds.find((a) => a.spot === 'featured')}

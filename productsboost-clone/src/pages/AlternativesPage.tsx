@@ -466,8 +466,8 @@ export const AlternativesPage: React.FC<AlternativesPageProps> = ({
             onChange={(e) => setQuery(e.target.value)}
             placeholder={
               activeTab === 'proprietary'
-                ? 'Search proprietary software (Notion, Claude, Figma...)'
-                : 'Search open source tools by name, license, or category...'
+                ? 'Search software (Notion, Claude, Figma...)'
+                : 'Search open source tools, licenses...'
             }
             className="w-full rounded-xl border border-line bg-surface py-2 pl-9 pr-9 text-[13px] text-ink placeholder:text-faint focus:border-line-strong focus:outline-none"
           />
@@ -563,7 +563,7 @@ export const AlternativesPage: React.FC<AlternativesPageProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               {displayedProprietary.map((item) => {
                 const loadedCount = toolsByPropSlug.get(item.slug)?.length;
-                const altCount = item.count || loadedCount || item.matchedCount;
+                const altCount = loadedCount ?? item.matchedCount ?? item.count;
                 return (
                   <button
                     key={item.slug}

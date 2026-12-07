@@ -168,15 +168,15 @@ export const SubmitPage: React.FC<{
             />
           </div>
 
-          <label className="flex items-center justify-between rounded-xl border border-gold/50 bg-gold-wash/40 p-3.5 cursor-pointer">
+          <label className="flex items-center justify-between rounded-xl border border-[#0367FC]/35 bg-[#ebf3ff]/65 dark:bg-[#0c1e3a]/70 p-3.5 cursor-pointer">
             <div className="flex items-center gap-2.5">
-              <Sparkles className="w-4 h-4 text-gold" />
+              <Sparkles className="w-4 h-4 text-[#0367FC] dark:text-[#66a3ff]" />
               <div>
                 <div className="text-[13px] font-semibold text-ink">
                   Boost this launch · $4.99 <span className="text-muted font-normal">one-time</span>
                 </div>
                 <div className="text-[11.5px] text-muted">
-                  Gold verified badge, placed above standard launches & dofollow link
+                  Blue verified badge, priority daily placement &amp; permanent dofollow link
                 </div>
               </div>
             </div>
@@ -184,7 +184,7 @@ export const SubmitPage: React.FC<{
               type="checkbox"
               checked={boosted}
               onChange={(e) => setBoosted(e.target.checked)}
-              className="w-4 h-4 accent-amber-500"
+              className="w-4 h-4 accent-[#0367FC]"
             />
           </label>
 
@@ -328,7 +328,7 @@ export const DashboardPage: React.FC<{
                 <div className="min-w-0">
                   <div className="text-[14px] font-semibold text-ink truncate">{item.name}</div>
                   <div className="text-[12px] text-muted">
-                    Week {item.week} · {item.votes} upvotes · {item.visits} visits
+                    Added {item.launchedAt || 'Today'} · {item.votes} upvotes · {item.visits} visits
                   </div>
                 </div>
               </div>
@@ -404,10 +404,46 @@ export const DashboardPage: React.FC<{
 
 /* ========================= LOGIN (/login) ========================= */
 export const LoginPage: React.FC<{
+  userEmail?: string | null;
   onSignIn: (email: string) => void;
+  onSignOut?: () => void;
   onNavigate: (r: RoutePath) => void;
-}> = ({ onSignIn, onNavigate }) => {
+}> = ({ userEmail, onSignIn, onSignOut, onNavigate }) => {
   const [email, setEmail] = useState('');
+
+  if (userEmail) {
+    return (
+      <div className="px-4 py-14 flex items-center justify-center">
+        <div className="w-full max-w-sm rounded-2xl border border-line bg-surface p-6 space-y-4 shadow-sm text-center">
+          <div className="w-11 h-11 rounded-xl bg-[#0367FC] text-white text-[16px] font-bold mx-auto flex items-center justify-center">
+            {userEmail.trim().charAt(0).toUpperCase()}
+          </div>
+          <div className="space-y-1">
+            <h1 className="text-[19px] font-bold text-ink">Already signed in</h1>
+            <p className="text-[12.5px] text-muted truncate">{userEmail}</p>
+          </div>
+          <div className="flex flex-col gap-2 pt-1">
+            <button
+              type="button"
+              onClick={() => onNavigate('/dashboard')}
+              className="w-full h-10 rounded-xl bg-[#0367FC] hover:bg-[#0255d4] text-white text-[13px] font-semibold transition-colors"
+            >
+              Open My launches
+            </button>
+            {onSignOut && (
+              <button
+                type="button"
+                onClick={onSignOut}
+                className="w-full h-10 rounded-xl border border-line bg-surface hover:bg-sunk text-ink text-[12.5px] font-medium transition-colors"
+              >
+                Sign out
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

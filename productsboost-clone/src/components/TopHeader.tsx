@@ -58,7 +58,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
   return (
     <header className="sticky top-0 z-30 h-16 px-3 sm:px-5 flex items-center justify-between gap-3 bg-[var(--color-glass-strong)] backdrop-blur-md border-b border-line">
       {/* Left: Mobile Menu + Brand */}
-      <div className="flex items-center gap-2.5 min-w-0">
+      <div className="flex items-center gap-2 shrink-0">
         {onOpenMenu && (
           <button
             type="button"
@@ -72,25 +72,25 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
         <button
           type="button"
           onClick={() => onNavigate('/')}
-          className="flex items-center gap-2.5 group shrink-0"
+          className="flex items-center gap-2 group shrink-0"
         >
-          <AiraBoostLogo size={30} />
-          <span className="tracking-[-0.03em] text-[18px] leading-none font-extrabold flex items-center">
+          <AiraBoostLogo size={28} />
+          <span className="tracking-[-0.03em] text-[15.5px] sm:text-[18px] leading-none font-extrabold flex items-center">
             <span className="text-ink">AIRA</span>
             <span className="text-[#0367FC]">Boost</span>
           </span>
-          <span className="hidden sm:inline-flex items-center rounded-md bg-sunk border border-line px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted">
+          <span className="hidden md:inline-flex items-center rounded-md bg-sunk border border-line px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted">
             AI Directory
           </span>
         </button>
       </div>
 
       {/* Right: Mobile Search + Submit CTA + Theme Toggle + Sign in / Profile */}
-      <div className="flex items-center gap-2 shrink-0">
+      <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <button
           type="button"
           onClick={onOpenSearch}
-          className="lg:hidden w-8 h-8 rounded-lg border border-line bg-surface flex items-center justify-center text-muted hover:text-ink"
+          className="lg:hidden w-8 h-8 rounded-lg border border-line bg-surface flex items-center justify-center text-muted hover:text-ink shrink-0"
           aria-label="Search"
         >
           <Search className="w-4 h-4" />
@@ -99,17 +99,18 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
         <button
           type="button"
           onClick={() => onNavigate('/submit')}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#0367FC] hover:bg-[#0255d4] text-white px-3.5 py-2 text-[12.5px] font-semibold transition-colors shadow-xs whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[#0367FC] hover:bg-[#0255d4] text-white px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-[12px] sm:text-[12.5px] font-semibold transition-colors shadow-xs whitespace-nowrap shrink-0"
         >
           <Rocket className="w-3.5 h-3.5 text-[#D2F801]" strokeWidth={2.3} />
-          <span>Submit tool</span>
+          <span className="sm:hidden">Submit</span>
+          <span className="hidden sm:inline">Submit tool</span>
         </button>
 
         <button
           type="button"
           onClick={handleToggleDark}
           aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-          className="w-9 h-9 rounded-xl border border-line bg-surface hover:bg-sunk flex items-center justify-center text-ink-soft hover:text-ink transition-colors shrink-0"
+          className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl border border-line bg-surface hover:bg-sunk flex items-center justify-center text-ink-soft hover:text-ink transition-colors shrink-0"
         >
           {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
         </button>
@@ -121,7 +122,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
               onClick={() => setProfileOpen((v) => !v)}
               aria-label="Account menu"
               aria-expanded={profileOpen}
-              className="relative w-9 h-9 rounded-xl bg-[#161616] dark:bg-white text-white dark:text-[#161616] text-[13px] font-bold flex items-center justify-center border border-line shadow-xs hover:opacity-90 transition-opacity shrink-0"
+              className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#0367FC] text-white text-[13px] font-bold flex items-center justify-center border border-white/20 shadow-xs hover:opacity-90 transition-opacity shrink-0"
             >
               {userInitial}
               <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#D2F801] ring-2 ring-paper" />

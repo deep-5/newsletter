@@ -21,7 +21,7 @@ export const StatsTrafficCard: React.FC<StatsTrafficCardProps> = ({
   if (!hasTrafficTelemetry) {
     return (
       <section
-        aria-label={`${weekInfo.label} stats`}
+        aria-label="Daily directory stats"
         className="rounded-2xl dot-border bg-surface overflow-hidden grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-line"
       >
         <div className="p-3.5 sm:p-4 flex flex-col items-center justify-center text-center min-w-0">

@@ -16,9 +16,14 @@ import { AiraBoostLogo } from '../components/Icons';
 interface SponsorPageProps {
   onNavigate: (route: RoutePath) => void;
   onBookAd?: (ad: BookedAd) => void;
+  openSidebarSlots?: number;
 }
 
-export const SponsorPage: React.FC<SponsorPageProps> = ({ onNavigate, onBookAd }) => {
+export const SponsorPage: React.FC<SponsorPageProps> = ({
+  onNavigate,
+  onBookAd,
+  openSidebarSlots = 3,
+}) => {
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
   const [spot, setSpot] = useState<'featured' | 'sidebar'>('sidebar');
   const [selectedWindow, setSelectedWindow] = useState('Starting Today · 7 Days');
@@ -69,12 +74,12 @@ export const SponsorPage: React.FC<SponsorPageProps> = ({ onNavigate, onBookAd }
       </section>
 
       {/* Segmented 4-Step Progress Bar */}
-      <div className="rounded-xl bg-sunk p-1.5 border border-line flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+      <div className="rounded-xl bg-sunk p-1.5 border border-line grid grid-cols-4 gap-1">
         {[
-          { num: 1, label: 'Placement' },
-          { num: 2, label: 'Run Window' },
-          { num: 3, label: 'Target URL' },
-          { num: 4, label: 'Creative & Preview' },
+          { num: 1, label: 'Spot' },
+          { num: 2, label: 'Window' },
+          { num: 3, label: 'URL' },
+          { num: 4, label: 'Preview' },
         ].map((item) => {
           const active = step === item.num;
           const done = step > item.num || submitted;
@@ -83,7 +88,7 @@ export const SponsorPage: React.FC<SponsorPageProps> = ({ onNavigate, onBookAd }
               key={item.num}
               type="button"
               onClick={() => !submitted && setStep(item.num as 1 | 2 | 3 | 4)}
-              className={`flex-1 min-w-[110px] rounded-lg px-3 py-2 text-[12px] font-medium flex items-center justify-center gap-2 transition-all shrink-0 ${
+              className={`rounded-lg px-2 sm:px-3 py-2 text-[11.5px] sm:text-[12px] font-medium flex items-center justify-center gap-1.5 transition-all whitespace-nowrap ${
                 active
                   ? 'bg-[#0367FC] text-white font-semibold shadow-2xs'
                   : done
@@ -92,17 +97,15 @@ export const SponsorPage: React.FC<SponsorPageProps> = ({ onNavigate, onBookAd }
               }`}
             >
               <span
-                className={`w-4 h-4 rounded-full text-[10px] font-bold flex items-center justify-center ${
-                  active
+                className={`w-4 h-4 rounded-full text-[10px] font-bold flex items-center justify-center shrink-0 ${
+                  active || done
                     ? 'bg-[#D2F801] text-[#161616]'
-                    : done
-                      ? 'bg-[#D2F801] text-[#161616]'
-                      : 'bg-line text-muted'
+                    : 'bg-line text-muted'
                 }`}
               >
                 {done ? <Check className="w-2.5 h-2.5" /> : item.num}
               </span>
-              <span>{item.label}</span>
+              <span className="truncate">{item.label}</span>
             </button>
           );
         })}
@@ -159,7 +162,7 @@ export const SponsorPage: React.FC<SponsorPageProps> = ({ onNavigate, onBookAd }
                         <div className="flex items-center gap-2 flex-wrap">
                           <span className="text-[15px] font-bold text-ink">Right Sidebar Ad</span>
                           <span className="rounded-full bg-[#D2F801] px-2 py-0.5 text-[10px] font-bold text-[#161616]">
-                            4 Open Slots
+                            {openSidebarSlots} of 4 Open Slots
                           </span>
                         </div>
                         <p className="text-[12px] text-muted mt-1">
@@ -450,13 +453,17 @@ export const SponsorPage: React.FC<SponsorPageProps> = ({ onNavigate, onBookAd }
                         {previewBrand.charAt(0).toUpperCase()}
                       </div>
                     ) : (
-                      <AiraBoostLogo size={32} />
+                      <div className="w-8 h-8 rounded-lg bg-[#0367FC] text-white flex items-center justify-center shrink-0">
+                        <AiraBoostLogo size={28} />
+                      </div>
                     )}
-                    <div className="min-w-0">
+                    <div className="min-w-0 flex-1">
                       <div className="text-[12.5px] font-semibold text-ink truncate">
                         {previewBrand}
                       </div>
-                      <div className="text-[10.5px] text-muted">Sponsored &middot; {selectedWindow}</div>
+                      <div className="text-[10.5px] text-muted whitespace-nowrap truncate">
+                        Sponsored &middot; {selectedWindow}
+                      </div>
                     </div>
                   </div>
 

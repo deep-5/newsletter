@@ -50,6 +50,15 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
   theme,
   onChangeTheme,
 }) => {
+  React.useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+
   if (!open) return null;
 
   const go = (route: RoutePath) => {
@@ -59,7 +68,10 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
 
   return (
     <div
-      className="lg:hidden fixed inset-0 z-50 flex bg-black/45 backdrop-blur-xs"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Navigation menu"
+      className="lg:hidden fixed inset-0 z-[100] flex bg-black/55 backdrop-blur-xs"
       onClick={onClose}
     >
       <div

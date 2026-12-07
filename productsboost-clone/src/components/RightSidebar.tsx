@@ -95,7 +95,7 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
                       Feature your AI product here
                     </div>
                     <div className="text-[10.5px] text-white/80 mt-0.5">
-                      Sidebar slot · $9 / week
+                      Sidebar slot · $9 / 7 days
                     </div>
                   </div>
                 </div>
@@ -152,7 +152,7 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
               Your ad here
             </div>
             <div className="text-[11px] text-muted leading-tight mt-0.5">
-              Right sidebar, on every page
+              Beside every daily tool &amp; page
             </div>
           </div>
         </div>
@@ -171,14 +171,14 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
                 Promote your product here
               </div>
               <div className="text-[10.5px] text-white/80 mt-0.5">
-                All week · $9 / week · Open spot
+                7 days · $9 · Open spot
               </div>
             </div>
           </div>
         </button>
 
         <p className="text-[11.5px] leading-[1.45] text-muted">
-          Seen by makers and early adopters next to every launch, all week. Each brand gets its own card.
+          Seen by builders and early adopters next to every tool for 7 days. Each brand gets its own card.
         </p>
 
         {/* 2x2 Slot Grid */}
@@ -188,7 +188,7 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
             return taken ? (
               <div
                 key={num}
-                className="rounded-lg bg-sunk px-2.5 py-1.5 flex items-center justify-between text-faint"
+                className="rounded-lg bg-sunk px-2.5 py-1.5 flex items-center justify-between text-muted"
               >
                 <span>Spot {num}</span>
                 <span>Taken</span>
@@ -212,7 +212,7 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
 
         <div className="flex items-center justify-between pt-0.5">
           <div className="text-[11.5px] text-muted">
-            <span className="text-[15px] font-bold text-ink">$9</span> / week
+            <span className="text-[15px] font-bold text-ink">$9</span> / 7 days
           </div>
           <button
             type="button"
@@ -388,7 +388,7 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
                   </span>
                 </div>
                 <span className="text-[11px] text-muted shrink-0 tabular-nums">
-                  {alt.count || alt.matchedCount} alts
+                  {alt.matchedCount || alt.count} alts
                 </span>
               </button>
             ))}

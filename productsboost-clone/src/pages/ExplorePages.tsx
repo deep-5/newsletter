@@ -15,87 +15,144 @@ import {
 } from 'lucide-react';
 import { LaunchProduct, RoutePath } from '../types';
 import {
-  HALL_OF_FAME_WEEKS,
   PRODUCT_CATEGORIES,
 } from '../data/mockData';
 import { VerifiedBadge, ProductLogoTile, VoteArrowIcon } from '../components/Icons';
 import { LaunchRowCard } from '../components/LaunchRowCard';
 
 /* ========================= 1. HALL OF FAME (/leaderboard) ========================= */
-export const LeaderboardPage: React.FC<{ onNavigate: (r: RoutePath) => void }> = ({
+export const LeaderboardPage: React.FC<{
+  products?: LaunchProduct[];
+  votedIds?: string[];
+  savedIds?: string[];
+  onToggleVote?: (id: string) => void;
+  onToggleSave?: (id: string) => void;
+  onTrackVisit?: (id: string) => void;
+  onNavigate: (r: RoutePath) => void;
+}> = ({
+  products = [],
+  votedIds = [],
+  savedIds = [],
+  onToggleVote = () => {},
+  onToggleSave,
+  onTrackVisit = () => {},
   onNavigate,
 }) => {
-  return (
-    <div className="px-4 sm:px-6 py-7 space-y-6">
-      <div>
-        <div className="flex items-center gap-2">
-          <Trophy className="w-5 h-5 text-gold" />
-          <h1 className="text-[22px] font-bold tracking-tight text-ink">Hall of fame</h1>
-        </div>
-        <p className="text-[13px] text-muted mt-1">
-          Archive of weekly Top 3 winners ranked by community upvotes from Monday to Sunday.
-        </p>
-      </div>
+  const ranked = React.useMemo(() => {
+    return [...products]
+      .sort((a, b) => {
+        if (b.votes !== a.votes) return b.votes - a.votes;
+        if (Boolean(b.boosted) !== Boolean(a.boosted)) return b.boosted ? 1 : -1;
+        return (b.launchedAt || '').localeCompare(a.launchedAt || '');
+      })
+      .slice(0, 15);
+  }, [products]);
 
-      {HALL_OF_FAME_WEEKS.length === 0 ? (
-        <div className="rounded-2xl dot-border bg-surface p-8 text-center space-y-2">
-          <Trophy className="w-6 h-6 text-muted mx-auto opacity-60" />
-          <div className="text-[14px] font-semibold text-ink">No winners archived yet</div>
-          <p className="text-[12.5px] text-muted">
-            Weekly Hall of fame podiums will appear here after tools are launched.
+  const podium = ranked.slice(0, 3);
+
+  return (
+    <div className="px-3 sm:px-5 py-6 space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div className="flex items-center gap-2">
+            <Trophy className="w-5 h-5 text-[#0367FC]" />
+            <h1 className="text-[22px] font-bold tracking-tight text-ink">Hall of fame</h1>
+          </div>
+          <p className="text-[13px] text-muted mt-1">
+            Top community-ranked AI tools across our daily directory.
           </p>
         </div>
-      ) : (
-        <div className="space-y-5">
-          {HALL_OF_FAME_WEEKS.map((wk) => (
-            <div key={wk.week} className="rounded-2xl dot-border bg-surface p-4 space-y-3">
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => onNavigate('/')}
+            className="h-9 rounded-xl border border-line bg-surface hover:bg-sunk px-3 text-[12px] font-semibold text-ink transition-colors"
+          >
+            Browse daily feed
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('/submit')}
+            className="h-9 rounded-xl bg-[#0367FC] hover:bg-[#0255d4] text-white px-3.5 text-[12px] font-semibold transition-colors"
+          >
+            Submit tool
+          </button>
+        </div>
+      </div>
+
+      {podium.length > 0 && (
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {podium.map((item, idx) => (
+            <div
+              key={item.id}
+              onClick={() => onNavigate(`/p/${item.slug}`)}
+              className={`rounded-2xl p-4 cursor-pointer transition-all space-y-3 ${
+                idx === 0
+                  ? 'border-2 border-[#0367FC] bg-[#ebf3ff]/70 dark:bg-[#0c1e3a]/80 shadow-xs'
+                  : 'border border-line bg-surface hover:border-line-strong'
+              }`}
+            >
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <span className="text-[14px] font-bold text-ink">Week {wk.week}</span>
-                  <span className="text-[12px] text-muted">{wk.dateRange}, {wk.year}</span>
-                </div>
-                <span className="inline-flex items-center gap-1 text-[11px] text-muted">
-                  <Crown className="w-3.5 h-3.5 text-gold fill-gold" /> Top 3 podium
+                <span
+                  className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+                    idx === 0
+                      ? 'bg-[#D2F801] text-[#161616]'
+                      : 'bg-sunk border border-line text-muted'
+                  }`}
+                >
+                  <Crown className="w-3 h-3" />#{idx + 1} {idx === 0 ? 'Leader' : 'Top Pick'}
+                </span>
+                <span className="rounded-lg bg-surface border border-line px-2 py-0.5 text-[11px] font-bold text-ink tabular-nums">
+                  ^ {item.votes}
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                {wk.winners.map((w) => (
-                  <div
-                    key={w.slug}
-                    onClick={() => onNavigate(`/p/${w.slug}`)}
-                    className={`rounded-xl border p-3.5 cursor-pointer transition-colors ${
-                      w.rank === 1
-                        ? 'border-gold/50 bg-gold-wash/60'
-                        : 'border-line bg-surface hover:border-line-strong'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-[10.5px] font-bold uppercase tracking-wider text-muted">
-                        #{w.rank} {w.rank === 1 ? 'Winner' : 'Place'}
-                      </span>
-                      <span className="rounded-md bg-surface border border-line px-1.5 py-0.5 text-[11px] font-bold text-ink">
-                        ^ {w.votes}
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-2.5">
-                      <ProductLogoTile
-                        name={w.name}
-                        bg={w.logoBg}
-                        fg={w.logoFg}
-                        icon={w.logoIcon}
-                        size="sm"
-                      />
-                      <div className="min-w-0">
-                        <div className="text-[13.5px] font-semibold text-ink truncate">{w.name}</div>
-                        <div className="text-[11px] text-muted truncate">{w.domain}</div>
-                      </div>
-                    </div>
-                  </div>
-                ))}
+              <div className="flex items-center gap-3">
+                <ProductLogoTile
+                  name={item.name}
+                  bg={item.logoBg}
+                  fg={item.logoFg}
+                  icon={item.logoIcon}
+                  domain={item.domain}
+                  size="md"
+                />
+                <div className="min-w-0">
+                  <div className="text-[14px] font-bold text-ink truncate">{item.name}</div>
+                  <div className="text-[11.5px] text-muted truncate">{item.category}</div>
+                </div>
               </div>
+              <p className="text-[12px] text-ink-soft line-clamp-2 leading-snug">
+                {item.tagline}
+              </p>
             </div>
           ))}
+        </div>
+      )}
+
+      {ranked.length > 0 ? (
+        <div className="space-y-3">
+          <h2 className="text-[14.5px] font-bold text-ink">Top ranked directory tools</h2>
+          <ol className="space-y-3">
+            {ranked.map((item, idx) => (
+              <LaunchRowCard
+                key={item.id}
+                product={item}
+                rank={idx + 1}
+                hasVoted={votedIds.includes(item.id)}
+                isSaved={savedIds.includes(item.id)}
+                onToggleVote={onToggleVote}
+                onToggleSave={onToggleSave}
+                onNavigate={onNavigate}
+                onTrackVisit={onTrackVisit}
+                onSelectCategory={() => onNavigate('/categories')}
+              />
+            ))}
+          </ol>
+        </div>
+      ) : (
+        <div className="rounded-2xl dot-border bg-surface p-8 text-center space-y-3">
+          <Trophy className="w-6 h-6 text-[#0367FC] mx-auto" />
+          <div className="text-[14px] font-semibold text-ink">Loading leaderboard...</div>
         </div>
       )}
     </div>
@@ -110,6 +167,7 @@ export const SearchPage: React.FC<{
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('All');
   const [limit, setLimit] = useState(50);
+  const [showAllCats, setShowAllCats] = useState(false);
 
   const categoryCounts = React.useMemo(() => {
     const map = new Map<string, number>();
@@ -184,29 +242,42 @@ export const SearchPage: React.FC<{
         />
       </div>
 
-      {/* All Categories Grid */}
-      <div className="flex flex-wrap gap-1.5">
-        {visibleCategories.map((c) => {
-          const count = c === 'All' ? products.length : categoryCounts.get(c) || 0;
-          if (c !== 'All' && count === 0) return null;
-          return (
-            <button
-              key={c}
-              type="button"
-              onClick={() => {
-                setCategory(c);
-                setLimit(50);
-              }}
-              className={`rounded-full px-3 py-1 text-[11.5px] font-medium border transition-colors ${
-                category === c
-                  ? 'bg-ink text-paper border-ink'
-                  : 'bg-surface border-line text-ink-soft hover:border-line-strong'
-              }`}
-            >
-              {c} <span className="opacity-65 ml-0.5">({count})</span>
-            </button>
-          );
-        })}
+      {/* Categories Grid (collapsed to top 18 by default so tools remain above fold) */}
+      <div className="space-y-2">
+        <div className="flex flex-wrap gap-1.5">
+          {(q || showAllCats ? visibleCategories : visibleCategories.slice(0, 18)).map((c) => {
+            const count = c === 'All' ? products.length : categoryCounts.get(c) || 0;
+            if (c !== 'All' && count === 0) return null;
+            return (
+              <button
+                key={c}
+                type="button"
+                onClick={() => {
+                  setCategory(c);
+                  setLimit(50);
+                }}
+                className={`rounded-full px-3 py-1 text-[11.5px] font-medium border transition-colors ${
+                  category === c
+                    ? 'bg-[#0367FC] text-white border-[#0367FC]'
+                    : 'bg-surface border-line text-ink-soft hover:border-line-strong'
+                }`}
+              >
+                {c} <span className="opacity-70 ml-0.5">({count})</span>
+              </button>
+            );
+          })}
+        </div>
+        {!q && visibleCategories.length > 18 && (
+          <button
+            type="button"
+            onClick={() => setShowAllCats((v) => !v)}
+            className="text-[12px] font-semibold text-[#0367FC] dark:text-[#66a3ff] hover:underline"
+          >
+            {showAllCats
+              ? 'Show fewer categories'
+              : `Show all ${allCategories.length - 1} categories →`}
+          </button>
+        )}
       </div>
 
       <div className="flex items-center justify-between text-[12px] text-muted pt-1">
@@ -327,10 +398,28 @@ export const ProductDetailPage: React.FC<{
   }, [allProducts, product.id, product.category, product.tags]);
 
   const handleCopy = () => {
-    navigator.clipboard?.writeText(window.location.href).catch(() => {});
+    const text = window.location.href;
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(text).catch(() => {});
+    } else {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch {
+        // ignore copy fallback failure
+      }
+    }
     setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    setTimeout(() => setCopied(false), 2500);
   };
+
+  const hasMixedCategories = similarProducts.some((p) => p.category !== product.category);
 
   return (
     <div className="px-3 sm:px-5 py-5 space-y-5">
@@ -602,7 +691,9 @@ export const ProductDetailPage: React.FC<{
             <div>
               <h2 className="text-[16px] font-bold tracking-tight text-ink">Similar launches</h2>
               <p className="text-[12px] text-muted">
-                More tools in {product.category}
+                {hasMixedCategories
+                  ? 'Related & popular AI tools across the directory'
+                  : `More tools in ${product.category}`}
               </p>
             </div>
             <button

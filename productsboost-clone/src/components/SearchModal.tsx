@@ -70,7 +70,10 @@ export const SearchModal: React.FC<SearchModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 p-4 bg-black/45 backdrop-blur-xs"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Quick search"
+      className="fixed inset-0 z-[100] flex items-start justify-center pt-16 sm:pt-24 p-4 bg-black/55 backdrop-blur-xs"
       onClick={onClose}
     >
       <div
