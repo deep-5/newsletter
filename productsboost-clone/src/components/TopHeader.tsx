@@ -80,7 +80,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
             <span className="text-[#0367FC]">Boost</span>
           </span>
           <span className="hidden md:inline-flex items-center rounded-md bg-sunk border border-line px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted">
-            AI Directory
+            Startup Launches
           </span>
         </button>
       </div>

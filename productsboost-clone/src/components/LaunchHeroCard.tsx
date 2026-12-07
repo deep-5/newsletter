@@ -45,19 +45,19 @@ export const LaunchHeroCard: React.FC<LaunchHeroCardProps> = ({
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D2F801] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#161616]">
               <Sparkles className="w-3 h-3" />
-              DAILY AI DIRECTORY
+              STARTUP PROMOTION &amp; LAUNCHES
             </span>
             <span className="text-[11px] font-medium text-white/65">
-              Updated daily · +30 tools across categories
+              +30 startups &amp; AI tools featured daily
             </span>
           </div>
 
           <div>
             <h1 className="text-[20px] sm:text-[23px] font-bold tracking-tight text-white leading-snug">
-              Daily AI tool discoveries
+              Launch and promote your startup
             </h1>
             <p className="mt-1.5 text-[13px] text-white/75 leading-relaxed">
-              I find, review, and add 30 new AI tools across different categories every single day — discover useful software, save your favorites, or submit your product anytime.
+              Get your AI or SaaS startup in front of founders, builders, and early adopters — plus 30 newly reviewed tools published daily across categories.
             </p>
           </div>
         </div>
@@ -73,7 +73,7 @@ export const LaunchHeroCard: React.FC<LaunchHeroCardProps> = ({
               type="text"
               value={urlInput}
               onChange={(e) => setUrlInput(e.target.value)}
-              placeholder="https://yourproduct.com"
+              placeholder="https://yourstartup.com"
               className="w-full h-10 rounded-lg bg-transparent pl-9 pr-3 text-[13px] text-white placeholder:text-white/45 focus:outline-none"
             />
           </div>
@@ -81,7 +81,7 @@ export const LaunchHeroCard: React.FC<LaunchHeroCardProps> = ({
             type="submit"
             className="h-10 rounded-lg bg-[#D2F801] text-[#161616] hover:brightness-95 px-4 text-[12.5px] font-bold inline-flex items-center justify-center gap-1.5 transition-all whitespace-nowrap shrink-0 shadow-xs"
           >
-            <span>Add your tool</span>
+            <span>Promote startup</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </form>
