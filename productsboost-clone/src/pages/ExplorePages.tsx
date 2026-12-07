@@ -922,7 +922,7 @@ export const ProductDetailPage: React.FC<{
           <div className="flex justify-end">
             <button
               type="submit"
-              className="h-8.5 px-4 rounded-xl bg-[#0367FC] hover:bg-[#0255d4] text-white text-[12px] font-semibold transition-colors"
+              className="h-9 px-4 rounded-xl bg-[#0367FC] hover:bg-[#0255d4] text-white text-[12px] font-semibold transition-colors"
             >
               Post Review
             </button>

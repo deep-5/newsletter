@@ -1344,17 +1344,17 @@ export default function App() {
               </div>
 
               {/* Curated AI Stacks Quick Access Strip */}
-              <div className="rounded-xl border border-line bg-surface p-2.5 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
-                <div className="flex items-center gap-2 shrink-0">
-                  <span className="inline-flex items-center gap-1 rounded-lg bg-[#D2F801] px-2 py-1 text-[10.5px] font-bold text-[#161616]">
+              <div className="rounded-xl border border-line bg-surface p-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="inline-flex items-center gap-1 rounded-lg bg-[#D2F801] px-2 py-1 text-[10px] font-bold text-[#161616]">
                     <Layers className="w-3 h-3" />
                     AI STACKS
                   </span>
                   {[
-                    'Free Student Stack',
-                    'Creators & Video Pack',
-                    'Founder Coding Stack',
-                    'Automation Agents',
+                    'Free Student',
+                    'Creators & Video',
+                    'Founder Coding',
+                    'Automation',
                   ].map((pack) => (
                     <button
                       key={pack}
