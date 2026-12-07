@@ -9,6 +9,7 @@ import {
   Info,
   PlusSquare,
   FolderKanban,
+  ShieldCheck,
   PanelLeftClose,
   PanelLeftOpen,
   type LucideIcon,
@@ -36,6 +37,7 @@ const EXPLORE_ITEMS: { label: string; route: RoutePath; icon: LucideIcon }[] = [
 const WORKSPACE_ITEMS: { label: string; route: RoutePath; icon: LucideIcon }[] = [
   { label: 'Submit launch', route: '/submit', icon: PlusSquare },
   { label: 'My launches', route: '/dashboard', icon: FolderKanban },
+  { label: 'Admin panel', route: '/admin', icon: ShieldCheck },
 ];
 
 export const LeftSidebar: React.FC<LeftSidebarProps> = ({

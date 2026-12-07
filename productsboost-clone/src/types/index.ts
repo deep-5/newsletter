@@ -11,6 +11,7 @@ export type RoutePath =
   | '/sponsor'
   | '/submit'
   | '/dashboard'
+  | '/admin'
   | '/login'
   | '/about'
   | '/boost-your-product'

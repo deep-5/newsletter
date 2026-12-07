@@ -17,6 +17,7 @@ import { SearchModal } from './components/SearchModal';
 import { PricingPage } from './pages/PricingPage';
 import { SponsorPage } from './pages/SponsorPage';
 import { AboutPage } from './pages/AboutPage';
+import { AdminPage } from './pages/AdminPage';
 import {
   LeaderboardPage,
   SearchPage,
@@ -40,6 +41,7 @@ const VALID_STATIC_ROUTES: RoutePath[] = [
   '/sponsor',
   '/submit',
   '/dashboard',
+  '/admin',
   '/login',
   '/about',
   '/boost-your-product',
@@ -71,9 +73,21 @@ export default function App() {
   const [route, setRoute] = useState<RoutePath>(getInitialRoute);
   const [feedMode, setFeedMode] = useState<DailyFeedMode>('all');
   const [todayDateKey, setTodayDateKey] = useState<string>(getTodayDateIST);
+  const [releasedUntilOverride, setReleasedUntilOverride] = useState<string | null>(() => {
+    try {
+      return localStorage.getItem('pb_admin_released_until');
+    } catch {
+      return null;
+    }
+  });
+  const [queuedDrops, setQueuedDrops] = useState<LaunchProduct[]>([]);
   const [toolsLoaded, setToolsLoaded] = useState(false);
   const baseDatasetRef = React.useRef<LaunchProduct[]>(PRODUCTS_DATA);
   const dropsDatasetRef = React.useRef<LaunchProduct[]>([]);
+  const effectiveReleaseDate =
+    releasedUntilOverride && releasedUntilOverride > todayDateKey
+      ? releasedUntilOverride
+      : todayDateKey;
   const [products, setProducts] = useState<LaunchProduct[]>(() => {
     let custom: LaunchProduct[] = [];
     let stats: Record<string, { votes: number; visits: number }> = {};
@@ -169,12 +183,27 @@ export default function App() {
 
   const syncProductsForDate = React.useCallback((dateKey: string) => {
     let savedStats: Record<string, { votes: number; visits: number }> = {};
+    let adminOverrides: Record<string, Partial<LaunchProduct>> = {};
+    let deletedIds: string[] = [];
     try {
       const raw = localStorage.getItem('pb_tool_stats');
       if (raw) savedStats = JSON.parse(raw);
     } catch {
       savedStats = {};
     }
+    try {
+      const rawOv = localStorage.getItem('pb_admin_overrides');
+      if (rawOv) adminOverrides = JSON.parse(rawOv);
+    } catch {
+      adminOverrides = {};
+    }
+    try {
+      const rawDel = localStorage.getItem('pb_admin_deleted_ids');
+      if (rawDel) deletedIds = JSON.parse(rawDel);
+    } catch {
+      deletedIds = [];
+    }
+    const deletedSet = new Set(deletedIds);
 
     const baseList = baseDatasetRef.current;
     const unlockedDrops = dropsDatasetRef.current
@@ -185,24 +214,26 @@ export default function App() {
     const seen = new Set<string>();
     const combined: LaunchProduct[] = [];
     for (const item of [...unlockedDrops, ...baseList]) {
-      if (seen.has(item.id)) continue;
+      if (seen.has(item.id) || deletedSet.has(item.id)) continue;
       seen.add(item.id);
       combined.push(item);
     }
 
     setProducts((prev) => {
-      const custom = prev.filter((p) => p.id.startsWith('custom-'));
+      const custom = prev
+        .filter((p) => (p.id.startsWith('custom-') || p.id.startsWith('admin-')) && !deletedSet.has(p.id))
+        .map((p) => (adminOverrides[p.id] ? { ...p, ...adminOverrides[p.id] } : p));
       const prevMap = new Map(prev.map((p) => [p.id, p]));
       const merged = combined.map((item) => {
         const existing = prevMap.get(item.id);
         const persisted = savedStats[item.id];
-        if (existing) {
-          return { ...item, votes: existing.votes, visits: existing.visits };
-        }
-        if (persisted) {
-          return { ...item, votes: persisted.votes, visits: persisted.visits };
-        }
-        return item;
+        const ov = adminOverrides[item.id];
+        const withStats = existing
+          ? { ...item, votes: existing.votes, visits: existing.visits }
+          : persisted
+            ? { ...item, votes: persisted.votes, visits: persisted.visits }
+            : item;
+        return ov ? { ...withStats, ...ov } : withStats;
       });
       return [...custom, ...merged];
     });
@@ -217,12 +248,12 @@ export default function App() {
     return () => window.clearInterval(timer);
   }, []);
 
-  // Re-evaluate unlocked daily drops when date advances
+  // Re-evaluate unlocked daily drops when date or manual release changes
   useEffect(() => {
     if (toolsLoaded) {
-      syncProductsForDate(todayDateKey);
+      syncProductsForDate(effectiveReleaseDate);
     }
-  }, [todayDateKey, toolsLoaded, syncProductsForDate]);
+  }, [effectiveReleaseDate, toolsLoaded, syncProductsForDate]);
 
   // Load base directory + 96-day scheduled diverse drops cleanly from local static JSON
   useEffect(() => {
@@ -238,8 +269,19 @@ export default function App() {
         }
         if (Array.isArray(dropsList) && dropsList.length > 0) {
           dropsDatasetRef.current = dropsList;
+          setQueuedDrops(dropsList);
         }
-        syncProductsForDate(getTodayDateIST());
+        const savedRel = (() => {
+          try {
+            return localStorage.getItem('pb_admin_released_until');
+          } catch {
+            return null;
+          }
+        })();
+        const todayKey = getTodayDateIST();
+        const initialEffective =
+          savedRel && savedRel > todayKey ? savedRel : todayKey;
+        syncProductsForDate(initialEffective);
         setToolsLoaded(true);
       })
       .catch(() => {
@@ -524,6 +566,93 @@ export default function App() {
             savedIds={savedIds}
             onToggleSave={handleToggleSave}
             userEmail={userEmail}
+            onNavigate={navigate}
+          />
+        );
+      case '/admin':
+        return (
+          <AdminPage
+            products={products}
+            queuedDrops={queuedDrops}
+            bookedAds={bookedAds}
+            categories={PRODUCT_CATEGORIES}
+            releasedUntil={effectiveReleaseDate}
+            onAddTool={(newTool) => {
+              setProducts((prev) => {
+                const next = [newTool, ...prev];
+                try {
+                  const custom = next.filter(
+                    (p) => p.id.startsWith('custom-') || p.id.startsWith('admin-')
+                  );
+                  localStorage.setItem('pb_custom_launches', JSON.stringify(custom));
+                } catch {
+                  // ignore storage failure
+                }
+                return next;
+              });
+            }}
+            onUpdateTool={(id, patch) => {
+              try {
+                const raw = localStorage.getItem('pb_admin_overrides');
+                const ov = raw ? JSON.parse(raw) : {};
+                ov[id] = { ...(ov[id] || {}), ...patch };
+                localStorage.setItem('pb_admin_overrides', JSON.stringify(ov));
+              } catch {
+                // ignore
+              }
+              setProducts((prev) =>
+                prev.map((p) => (p.id === id ? { ...p, ...patch } : p))
+              );
+            }}
+            onDeleteTool={(id) => {
+              try {
+                const raw = localStorage.getItem('pb_admin_deleted_ids');
+                const del: string[] = raw ? JSON.parse(raw) : [];
+                if (!del.includes(id)) {
+                  del.push(id);
+                  localStorage.setItem('pb_admin_deleted_ids', JSON.stringify(del));
+                }
+              } catch {
+                // ignore
+              }
+              setProducts((prev) => prev.filter((p) => p.id !== id));
+            }}
+            onReleaseNextBatch={() => {
+              const futureDates = Array.from(
+                new Set(
+                  dropsDatasetRef.current
+                    .map((d) => d.launchedAt)
+                    .filter((d): d is string => Boolean(d) && d > effectiveReleaseDate)
+                )
+              ).sort();
+              const nextDate = futureDates[0];
+              if (!nextDate) return null;
+              const count = dropsDatasetRef.current.filter(
+                (d) => d.launchedAt === nextDate
+              ).length;
+              try {
+                localStorage.setItem('pb_admin_released_until', nextDate);
+              } catch {
+                // ignore
+              }
+              setReleasedUntilOverride(nextDate);
+              return { date: nextDate, count };
+            }}
+            onAddAd={(ad) => setBookedAds((prev) => [ad, ...prev])}
+            onRemoveAd={(id) =>
+              setBookedAds((prev) => prev.filter((ad) => ad.id !== id))
+            }
+            onResetAdmin={() => {
+              try {
+                localStorage.removeItem('pb_admin_overrides');
+                localStorage.removeItem('pb_admin_deleted_ids');
+                localStorage.removeItem('pb_admin_released_until');
+              } catch {
+                // ignore
+              }
+              setReleasedUntilOverride(null);
+              syncProductsForDate(getTodayDateIST());
+            }}
             onNavigate={navigate}
           />
         );
