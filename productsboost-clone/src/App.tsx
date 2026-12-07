@@ -1955,8 +1955,6 @@ export default function App() {
         onClose={() => setDrawerOpen(false)}
         currentRoute={route}
         onNavigate={navigate}
-        theme={theme}
-        onChangeTheme={setTheme}
       />
 
       {/* Sticky Floating Compare Tray */}

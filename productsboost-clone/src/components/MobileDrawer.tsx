@@ -11,13 +11,10 @@ import {
   Info,
   PlusSquare,
   FolderKanban,
-  Sun,
-  Monitor,
-  Moon,
   X,
   type LucideIcon,
 } from 'lucide-react';
-import { RoutePath, ThemeMode } from '../types';
+import { RoutePath } from '../types';
 import { AiraBoostLogo } from './Icons';
 
 interface MobileDrawerProps {
@@ -25,8 +22,6 @@ interface MobileDrawerProps {
   onClose: () => void;
   currentRoute: RoutePath;
   onNavigate: (route: RoutePath) => void;
-  theme: ThemeMode;
-  onChangeTheme: (t: ThemeMode) => void;
 }
 
 const EXPLORE_ITEMS: { label: string; route: RoutePath; icon: LucideIcon }[] = [
@@ -51,8 +46,6 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
   onClose,
   currentRoute,
   onNavigate,
-  theme,
-  onChangeTheme,
 }) => {
   React.useEffect(() => {
     if (!open) return;
@@ -85,10 +78,10 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
         <div className="space-y-5">
           <div className="flex items-center justify-between pb-2 border-b border-line">
             <div className="flex items-center gap-2">
-              <AiraBoostLogo size={26} />
-              <span className="tracking-[-0.03em] text-[16px] text-ink leading-none">
-                <span className="font-extrabold">aira</span>
-                <span className="font-normal italic">boost</span>
+              <AiraBoostLogo size={28} />
+              <span className="tracking-[-0.03em] text-[17px] leading-none font-extrabold flex items-center">
+                <span className="text-ink">AIRA</span>
+                <span className="text-[#0367FC]">Boost</span>
               </span>
             </div>
             <button
@@ -159,43 +152,6 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
                 );
               })}
             </nav>
-          </div>
-        </div>
-
-        <div className="pt-4 border-t border-line">
-          <p className="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-faint mb-2">
-            Theme
-          </p>
-          <div
-            role="radiogroup"
-            aria-label="Mobile color theme"
-            className="grid grid-cols-3 rounded-xl border border-line bg-surface p-0.5"
-          >
-            {(
-              [
-                { id: 'light', icon: Sun, label: 'Light' },
-                { id: 'system', icon: Monitor, label: 'System' },
-                { id: 'dark', icon: Moon, label: 'Dark' },
-              ] as const
-            ).map((opt) => {
-              const Icon = opt.icon;
-              const active = theme === opt.id;
-              return (
-                <button
-                  key={opt.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={active}
-                  aria-label={opt.label}
-                  onClick={() => onChangeTheme(opt.id)}
-                  className={`h-8 rounded-lg flex items-center justify-center transition-colors ${
-                    active ? 'bg-sunk text-ink shadow-2xs' : 'text-muted hover:text-ink'
-                  }`}
-                >
-                  <Icon className="w-3.5 h-3.5" />
-                </button>
-              );
-            })}
           </div>
         </div>
       </div>
