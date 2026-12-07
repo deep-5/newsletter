@@ -23,6 +23,7 @@ import {
   supabaseUpsertRow,
 } from './lib/supabase';
 import { PRODUCTS_DATA, PRODUCT_CATEGORIES, TOTAL_ALTERN_COUNT, WEEKS_DATA } from './data/mockData';
+import { DEMO_SAMPLE_ADS } from './data/demoAds';
 import { TOTAL_PROPRIETARY_COUNT } from './data/openAlternativesData';
 import { LeftSidebar } from './components/LeftSidebar';
 import { RightSidebar } from './components/RightSidebar';
@@ -171,26 +172,15 @@ export default function App() {
   const [statsOpen, setStatsOpen] = useState(false);
   const [prefillSubmitUrl, setPrefillSubmitUrl] = useState('');
   const [bookedAds, setBookedAds] = useState<BookedAd[]>(() => {
-    const defaultSpot1: BookedAd = {
-      id: 'default-airaboost-spotlight',
-      spot: 'sidebar',
-      brandName: 'AIRABoost Spotlight',
-      headline: 'Reach founders, developers, and makers exploring our daily AI directory.',
-      url: '/sponsor',
-      ctaText: 'Sponsor this spot',
-      weekLabel: '7-Day Spotlight',
-    };
     try {
-      const saved = localStorage.getItem('pb_ads_v3');
+      const saved = localStorage.getItem('pb_ads_v4');
       if (saved) {
         const parsed = JSON.parse(saved) as BookedAd[];
-        return parsed.map((ad) =>
-          ad.id === 'default-airaboost-spotlight' ? defaultSpot1 : ad
-        );
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
       }
-      return [defaultSpot1];
+      return DEMO_SAMPLE_ADS;
     } catch {
-      return [defaultSpot1];
+      return DEMO_SAMPLE_ADS;
     }
   });
 
@@ -319,7 +309,7 @@ export default function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem('pb_ads_v3', JSON.stringify(bookedAds));
+      localStorage.setItem('pb_ads_v4', JSON.stringify(bookedAds));
     } catch {
       // ignore storage error
     }
@@ -1672,6 +1662,10 @@ export default function App() {
             week_label: ad.weekLabel,
             owner_email: ad.ownerEmail || 'deepkumarnandvana8134@gmail.com',
           });
+        }}
+        onLoadDemoAds={() => {
+          setBookedAds(DEMO_SAMPLE_ADS);
+          appendAuditLog('ADMIN_LOAD_DEMO_ADS', 'all_5_spots', 'Loaded all 5 demo ads');
         }}
         onRemoveAd={(id) => {
           setBookedAds((prev) => prev.filter((ad) => ad.id !== id));

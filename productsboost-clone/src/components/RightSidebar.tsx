@@ -117,7 +117,28 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
                   className="w-full h-full object-cover"
                 />
               </a>
-            ) : null}
+            ) : (
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full block rounded-lg overflow-hidden border border-[#0367FC]/35 bg-gradient-to-br from-[#161616] via-[#04368a] to-[#0367FC] relative aspect-video text-left p-4 group"
+              >
+                <div className="flex flex-col justify-between h-full">
+                  <span className="inline-flex self-start items-center gap-1 rounded-full bg-[#D2F801] px-2.5 py-0.5 text-[9px] font-mono font-bold uppercase tracking-wider text-[#161616]">
+                    SPONSORED AD
+                  </span>
+                  <div>
+                    <div className="text-[13px] font-bold text-white leading-snug">
+                      {ad.brandName}
+                    </div>
+                    <div className="text-[10.5px] text-white/80 mt-0.5">
+                      {ad.weekLabel}
+                    </div>
+                  </div>
+                </div>
+              </a>
+            )}
 
             <p className="text-[12px] leading-[1.45] text-ink-soft">{ad.headline}</p>
 

@@ -187,6 +187,7 @@ interface AdminPageProps {
   onBulkDeleteTools: (ids: string[]) => void;
   onReleaseNextBatch: () => { date: string; count: number } | null;
   onAddAd: (ad: BookedAd) => void;
+  onLoadDemoAds?: () => void;
   onRemoveAd: (id: string) => void;
   onUpdateUser: (id: string, patch: Partial<RegisteredUser>) => void;
   onDeleteUser: (id: string) => void;
@@ -237,6 +238,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   onBulkDeleteTools,
   onReleaseNextBatch,
   onAddAd,
+  onLoadDemoAds,
   onRemoveAd,
   onUpdateUser,
   onDeleteUser,
@@ -2187,8 +2189,22 @@ export const AdminPage: React.FC<AdminPageProps> = ({
               </form>
 
               <div className="lg:col-span-7 rounded-2xl border border-line bg-surface p-5 space-y-3">
-                <div className="text-[15px] font-bold text-ink">
-                  Active Sponsor Slots ({bookedAds.length})
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="text-[15px] font-bold text-ink">
+                    Active Sponsor Slots ({bookedAds.length})
+                  </div>
+                  {onLoadDemoAds && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onLoadDemoAds();
+                        flashNotice('Loaded all 5 sample ads (1 Feed Spotlight + 4 Sidebar Cards)!');
+                      }}
+                      className="h-8 px-3 rounded-lg bg-[#D2F801] text-[#161616] text-[11.5px] font-bold hover:brightness-95"
+                    >
+                      Run All 5 Demo Ads
+                    </button>
+                  )}
                 </div>
                 <div className="divide-y divide-line">
                   {bookedAds.map((ad) => (
