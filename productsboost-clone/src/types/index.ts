@@ -4,6 +4,8 @@ export type RoutePath =
   | '/'
   | '/leaderboard'
   | '/categories'
+  | '/stacks'
+  | '/compare'
   | '/search'
   | '/alternatives'
   | `/alternatives/${string}`
@@ -156,4 +158,14 @@ export interface SiteSettings {
   dailyDropSize: number;
   autoApproveSubmissions: boolean;
   maintenanceBanner: string;
+}
+
+export interface ToolReview {
+  id: string;
+  productId: string;
+  authorName: string;
+  authorEmail?: string;
+  rating: number;
+  comment: string;
+  createdAt: string;
 }

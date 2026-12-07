@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Search, X } from 'lucide-react';
+import { GitCompare, Layers, Search, X } from 'lucide-react';
 import {
   AuditLogEntry,
   BookedAd,
@@ -11,6 +11,7 @@ import {
   SearchLogEntry,
   SiteSettings,
   ThemeMode,
+  ToolReview,
 } from './types';
 import {
   clearStoredAuthToken,
@@ -45,6 +46,10 @@ import {
   SearchPage,
   ProductDetailPage,
 } from './pages/ExplorePages';
+import {
+  ToolComparePage,
+  AiStacksPage,
+} from './pages/CompareAndStacksPages';
 import { AlternativesPage } from './pages/AlternativesPage';
 import {
   SubmitPage,
@@ -57,6 +62,8 @@ const VALID_STATIC_ROUTES: RoutePath[] = [
   '/',
   '/leaderboard',
   '/categories',
+  '/stacks',
+  '/compare',
   '/search',
   '/alternatives',
   '/pricing',
@@ -142,6 +149,22 @@ export default function App() {
   const [savedIds, setSavedIds] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem('pb_saved_ids');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+  const [compareIds, setCompareIds] = useState<string[]>(() => {
+    try {
+      const saved = localStorage.getItem('pb_compare_ids_v1');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+  const [reviews, setReviews] = useState<ToolReview[]>(() => {
+    try {
+      const saved = localStorage.getItem('pb_tool_reviews_v1');
       return saved ? JSON.parse(saved) : [];
     } catch {
       return [];
@@ -483,6 +506,22 @@ export default function App() {
       // ignore storage failure
     }
   }, [savedIds]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('pb_compare_ids_v1', JSON.stringify(compareIds));
+    } catch {
+      // ignore storage failure
+    }
+  }, [compareIds]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('pb_tool_reviews_v1', JSON.stringify(reviews));
+    } catch {
+      // ignore storage failure
+    }
+  }, [reviews]);
 
   const navigate = (nextRoute: RoutePath) => {
     setRoute(nextRoute);
@@ -953,6 +992,28 @@ export default function App() {
     );
   };
 
+  const handleToggleCompare = (id: string) => {
+    setCompareIds((prev) => {
+      if (prev.includes(id)) return prev.filter((item) => item !== id);
+      if (prev.length >= 3) return [...prev.slice(1), id];
+      return [...prev, id];
+    });
+  };
+
+  const handleAddReview = (review: ToolReview) => {
+    setReviews((prev) => [review, ...prev]);
+    appendAuditLog(
+      'TOOL_REVIEW',
+      review.productId,
+      `${review.rating}★ by ${review.authorName}`,
+      review.authorEmail || review.authorName
+    );
+  };
+
+  const handleDeleteReview = (id: string) => {
+    setReviews((prev) => prev.filter((r) => r.id !== id));
+  };
+
   const publicProducts = useMemo(
     () =>
       products.filter(
@@ -1053,10 +1114,16 @@ export default function App() {
           allProducts={publicProducts}
           votedIds={votedIds}
           savedIds={savedIds}
+          compareIds={compareIds}
+          reviews={reviews}
+          userEmail={userEmail}
           hasVoted={votedIds.includes(detailProduct.id)}
           isSaved={savedIds.includes(detailProduct.id)}
           onToggleVote={handleToggleVote}
           onToggleSave={handleToggleSave}
+          onToggleCompare={handleToggleCompare}
+          onAddReview={handleAddReview}
+          onDeleteReview={handleDeleteReview}
           onTrackVisit={handleTrackVisit}
           onNavigate={navigate}
         />
@@ -1074,6 +1141,37 @@ export default function App() {
             products={publicProducts}
             votedIds={votedIds}
             savedIds={savedIds}
+            compareIds={compareIds}
+            onToggleVote={handleToggleVote}
+            onToggleSave={handleToggleSave}
+            onToggleCompare={handleToggleCompare}
+            onTrackVisit={handleTrackVisit}
+            onNavigate={navigate}
+          />
+        );
+      case '/stacks':
+        return (
+          <AiStacksPage
+            products={publicProducts}
+            savedIds={savedIds}
+            compareIds={compareIds}
+            onToggleSave={handleToggleSave}
+            onToggleCompare={handleToggleCompare}
+            onSetCompareIds={setCompareIds}
+            onTrackVisit={handleTrackVisit}
+            onNavigate={navigate}
+          />
+        );
+      case '/compare':
+        return (
+          <ToolComparePage
+            products={publicProducts}
+            compareIds={compareIds}
+            votedIds={votedIds}
+            savedIds={savedIds}
+            reviews={reviews}
+            onToggleCompare={handleToggleCompare}
+            onSetCompareIds={setCompareIds}
             onToggleVote={handleToggleVote}
             onToggleSave={handleToggleSave}
             onTrackVisit={handleTrackVisit}
@@ -1245,6 +1343,39 @@ export default function App() {
                 </div>
               </div>
 
+              {/* Curated AI Stacks Quick Access Strip */}
+              <div className="rounded-xl border border-line bg-surface p-2.5 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+                <div className="flex items-center gap-2 shrink-0">
+                  <span className="inline-flex items-center gap-1 rounded-lg bg-[#D2F801] px-2 py-1 text-[10.5px] font-bold text-[#161616]">
+                    <Layers className="w-3 h-3" />
+                    AI STACKS
+                  </span>
+                  {[
+                    'Free Student Stack',
+                    'Creators & Video Pack',
+                    'Founder Coding Stack',
+                    'Automation Agents',
+                  ].map((pack) => (
+                    <button
+                      key={pack}
+                      type="button"
+                      onClick={() => navigate('/stacks')}
+                      className="rounded-lg border border-line bg-sunk/60 hover:border-[#0367FC] px-2.5 py-1 text-[11px] font-medium text-ink whitespace-nowrap transition-colors"
+                    >
+                      {pack}
+                    </button>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => navigate('/compare')}
+                  className="rounded-lg bg-[#0367FC]/10 text-[#0367FC] dark:text-[#66a3ff] hover:bg-[#0367FC]/20 px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap shrink-0 inline-flex items-center gap-1"
+                >
+                  <GitCompare className="w-3 h-3" />
+                  <span>Compare tools</span>
+                </button>
+              </div>
+
               {/* Category quick filter */}
               {feedProducts.length > 0 && (
                 <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
@@ -1403,8 +1534,10 @@ export default function App() {
                                 rank={rank}
                                 hasVoted={votedIds.includes(product.id)}
                                 isSaved={savedIds.includes(product.id)}
+                                isCompared={compareIds.includes(product.id)}
                                 onToggleVote={handleToggleVote}
                                 onToggleSave={handleToggleSave}
+                                onToggleCompare={handleToggleCompare}
                                 onNavigate={navigate}
                                 onTrackVisit={handleTrackVisit}
                                 onSelectCategory={(cat) => {
@@ -1825,6 +1958,49 @@ export default function App() {
         theme={theme}
         onChangeTheme={setTheme}
       />
+
+      {/* Sticky Floating Compare Tray */}
+      {compareIds.length > 0 && route !== '/compare' && (
+        <div className="fixed bottom-16 lg:bottom-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-24px)] max-w-xl rounded-2xl border border-[#0367FC]/40 bg-[#161616] text-white px-4 py-2.5 shadow-2xl flex flex-wrap items-center justify-between gap-2.5">
+          <div className="flex items-center gap-2 min-w-0 flex-1 flex-wrap">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#D2F801] px-2 py-0.5 text-[10px] font-bold text-[#161616] shrink-0">
+              <GitCompare className="w-3 h-3" />
+              {compareIds.length}/3
+            </span>
+            {compareIds.map((cid) => {
+              const found = publicProducts.find((p) => p.id === cid);
+              if (!found) return null;
+              return (
+                <button
+                  key={cid}
+                  type="button"
+                  onClick={() => handleToggleCompare(cid)}
+                  className="inline-flex items-center gap-1 rounded-lg bg-white/10 hover:bg-white/20 px-2 py-1 text-[11.5px] font-medium text-white truncate max-w-[140px]"
+                >
+                  <span className="truncate">{found.name}</span>
+                  <X className="w-3 h-3 shrink-0 opacity-70" />
+                </button>
+              );
+            })}
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setCompareIds([])}
+              className="text-[11.5px] text-white/65 hover:text-white px-2 py-1"
+            >
+              Clear
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/compare')}
+              className="h-8 px-3.5 rounded-xl bg-[#0367FC] hover:bg-[#0255d4] text-white text-[12px] font-semibold transition-colors"
+            >
+              Compare now →
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Quick Search Modal (Ctrl K) */}
       <SearchModal

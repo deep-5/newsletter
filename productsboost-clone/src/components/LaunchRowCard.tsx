@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, Bookmark, Globe, MousePointerClick, Tag, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Bookmark, GitCompare, Globe, MousePointerClick, Tag, Sparkles } from 'lucide-react';
 import { LaunchProduct, RoutePath } from '../types';
 import {
   FeaturedSparkBadge,
@@ -13,8 +13,10 @@ interface LaunchRowCardProps {
   rank: number;
   hasVoted: boolean;
   isSaved?: boolean;
+  isCompared?: boolean;
   onToggleVote: (id: string) => void;
   onToggleSave?: (id: string) => void;
+  onToggleCompare?: (id: string) => void;
   onNavigate: (route: RoutePath) => void;
   onTrackVisit: (id: string) => void;
   onSelectCategory?: (category: string) => void;
@@ -25,8 +27,10 @@ export const LaunchRowCard: React.FC<LaunchRowCardProps> = ({
   rank,
   hasVoted,
   isSaved = false,
+  isCompared = false,
   onToggleVote,
   onToggleSave,
+  onToggleCompare,
   onNavigate,
   onTrackVisit,
   onSelectCategory,
@@ -178,8 +182,25 @@ export const LaunchRowCard: React.FC<LaunchRowCardProps> = ({
         </div>
       </div>
 
-      {/* Right Actions: Save + External Visit + Upvote */}
+      {/* Right Actions: Compare + Save + External Visit + Upvote */}
       <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 z-10">
+        {onToggleCompare && (
+          <button
+            type="button"
+            onClick={() => onToggleCompare(product.id)}
+            aria-label={isCompared ? `Remove ${product.name} from compare` : `Compare ${product.name}`}
+            aria-pressed={isCompared}
+            title={isCompared ? 'In comparison tray' : 'Compare side-by-side'}
+            className={`hidden sm:flex w-9 h-10 rounded-[10px] border items-center justify-center transition-colors ${
+              isCompared
+                ? 'border-[#0367FC] bg-[#ebf3ff] dark:bg-[#0c1e3a] text-[#0367FC] dark:text-[#66a3ff]'
+                : 'border-line bg-surface hover:bg-sunk hover:border-line-strong text-muted hover:text-ink'
+            }`}
+          >
+            <GitCompare className="w-3.5 h-3.5" />
+          </button>
+        )}
+
         {onToggleSave && (
           <button
             type="button"

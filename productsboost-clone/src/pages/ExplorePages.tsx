@@ -12,8 +12,13 @@ import {
   ArrowLeft,
   Crown,
   Bookmark,
+  GitCompare,
+  MessageSquare,
+  Sparkles,
+  Star,
+  Trash2,
 } from 'lucide-react';
-import { LaunchProduct, RoutePath } from '../types';
+import { LaunchProduct, RoutePath, ToolReview } from '../types';
 import {
   PRODUCT_CATEGORIES,
 } from '../data/mockData';
@@ -25,16 +30,20 @@ export const LeaderboardPage: React.FC<{
   products?: LaunchProduct[];
   votedIds?: string[];
   savedIds?: string[];
+  compareIds?: string[];
   onToggleVote?: (id: string) => void;
   onToggleSave?: (id: string) => void;
+  onToggleCompare?: (id: string) => void;
   onTrackVisit?: (id: string) => void;
   onNavigate: (r: RoutePath) => void;
 }> = ({
   products = [],
   votedIds = [],
   savedIds = [],
+  compareIds = [],
   onToggleVote = () => {},
   onToggleSave,
+  onToggleCompare,
   onTrackVisit = () => {},
   onNavigate,
 }) => {
@@ -140,8 +149,10 @@ export const LeaderboardPage: React.FC<{
                 rank={idx + 1}
                 hasVoted={votedIds.includes(item.id)}
                 isSaved={savedIds.includes(item.id)}
+                isCompared={compareIds.includes(item.id)}
                 onToggleVote={onToggleVote}
                 onToggleSave={onToggleSave}
+                onToggleCompare={onToggleCompare}
                 onNavigate={onNavigate}
                 onTrackVisit={onTrackVisit}
                 onSelectCategory={() => onNavigate('/categories')}
@@ -350,10 +361,16 @@ export const ProductDetailPage: React.FC<{
   allProducts?: LaunchProduct[];
   votedIds?: string[];
   savedIds?: string[];
+  compareIds?: string[];
+  reviews?: ToolReview[];
+  userEmail?: string | null;
   hasVoted: boolean;
   isSaved?: boolean;
   onToggleVote: (id: string) => void;
   onToggleSave?: (id: string) => void;
+  onToggleCompare?: (id: string) => void;
+  onAddReview?: (review: ToolReview) => void;
+  onDeleteReview?: (id: string) => void;
   onTrackVisit: (id: string) => void;
   onNavigate: (r: RoutePath) => void;
 }> = ({
@@ -361,19 +378,45 @@ export const ProductDetailPage: React.FC<{
   allProducts = [],
   votedIds = [],
   savedIds = [],
+  compareIds = [],
+  reviews = [],
+  userEmail = null,
   hasVoted,
   isSaved = false,
   onToggleVote,
   onToggleSave,
+  onToggleCompare,
+  onAddReview,
+  onDeleteReview,
   onTrackVisit,
   onNavigate,
 }) => {
   const [copied, setCopied] = useState(false);
   const [screenshotFailed, setScreenshotFailed] = useState(false);
+  const [previewTab, setPreviewTab] = useState<'snapshot' | 'highlights' | 'prompt'>('snapshot');
+  const [rating, setRating] = useState(5);
+  const [authorName, setAuthorName] = useState(
+    userEmail ? userEmail.split('@')[0] : ''
+  );
+  const [commentText, setCommentText] = useState('');
 
   React.useEffect(() => {
     setScreenshotFailed(false);
+    setPreviewTab('snapshot');
   }, [product.id]);
+
+  const productReviews = React.useMemo(
+    () => reviews.filter((r) => r.productId === product.id),
+    [reviews, product.id]
+  );
+
+  const avgRating = React.useMemo(() => {
+    if (productReviews.length === 0) return null;
+    const sum = productReviews.reduce((s, r) => s + r.rating, 0);
+    return (sum / productReviews.length).toFixed(1);
+  }, [productReviews]);
+
+  const isCompared = compareIds.includes(product.id);
 
   const similarProducts = React.useMemo(() => {
     const others = allProducts.filter((p) => p.id !== product.id);
@@ -457,7 +500,7 @@ export const ProductDetailPage: React.FC<{
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-2 shrink-0 flex-wrap">
             <button
               type="button"
               onClick={() => onToggleVote(product.id)}
@@ -472,6 +515,22 @@ export const ProductDetailPage: React.FC<{
               <VoteArrowIcon className="w-3.5 h-3.5" active={hasVoted} featured={product.boosted} />
               <span>{product.votes}</span>
             </button>
+
+            {onToggleCompare && (
+              <button
+                type="button"
+                onClick={() => onToggleCompare(product.id)}
+                aria-pressed={isCompared}
+                className={`h-[54px] px-3 rounded-[10px] border inline-flex items-center gap-1.5 text-[12px] font-semibold transition-colors ${
+                  isCompared
+                    ? 'border-[#0367FC] bg-[#ebf3ff] dark:bg-[#0c1e3a] text-[#0367FC] dark:text-[#66a3ff]'
+                    : 'border-line bg-surface text-muted hover:text-ink hover:bg-sunk'
+                }`}
+              >
+                <GitCompare className="w-4 h-4" />
+                <span>{isCompared ? 'Comparing' : 'Compare'}</span>
+              </button>
+            )}
 
             {onToggleSave && (
               <button
@@ -510,6 +569,10 @@ export const ProductDetailPage: React.FC<{
           >
             {product.category}
           </button>
+          <span className="inline-flex items-center gap-1 font-semibold text-ink">
+            <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+            {avgRating ? `${avgRating} (${productReviews.length})` : 'New · Be first to rate'}
+          </span>
           <span className="inline-flex items-center gap-1">
             <Globe className="w-3.5 h-3.5" /> {product.domain}
           </span>
@@ -564,7 +627,7 @@ export const ProductDetailPage: React.FC<{
         </div>
       </div>
 
-      {/* Product Screenshot Preview (100% locally hosted, with built-in AIRABoost fallback preview) */}
+      {/* Interactive Tool Preview Showcase */}
       {product.screenshot && !screenshotFailed ? (
         <div className="rounded-2xl border border-line bg-surface overflow-hidden shadow-xs">
           <img
@@ -577,54 +640,146 @@ export const ProductDetailPage: React.FC<{
         </div>
       ) : (
         <div className="rounded-2xl border border-line bg-surface overflow-hidden shadow-xs">
-          <div className="h-9 px-4 border-b border-line bg-sunk/70 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-line-strong" />
-              <span className="w-2.5 h-2.5 rounded-full bg-line-strong" />
-              <span className="w-2.5 h-2.5 rounded-full bg-line-strong" />
+          <div className="min-h-[42px] px-4 py-2 border-b border-line bg-sunk/70 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <div className="flex items-center gap-1.5 shrink-0">
+                <span className="w-2.5 h-2.5 rounded-full bg-red-400/75" />
+                <span className="w-2.5 h-2.5 rounded-full bg-amber-400/75" />
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/75" />
+              </div>
+              <div className="rounded-md border border-line bg-surface px-2.5 py-0.5 text-[11px] font-mono text-muted truncate max-w-[220px]">
+                https://{product.domain}
+              </div>
             </div>
-            <div className="rounded-md border border-line bg-surface px-3 py-0.5 text-[11px] font-mono text-muted truncate max-w-[260px]">
-              {product.domain}
+
+            <div className="flex items-center gap-1 rounded-lg bg-surface border border-line p-0.5 text-[11px]">
+              {[
+                { id: 'snapshot' as const, label: 'Preview' },
+                { id: 'highlights' as const, label: 'Pros & Fit' },
+                { id: 'prompt' as const, label: 'Quick Prompt' },
+              ].map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setPreviewTab(t.id)}
+                  className={`px-2.5 py-1 rounded-md font-semibold transition-colors ${
+                    previewTab === t.id
+                      ? 'bg-[#0367FC] text-white'
+                      : 'text-muted hover:text-ink'
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
             </div>
-            <span className="rounded-full bg-[#D2F801] px-2 py-0.5 text-[10px] font-bold text-[#161616] shrink-0">
-              Official Site
-            </span>
           </div>
-          <div className="relative p-6 sm:p-8 bg-gradient-to-br from-[#161616] via-[#04368a] to-[#0367FC] text-white overflow-hidden">
-            <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-              <div className="flex items-start gap-4 min-w-0">
-                <ProductLogoTile
-                  name={product.name}
-                  bg={product.logoBg}
-                  fg={product.logoFg}
-                  icon={product.logoIcon}
-                  domain={product.domain}
-                  size="lg"
-                />
-                <div className="space-y-1.5 min-w-0">
-                  <span className="inline-flex items-center rounded-full bg-[#D2F801] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#161616]">
-                    {product.category}
-                  </span>
-                  <h3 className="text-[20px] font-bold leading-snug text-white">
-                    {product.name}
-                  </h3>
-                  <p className="text-[13px] text-white/85 leading-relaxed max-w-xl">
-                    {product.tagline}
+
+          {previewTab === 'snapshot' && (
+            <div className="relative p-6 sm:p-8 bg-gradient-to-br from-[#161616] via-[#04368a] to-[#0367FC] text-white overflow-hidden">
+              <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                <div className="flex items-start gap-4 min-w-0">
+                  <ProductLogoTile
+                    name={product.name}
+                    bg={product.logoBg}
+                    fg={product.logoFg}
+                    icon={product.logoIcon}
+                    domain={product.domain}
+                    size="lg"
+                  />
+                  <div className="space-y-1.5 min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="inline-flex items-center rounded-full bg-[#D2F801] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#161616]">
+                        {product.category}
+                      </span>
+                      {product.pricing && (
+                        <span className="inline-flex items-center rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-semibold text-white">
+                          {product.pricing}
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="text-[20px] font-bold leading-snug text-white">
+                      {product.name}
+                    </h3>
+                    <p className="text-[13px] text-white/85 leading-relaxed max-w-xl">
+                      {product.tagline}
+                    </p>
+                  </div>
+                </div>
+                <a
+                  href={product.url}
+                  target="_blank"
+                  rel={product.boosted ? 'noopener noreferrer' : 'noopener noreferrer nofollow'}
+                  onClick={() => onTrackVisit(product.id)}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#D2F801] text-[#161616] hover:opacity-90 px-4 py-2.5 text-[12.5px] font-bold transition-opacity shrink-0 shadow-xs"
+                >
+                  <span>Open {product.domain}</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              </div>
+            </div>
+          )}
+
+          {previewTab === 'highlights' && (
+            <div className="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-4 bg-surface">
+              <div className="rounded-xl border border-line bg-sunk/40 p-4 space-y-2">
+                <div className="text-[12px] font-bold text-ink uppercase tracking-wider">
+                  Best Used For
+                </div>
+                <ul className="space-y-1.5 text-[12.5px] text-ink-soft">
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#0367FC] shrink-0" />
+                    <span>Teams &amp; solo builders in {product.category}</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#0367FC] shrink-0" />
+                    <span>Model: {product.pricing || 'Freemium'} access via web</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#0367FC] shrink-0" />
+                    <span>Listed {product.launchedAt} · {product.votes} community upvotes</span>
+                  </li>
+                </ul>
+              </div>
+              <div className="rounded-xl border border-line bg-sunk/40 p-4 space-y-2 flex flex-col justify-between">
+                <div>
+                  <div className="text-[12px] font-bold text-ink uppercase tracking-wider mb-1.5">
+                    Quick Evaluation
+                  </div>
+                  <p className="text-[12.5px] text-muted leading-relaxed">
+                    Compare {product.name} side-by-side against similar {product.category} tools before choosing your stack.
                   </p>
                 </div>
+                {onToggleCompare && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!isCompared) onToggleCompare(product.id);
+                      onNavigate('/compare');
+                    }}
+                    className="self-start inline-flex items-center gap-1.5 rounded-lg bg-[#0367FC] text-white px-3 py-1.5 text-[12px] font-semibold"
+                  >
+                    <GitCompare className="w-3.5 h-3.5" />
+                    <span>Compare {product.name} →</span>
+                  </button>
+                )}
               </div>
-              <a
-                href={product.url}
-                target="_blank"
-                rel={product.boosted ? 'noopener noreferrer' : 'noopener noreferrer nofollow'}
-                onClick={() => onTrackVisit(product.id)}
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#D2F801] text-[#161616] hover:opacity-90 px-4 py-2.5 text-[12.5px] font-bold transition-opacity shrink-0 shadow-xs"
-              >
-                <span>Open {product.domain}</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
             </div>
-          </div>
+          )}
+
+          {previewTab === 'prompt' && (
+            <div className="p-5 sm:p-6 bg-surface space-y-2.5">
+              <div className="flex items-center gap-1.5 text-[12.5px] font-bold text-ink">
+                <Sparkles className="w-4 h-4 text-[#0367FC]" />
+                <span>Starter Workflow to Try {product.name} in 2 Minutes</span>
+              </div>
+              <div className="rounded-xl border border-line bg-sunk/60 p-3.5 font-mono text-[12px] text-ink-soft leading-relaxed">
+                &ldquo;Act as an expert {product.category} assistant. Help me solve [my current task] step by step with clean examples and output ready to use today.&rdquo;
+              </div>
+              <p className="text-[11.5px] text-muted">
+                Open <span className="font-mono text-ink">{product.domain}</span> and test this workflow on a real task before upgrading to a paid plan.
+              </p>
+            </div>
+          )}
         </div>
       )}
 
@@ -672,6 +827,151 @@ export const ProductDetailPage: React.FC<{
         )}
       </div>
 
+      {/* Community Reviews & Comments */}
+      <section aria-label="User reviews" className="rounded-2xl border border-line bg-surface p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <MessageSquare className="w-4 h-4 text-[#0367FC]" />
+            <h2 className="text-[16px] font-semibold text-ink">
+              Community Reviews ({productReviews.length})
+            </h2>
+          </div>
+          {avgRating && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#D2F801] px-2.5 py-0.5 text-[11px] font-bold text-[#161616]">
+              <Star className="w-3 h-3 fill-[#161616]" />
+              {avgRating} / 5.0 avg
+            </span>
+          )}
+        </div>
+
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            const cleanComment = commentText.trim();
+            if (!cleanComment || !onAddReview) return;
+            onAddReview({
+              id: `rev-${Date.now()}`,
+              productId: product.id,
+              authorName: authorName.trim() || (userEmail ? userEmail.split('@')[0] : 'Community Member'),
+              authorEmail: userEmail || undefined,
+              rating,
+              comment: cleanComment,
+              createdAt: new Date().toISOString(),
+            });
+            setCommentText('');
+          }}
+          className="rounded-xl border border-line bg-sunk/40 p-4 space-y-3"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-1.5">
+              <span className="text-[12px] font-medium text-ink-soft mr-1">Your rating:</span>
+              {[1, 2, 3, 4, 5].map((star) => (
+                <button
+                  key={star}
+                  type="button"
+                  onClick={() => setRating(star)}
+                  aria-label={`Rate ${star} stars`}
+                  className="p-0.5 transition-transform hover:scale-110"
+                >
+                  <Star
+                    className={`w-4 h-4 ${
+                      star <= rating
+                        ? 'text-amber-400 fill-amber-400'
+                        : 'text-line-strong'
+                    }`}
+                  />
+                </button>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {['Great Free Tier', 'Fast & Clean UI', 'Saves Hours'].map((chip) => (
+                <button
+                  key={chip}
+                  type="button"
+                  onClick={() =>
+                    setCommentText((prev) =>
+                      prev.trim() ? `${prev.trim()} · ${chip}` : `${chip} — `
+                    )
+                  }
+                  className="rounded-full border border-line bg-surface hover:border-line-strong px-2.5 py-0.5 text-[10.5px] font-medium text-muted hover:text-ink"
+                >
+                  + {chip}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <input
+              type="text"
+              value={authorName}
+              onChange={(e) => setAuthorName(e.target.value)}
+              placeholder="Your name (optional)"
+              className="h-9 rounded-xl border border-line bg-surface px-3 text-[12.5px] text-ink focus:outline-none focus:border-[#0367FC]"
+            />
+            <input
+              type="text"
+              required
+              value={commentText}
+              onChange={(e) => setCommentText(e.target.value)}
+              placeholder={`Write an honest review or tip about ${product.name}...`}
+              className="sm:col-span-2 h-9 rounded-xl border border-line bg-surface px-3 text-[12.5px] text-ink focus:outline-none focus:border-[#0367FC]"
+            />
+          </div>
+
+          <div className="flex justify-end">
+            <button
+              type="submit"
+              className="h-8.5 px-4 rounded-xl bg-[#0367FC] hover:bg-[#0255d4] text-white text-[12px] font-semibold transition-colors"
+            >
+              Post Review
+            </button>
+          </div>
+        </form>
+
+        {productReviews.length === 0 ? (
+          <div className="text-[12.5px] text-muted py-2">
+            No user reviews yet. Share your experience with <strong>{product.name}</strong> to help other makers!
+          </div>
+        ) : (
+          <div className="divide-y divide-line">
+            {productReviews.map((rev) => (
+              <div key={rev.id} className="py-3 flex items-start justify-between gap-3">
+                <div className="space-y-1 min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-[13px] font-semibold text-ink">{rev.authorName}</span>
+                    <span className="inline-flex items-center gap-0.5">
+                      {[1, 2, 3, 4, 5].map((s) => (
+                        <Star
+                          key={s}
+                          className={`w-3 h-3 ${
+                            s <= rev.rating ? 'text-amber-400 fill-amber-400' : 'text-line-strong'
+                          }`}
+                        />
+                      ))}
+                    </span>
+                    <span className="text-[11px] text-muted">
+                      {rev.createdAt.slice(0, 10)}
+                    </span>
+                  </div>
+                  <p className="text-[12.5px] text-ink-soft leading-relaxed">{rev.comment}</p>
+                </div>
+                {onDeleteReview && (
+                  <button
+                    type="button"
+                    onClick={() => onDeleteReview(rev.id)}
+                    aria-label="Delete review"
+                    className="p-1.5 rounded-lg text-muted hover:text-red-500 hover:bg-red-500/10 shrink-0"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
       {/* Official Domain Info */}
       <div className="rounded-2xl border border-line bg-surface p-5 space-y-2">
         <div className="flex items-center gap-2">
@@ -713,8 +1013,10 @@ export const ProductDetailPage: React.FC<{
                 rank={idx + 1}
                 hasVoted={votedIds.includes(sim.id)}
                 isSaved={savedIds.includes(sim.id)}
+                isCompared={compareIds.includes(sim.id)}
                 onToggleVote={onToggleVote}
                 onToggleSave={onToggleSave}
+                onToggleCompare={onToggleCompare}
                 onNavigate={onNavigate}
                 onTrackVisit={onTrackVisit}
                 onSelectCategory={() => onNavigate('/categories')}
