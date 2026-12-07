@@ -9,7 +9,6 @@ import {
   Info,
   PlusSquare,
   FolderKanban,
-  ShieldCheck,
   Sun,
   Monitor,
   Moon,
@@ -41,7 +40,6 @@ const EXPLORE_ITEMS: { label: string; route: RoutePath; icon: LucideIcon }[] = [
 const WORKSPACE_ITEMS: { label: string; route: RoutePath; icon: LucideIcon }[] = [
   { label: 'Submit launch', route: '/submit', icon: PlusSquare },
   { label: 'My launches & saved', route: '/dashboard', icon: FolderKanban },
-  { label: 'Admin panel', route: '/admin', icon: ShieldCheck },
 ];
 
 export const MobileDrawer: React.FC<MobileDrawerProps> = ({

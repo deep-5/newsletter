@@ -569,93 +569,6 @@ export default function App() {
             onNavigate={navigate}
           />
         );
-      case '/admin':
-        return (
-          <AdminPage
-            products={products}
-            queuedDrops={queuedDrops}
-            bookedAds={bookedAds}
-            categories={PRODUCT_CATEGORIES}
-            releasedUntil={effectiveReleaseDate}
-            onAddTool={(newTool) => {
-              setProducts((prev) => {
-                const next = [newTool, ...prev];
-                try {
-                  const custom = next.filter(
-                    (p) => p.id.startsWith('custom-') || p.id.startsWith('admin-')
-                  );
-                  localStorage.setItem('pb_custom_launches', JSON.stringify(custom));
-                } catch {
-                  // ignore storage failure
-                }
-                return next;
-              });
-            }}
-            onUpdateTool={(id, patch) => {
-              try {
-                const raw = localStorage.getItem('pb_admin_overrides');
-                const ov = raw ? JSON.parse(raw) : {};
-                ov[id] = { ...(ov[id] || {}), ...patch };
-                localStorage.setItem('pb_admin_overrides', JSON.stringify(ov));
-              } catch {
-                // ignore
-              }
-              setProducts((prev) =>
-                prev.map((p) => (p.id === id ? { ...p, ...patch } : p))
-              );
-            }}
-            onDeleteTool={(id) => {
-              try {
-                const raw = localStorage.getItem('pb_admin_deleted_ids');
-                const del: string[] = raw ? JSON.parse(raw) : [];
-                if (!del.includes(id)) {
-                  del.push(id);
-                  localStorage.setItem('pb_admin_deleted_ids', JSON.stringify(del));
-                }
-              } catch {
-                // ignore
-              }
-              setProducts((prev) => prev.filter((p) => p.id !== id));
-            }}
-            onReleaseNextBatch={() => {
-              const futureDates = Array.from(
-                new Set(
-                  dropsDatasetRef.current
-                    .map((d) => d.launchedAt)
-                    .filter((d): d is string => Boolean(d) && d > effectiveReleaseDate)
-                )
-              ).sort();
-              const nextDate = futureDates[0];
-              if (!nextDate) return null;
-              const count = dropsDatasetRef.current.filter(
-                (d) => d.launchedAt === nextDate
-              ).length;
-              try {
-                localStorage.setItem('pb_admin_released_until', nextDate);
-              } catch {
-                // ignore
-              }
-              setReleasedUntilOverride(nextDate);
-              return { date: nextDate, count };
-            }}
-            onAddAd={(ad) => setBookedAds((prev) => [ad, ...prev])}
-            onRemoveAd={(id) =>
-              setBookedAds((prev) => prev.filter((ad) => ad.id !== id))
-            }
-            onResetAdmin={() => {
-              try {
-                localStorage.removeItem('pb_admin_overrides');
-                localStorage.removeItem('pb_admin_deleted_ids');
-                localStorage.removeItem('pb_admin_released_until');
-              } catch {
-                // ignore
-              }
-              setReleasedUntilOverride(null);
-              syncProductsForDate(getTodayDateIST());
-            }}
-            onNavigate={navigate}
-          />
-        );
       case '/login':
         return (
           <LoginPage
@@ -1003,6 +916,97 @@ export default function App() {
         );
     }
   };
+
+  if (route === '/admin') {
+    return (
+      <AdminPage
+        products={products}
+        queuedDrops={queuedDrops}
+        bookedAds={bookedAds}
+        categories={PRODUCT_CATEGORIES}
+        releasedUntil={effectiveReleaseDate}
+        theme={theme}
+        onChangeTheme={setTheme}
+        onAddTool={(newTool) => {
+          setProducts((prev) => {
+            const next = [newTool, ...prev];
+            try {
+              const custom = next.filter(
+                (p) => p.id.startsWith('custom-') || p.id.startsWith('admin-')
+              );
+              localStorage.setItem('pb_custom_launches', JSON.stringify(custom));
+            } catch {
+              // ignore storage failure
+            }
+            return next;
+          });
+        }}
+        onUpdateTool={(id, patch) => {
+          try {
+            const raw = localStorage.getItem('pb_admin_overrides');
+            const ov = raw ? JSON.parse(raw) : {};
+            ov[id] = { ...(ov[id] || {}), ...patch };
+            localStorage.setItem('pb_admin_overrides', JSON.stringify(ov));
+          } catch {
+            // ignore
+          }
+          setProducts((prev) =>
+            prev.map((p) => (p.id === id ? { ...p, ...patch } : p))
+          );
+        }}
+        onDeleteTool={(id) => {
+          try {
+            const raw = localStorage.getItem('pb_admin_deleted_ids');
+            const del: string[] = raw ? JSON.parse(raw) : [];
+            if (!del.includes(id)) {
+              del.push(id);
+              localStorage.setItem('pb_admin_deleted_ids', JSON.stringify(del));
+            }
+          } catch {
+            // ignore
+          }
+          setProducts((prev) => prev.filter((p) => p.id !== id));
+        }}
+        onReleaseNextBatch={() => {
+          const futureDates = Array.from(
+            new Set(
+              dropsDatasetRef.current
+                .map((d) => d.launchedAt)
+                .filter((d): d is string => Boolean(d) && d > effectiveReleaseDate)
+            )
+          ).sort();
+          const nextDate = futureDates[0];
+          if (!nextDate) return null;
+          const count = dropsDatasetRef.current.filter(
+            (d) => d.launchedAt === nextDate
+          ).length;
+          try {
+            localStorage.setItem('pb_admin_released_until', nextDate);
+          } catch {
+            // ignore
+          }
+          setReleasedUntilOverride(nextDate);
+          return { date: nextDate, count };
+        }}
+        onAddAd={(ad) => setBookedAds((prev) => [ad, ...prev])}
+        onRemoveAd={(id) =>
+          setBookedAds((prev) => prev.filter((ad) => ad.id !== id))
+        }
+        onResetAdmin={() => {
+          try {
+            localStorage.removeItem('pb_admin_overrides');
+            localStorage.removeItem('pb_admin_deleted_ids');
+            localStorage.removeItem('pb_admin_released_until');
+          } catch {
+            // ignore
+          }
+          setReleasedUntilOverride(null);
+          syncProductsForDate(getTodayDateIST());
+        }}
+        onNavigate={navigate}
+      />
+    );
+  }
 
   return (
     <div className="app-bg min-h-dvh pb-16 lg:pb-0 overflow-x-clip">

@@ -7,7 +7,6 @@ import {
   Moon,
   Rocket,
   Search,
-  ShieldCheck,
   Sun,
 } from 'lucide-react';
 import { RoutePath, ThemeMode } from '../types';
@@ -158,17 +157,6 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
                 >
                   <Rocket className="w-3.5 h-3.5 text-muted" />
                   <span>Submit launch</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setProfileOpen(false);
-                    onNavigate('/admin');
-                  }}
-                  className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-[12.5px] font-medium text-[#0367FC] dark:text-[#66a3ff] hover:bg-[#ebf3ff] dark:hover:bg-[#0c1e3a] text-left transition-colors"
-                >
-                  <ShieldCheck className="w-3.5 h-3.5" />
-                  <span>Admin dashboard</span>
                 </button>
                 <div className="my-1 border-t border-line" />
                 <button
