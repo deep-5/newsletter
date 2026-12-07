@@ -50,6 +50,11 @@ const VALID_STATIC_ROUTES: RoutePath[] = [
   '/contact',
 ];
 
+function getTodayDateIST(): string {
+  const istMs = Date.now() + 5.5 * 60 * 60 * 1000;
+  return new Date(istMs).toISOString().slice(0, 10);
+}
+
 function getInitialRoute(): RoutePath {
   const path = window.location.pathname as RoutePath;
   if (
@@ -65,7 +70,10 @@ function getInitialRoute(): RoutePath {
 export default function App() {
   const [route, setRoute] = useState<RoutePath>(getInitialRoute);
   const [feedMode, setFeedMode] = useState<DailyFeedMode>('all');
+  const [todayDateKey, setTodayDateKey] = useState<string>(getTodayDateIST);
   const [toolsLoaded, setToolsLoaded] = useState(false);
+  const baseDatasetRef = React.useRef<LaunchProduct[]>(PRODUCTS_DATA);
+  const dropsDatasetRef = React.useRef<LaunchProduct[]>([]);
   const [products, setProducts] = useState<LaunchProduct[]>(() => {
     let custom: LaunchProduct[] = [];
     let stats: Record<string, { votes: number; visits: number }> = {};
@@ -153,38 +161,80 @@ export default function App() {
     }
   }, [bookedAds]);
 
-  // Load full verified AI tools dataset cleanly from local static data
+  const syncProductsForDate = React.useCallback((dateKey: string) => {
+    let savedStats: Record<string, { votes: number; visits: number }> = {};
+    try {
+      const raw = localStorage.getItem('pb_tool_stats');
+      if (raw) savedStats = JSON.parse(raw);
+    } catch {
+      savedStats = {};
+    }
+
+    const baseList = baseDatasetRef.current;
+    const unlockedDrops = dropsDatasetRef.current
+      .filter((item) => item.launchedAt && item.launchedAt <= dateKey)
+      .sort((a, b) => (b.launchedAt || '').localeCompare(a.launchedAt || ''));
+
+    // Combine newest unlocked daily drops first, then base directory, deduplicating by ID
+    const seen = new Set<string>();
+    const combined: LaunchProduct[] = [];
+    for (const item of [...unlockedDrops, ...baseList]) {
+      if (seen.has(item.id)) continue;
+      seen.add(item.id);
+      combined.push(item);
+    }
+
+    setProducts((prev) => {
+      const custom = prev.filter((p) => p.id.startsWith('custom-'));
+      const prevMap = new Map(prev.map((p) => [p.id, p]));
+      const merged = combined.map((item) => {
+        const existing = prevMap.get(item.id);
+        const persisted = savedStats[item.id];
+        if (existing) {
+          return { ...item, votes: existing.votes, visits: existing.visits };
+        }
+        if (persisted) {
+          return { ...item, votes: persisted.votes, visits: persisted.visits };
+        }
+        return item;
+      });
+      return [...custom, ...merged];
+    });
+  }, []);
+
+  // Keep todayDateKey synced automatically across midnight IST
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      const nextKey = getTodayDateIST();
+      setTodayDateKey((prev) => (prev === nextKey ? prev : nextKey));
+    }, 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  // Re-evaluate unlocked daily drops when date advances
+  useEffect(() => {
+    if (toolsLoaded) {
+      syncProductsForDate(todayDateKey);
+    }
+  }, [todayDateKey, toolsLoaded, syncProductsForDate]);
+
+  // Load base directory + 96-day scheduled diverse drops cleanly from local static JSON
   useEffect(() => {
     let active = true;
-    fetch('/data/altern_tools.json')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((fullList: LaunchProduct[] | null) => {
+    Promise.all([
+      fetch('/data/altern_tools.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch('/data/daily_drops.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    ])
+      .then(([fullList, dropsList]: [LaunchProduct[] | null, LaunchProduct[] | null]) => {
         if (!active) return;
-        setToolsLoaded(true);
-        if (!Array.isArray(fullList) || fullList.length === 0) return;
-        let savedStats: Record<string, { votes: number; visits: number }> = {};
-        try {
-          const raw = localStorage.getItem('pb_tool_stats');
-          if (raw) savedStats = JSON.parse(raw);
-        } catch {
-          savedStats = {};
+        if (Array.isArray(fullList) && fullList.length > 0) {
+          baseDatasetRef.current = fullList;
         }
-        setProducts((prev) => {
-          const custom = prev.filter((p) => p.id.startsWith('custom-'));
-          const prevMap = new Map(prev.map((p) => [p.id, p]));
-          const merged = fullList.map((item) => {
-            const existing = prevMap.get(item.id);
-            const persisted = savedStats[item.id];
-            if (existing) {
-              return { ...item, votes: existing.votes, visits: existing.visits };
-            }
-            if (persisted) {
-              return { ...item, votes: persisted.votes, visits: persisted.visits };
-            }
-            return item;
-          });
-          return [...custom, ...merged];
-        });
+        if (Array.isArray(dropsList) && dropsList.length > 0) {
+          dropsDatasetRef.current = dropsList;
+        }
+        syncProductsForDate(getTodayDateIST());
+        setToolsLoaded(true);
       })
       .catch(() => {
         if (active) setToolsLoaded(true);
@@ -192,7 +242,7 @@ export default function App() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [syncProductsForDate]);
 
   // Sync theme attribute on documentElement
   useEffect(() => {
@@ -355,6 +405,8 @@ export default function App() {
     return [...base].sort((a, b) => {
       if (Boolean(b.boosted) !== Boolean(a.boosted)) return b.boosted ? 1 : -1;
       if (b.votes !== a.votes) return b.votes - a.votes;
+      const dateCmp = (b.launchedAt || '').localeCompare(a.launchedAt || '');
+      if (dateCmp !== 0) return dateCmp;
       return 0;
     });
   }, [products, feedMode, latestLaunchDate]);
