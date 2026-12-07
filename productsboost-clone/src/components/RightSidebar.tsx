@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Megaphone, ArrowUpRight, Share2, Check, Crown, Trophy, Shuffle, Mail } from 'lucide-react';
 import { BookedAd, RoutePath } from '../types';
 import { HALL_OF_FAME_WEEKS } from '../data/mockData';
-import { INITIAL_PROPRIETARY_TARGETS } from '../data/openAlternativesData';
+import { INITIAL_PROPRIETARY_TARGETS, TOTAL_PROPRIETARY_COUNT } from '../data/openAlternativesData';
 import { ProductLogoTile, AiraBoostLogo } from './Icons';
 
 interface RightSidebarProps {
@@ -386,7 +386,7 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
               onClick={() => onNavigate('/alternatives')}
               className="text-[11.5px] text-muted hover:text-ink transition-colors"
             >
-              Browse 985 &gt;
+              Browse {TOTAL_PROPRIETARY_COUNT} &gt;
             </button>
           </div>
 

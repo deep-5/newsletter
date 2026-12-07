@@ -20,8 +20,8 @@ export interface OpenSourceAltTool {
   alternativeTo: string[];
 }
 
-export const TOTAL_PROPRIETARY_COUNT = 985;
-export const TOTAL_OPENSOURCE_COUNT = 818;
+export const TOTAL_PROPRIETARY_COUNT = 50;
+export const TOTAL_OPENSOURCE_COUNT = 218;
 
 export const INITIAL_PROPRIETARY_TARGETS: ProprietaryTarget[] = [
   {
@@ -182,7 +182,7 @@ export const INITIAL_PROPRIETARY_TARGETS: ProprietaryTarget[] = [
     "description": "A free AI assistant designed by xAI to maximize truth and objectivity. Grok offers real-time search, image generation, trend analysis, and more.",
     "favicon": "",
     "count": 6,
-    "matchedCount": 6
+    "matchedCount": 0
   },
   {
     "slug": "discord",
@@ -383,6 +383,46 @@ export const INITIAL_PROPRIETARY_TARGETS: ProprietaryTarget[] = [
     "favicon": "",
     "count": 5,
     "matchedCount": 5
+  },
+  {
+    "slug": "amazon-prime",
+    "name": "Amazon Prime",
+    "description": "Subscription service offering free shipping on Amazon orders, streaming video and music, exclusive deals, and access to Prime Reading and Prime Gaming.",
+    "favicon": "",
+    "count": 2,
+    "matchedCount": 2
+  },
+  {
+    "slug": "arc",
+    "name": "Arc",
+    "description": "Experience a calmer, more personal internet in this browser designed for you. Let go of the clicks, the clutter, the distractions with the Arc browser.",
+    "favicon": "",
+    "count": 8,
+    "matchedCount": 8
+  },
+  {
+    "slug": "solarwinds",
+    "name": "SolarWinds",
+    "description": "Monitor, manage, and optimize your IT infrastructure with network performance monitoring, security tools, and database management.",
+    "favicon": "",
+    "count": 8,
+    "matchedCount": 8
+  },
+  {
+    "slug": "filmora",
+    "name": "Filmora",
+    "description": "Create professional-quality videos with intuitive drag-and-drop editing, built-in effects, and AI-powered tools for content creators of all skill levels.",
+    "favicon": "",
+    "count": 5,
+    "matchedCount": 0
+  },
+  {
+    "slug": "meta-muse",
+    "name": "Meta Muse",
+    "description": "Meta's personal AI agent you chat with on mobile, Mac or WhatsApp, with a persistent, isolated Linux VM and browser that you and the agent share.",
+    "favicon": "",
+    "count": 6,
+    "matchedCount": 4
   }
 ];
 
@@ -449,68 +489,6 @@ export const INITIAL_OPENSOURCE_TOOLS: OpenSourceAltTool[] = [
     ]
   },
   {
-    "slug": "n8n",
-    "name": "n8n",
-    "tagline": "Visual workflow automation platform for building AI agents and business processes, with 500+ integrations, human approval steps, code when needed, and self-hosting.",
-    "url": "https://github.com/n8n-io/n8n",
-    "repoUrl": "https://github.com/n8n-io/n8n",
-    "favicon": "",
-    "stars": 213025,
-    "license": "",
-    "categories": [
-      "Low-Code/No-Code",
-      "Workflow Automation",
-      "AI Agent Platforms",
-      "Low-Code/No-Code Platforms"
-    ],
-    "alternativeTo": [
-      "appian",
-      "make",
-      "azure-logic-apps"
-    ]
-  },
-  {
-    "slug": "ollama",
-    "name": "Ollama",
-    "tagline": "Runs open-source language models locally with a simple setup, plus optional cloud access for larger models when local hardware isn't enough.",
-    "url": "https://ollama.com/",
-    "repoUrl": "https://github.com/ollama/ollama",
-    "favicon": "",
-    "stars": 189006,
-    "license": "MIT",
-    "categories": [
-      "Local Model Runners",
-      "AI Agent Platforms",
-      "Low-Code/No-Code Platforms",
-      "AI Personal Assistants"
-    ],
-    "alternativeTo": [
-      "lm-studio",
-      "msty-studio",
-      "fireworks-ai"
-    ]
-  },
-  {
-    "slug": "dify",
-    "name": "Dify",
-    "tagline": "Visual platform for building agentic workflows, RAG pipelines, and LLM-powered apps. Supports hundreds of models, MCP integration, and self-hosted deployment.",
-    "url": "https://github.com/langgenius/dify",
-    "repoUrl": "https://github.com/langgenius/dify",
-    "favicon": "",
-    "stars": 162374,
-    "license": "",
-    "categories": [
-      "AI Agent Platforms",
-      "Low-Code/No-Code Platforms",
-      "AI Personal Assistants"
-    ],
-    "alternativeTo": [
-      "glide",
-      "retool",
-      "dust"
-    ]
-  },
-  {
     "slug": "open-webui",
     "name": "Open WebUI",
     "tagline": "Self-hosted AI platform that connects local and cloud models, extends with Python, and keeps your data under your control.",
@@ -529,27 +507,6 @@ export const INITIAL_OPENSOURCE_TOOLS: OpenSourceAltTool[] = [
       "claude",
       "chatgpt",
       "gemini"
-    ]
-  },
-  {
-    "slug": "langflow",
-    "name": "Langflow",
-    "tagline": "Build, deploy, and iterate on AI agents, RAG applications, and MCP servers using a drag-and-drop visual interface backed by Python.",
-    "url": "https://www.langflow.org/",
-    "repoUrl": "https://github.com/langflow-ai/langflow",
-    "favicon": "",
-    "stars": 157085,
-    "license": "MIT",
-    "categories": [
-      "RAG applications",
-      "AI Agent Platforms",
-      "Low-Code/No-Code",
-      "LLM Application Frameworks"
-    ],
-    "alternativeTo": [
-      "voiceflow",
-      "stackai",
-      "gumloop"
     ]
   },
   {
@@ -595,27 +552,6 @@ export const INITIAL_OPENSOURCE_TOOLS: OpenSourceAltTool[] = [
     ]
   },
   {
-    "slug": "llama-cpp",
-    "name": "llama.cpp",
-    "tagline": "C/C++ inference engine for large language models, supporting quantization, multi-GPU, Apple Silicon, and an OpenAI-compatible server across a wide range of hardware.",
-    "url": "https://llama.app/",
-    "repoUrl": "https://github.com/ggml-org/llama.cpp",
-    "favicon": "",
-    "stars": 137147,
-    "license": "MIT",
-    "categories": [
-      "Local Model Runners",
-      "AI Agent Platforms",
-      "Low-Code/No-Code Platforms",
-      "AI Personal Assistants"
-    ],
-    "alternativeTo": [
-      "lm-studio",
-      "fireworks-ai",
-      "router"
-    ]
-  },
-  {
     "slug": "excalidraw",
     "name": "Excalidraw",
     "tagline": "Virtual whiteboard for sketching diagrams, flowcharts, and wireframes with a distinctive hand-drawn look. Real-time collaboration built in.",
@@ -636,27 +572,6 @@ export const INITIAL_OPENSOURCE_TOOLS: OpenSourceAltTool[] = [
     ]
   },
   {
-    "slug": "rustdesk",
-    "name": "RustDesk",
-    "tagline": "Cross-platform remote desktop software that runs on your own servers, giving you full data control as a direct alternative to TeamViewer and AnyDesk.",
-    "url": "https://rustdesk.com/",
-    "repoUrl": "https://github.com/rustdesk/rustdesk",
-    "favicon": "",
-    "stars": 133031,
-    "license": "AGPL-3.0",
-    "categories": [
-      "remote desktop tool",
-      "Remote Desktop Software",
-      "AI Agent Platforms",
-      "Low-Code/No-Code Platforms"
-    ],
-    "alternativeTo": [
-      "anydesk",
-      "teamviewer",
-      "splashtop"
-    ]
-  },
-  {
     "slug": "pi",
     "name": "pi",
     "tagline": "Terminal-based coding agent with a minimal core, 15+ LLM providers, tree-structured session history, and a TypeScript extension system for building your own workflows.",
@@ -674,107 +589,6 @@ export const INITIAL_OPENSOURCE_TOOLS: OpenSourceAltTool[] = [
       "claude-code",
       "codex",
       "antigravity"
-    ]
-  },
-  {
-    "slug": "browser-use",
-    "name": "Browser Use",
-    "tagline": "Python library that lets AI agents browse the web by giving them real browser control, DOM access, and the ability to interact with any website.",
-    "url": "https://browser-use.com/",
-    "repoUrl": "https://github.com/browser-use/browser-use",
-    "favicon": "",
-    "stars": 122689,
-    "license": "MIT",
-    "categories": [
-      "AI-powered automation",
-      "Browser Automation for AI",
-      "AI Agent Platforms",
-      "Low-Code/No-Code Platforms"
-    ],
-    "alternativeTo": [
-      "anchor-browser",
-      "browserbase"
-    ]
-  },
-  {
-    "slug": "godot",
-    "name": "Godot",
-    "tagline": "Build 2D, 3D, and XR games with a full-featured engine that includes its own scripting language, scene editor, and export tools for multiple platforms.",
-    "url": "https://godotengine.org/",
-    "repoUrl": "https://github.com/godotengine/godot",
-    "favicon": "",
-    "stars": 121402,
-    "license": "MIT",
-    "categories": [
-      "Game Development Platforms",
-      "AI Agent Platforms",
-      "Low-Code/No-Code Platforms",
-      "AI Personal Assistants"
-    ],
-    "alternativeTo": [
-      "unreal-engine",
-      "unity"
-    ]
-  },
-  {
-    "slug": "immich",
-    "name": "Immich",
-    "tagline": "Back up, organize, search, and browse your personal photo and video library on your own server, with no third-party cloud access.",
-    "url": "https://immich.app/",
-    "repoUrl": "https://github.com/immich-app/immich",
-    "favicon": "",
-    "stars": 120794,
-    "license": "AGPL-3.0",
-    "categories": [
-      "photo and video management",
-      "Photo & Video Management",
-      "AI Agent Platforms",
-      "Low-Code/No-Code Platforms"
-    ],
-    "alternativeTo": [
-      "apple-photos",
-      "google-photos"
-    ]
-  },
-  {
-    "slug": "paperclip",
-    "name": "Paperclip",
-    "tagline": "Manages teams of AI agents across business functions with org charts, goal alignment, cost tracking, ticket tracing, and board-level governance controls.",
-    "url": "https://paperclip.ing/",
-    "repoUrl": "https://github.com/paperclipai/paperclip",
-    "favicon": "",
-    "stars": 119200,
-    "license": "MIT",
-    "categories": [
-      "AI coding agents",
-      "AI Agent Platforms",
-      "AI Coding Agent Orchestrators"
-    ],
-    "alternativeTo": [
-      "claude-managed-agents",
-      "relevance-ai",
-      "play"
-    ]
-  },
-  {
-    "slug": "supabase",
-    "name": "Supabase",
-    "tagline": "Provides a full backend stack built on Postgres: authentication, auto-generated APIs, edge functions, realtime subscriptions, file storage, and vector search.",
-    "url": "https://supabase.com/",
-    "repoUrl": "https://github.com/supabase/supabase",
-    "favicon": "",
-    "stars": 115825,
-    "license": "Apache-2.0",
-    "categories": [
-      "Backend-as-a-Service (BaaS)",
-      "AI Agent Platforms",
-      "Low-Code/No-Code Platforms",
-      "AI Personal Assistants"
-    ],
-    "alternativeTo": [
-      "appwrite",
-      "aws-aurora",
-      "firebase"
     ]
   },
   {
@@ -799,26 +613,6 @@ export const INITIAL_OPENSOURCE_TOOLS: OpenSourceAltTool[] = [
     ]
   },
   {
-    "slug": "localsend",
-    "name": "LocalSend",
-    "tagline": "Free, open-source file sharing tool for nearby devices. Cross-platform support with end-to-end encryption, no registration required, automatic device discovery.",
-    "url": "https://localsend.org/",
-    "repoUrl": "https://github.com/localsend/localsend",
-    "favicon": "",
-    "stars": 102101,
-    "license": "Apache-2.0",
-    "categories": [
-      "Cloud File Sync & Share",
-      "AI Agent Platforms",
-      "Low-Code/No-Code Platforms",
-      "AI Personal Assistants"
-    ],
-    "alternativeTo": [
-      "apple-airdrop",
-      "send-anywhere"
-    ]
-  },
-  {
     "slug": "opencut",
     "name": "OpenCut",
     "tagline": "Browser-based, open source video editor built for privacy. No installs, no account required, works on any platform.",
@@ -837,26 +631,6 @@ export const INITIAL_OPENSOURCE_TOOLS: OpenSourceAltTool[] = [
       "capcut",
       "premiere-pro",
       "davinci-resolve"
-    ]
-  },
-  {
-    "slug": "vllm",
-    "name": "vLLM",
-    "tagline": "Inference and serving engine for large language models, built for speed and hardware efficiency with an OpenAI-compatible API and support for a wide range of open models.",
-    "url": "https://vllm.ai/",
-    "repoUrl": "https://github.com/vllm-project/vllm",
-    "favicon": "",
-    "stars": 98133,
-    "license": "Apache-2.0",
-    "categories": [
-      "LLM application frameworks",
-      "Local Model Runners",
-      "AI Agent Platforms",
-      "Low-Code/No-Code Platforms"
-    ],
-    "alternativeTo": [
-      "fireworks-ai",
-      "together-ai"
     ]
   },
   {
@@ -881,26 +655,6 @@ export const INITIAL_OPENSOURCE_TOOLS: OpenSourceAltTool[] = [
     ]
   },
   {
-    "slug": "uptime-kuma",
-    "name": "Uptime Kuma",
-    "tagline": "Monitors websites, APIs, and services with real-time alerts, a status page, and support for dozens of notification channels. Self-hosted and Docker-friendly.",
-    "url": "https://uptime.kuma.pet/",
-    "repoUrl": "https://github.com/louislam/uptime-kuma",
-    "favicon": "",
-    "stars": 95164,
-    "license": "MIT",
-    "categories": [
-      "uptime monitoring",
-      "Infrastructure Monitoring",
-      "Status Pages"
-    ],
-    "alternativeTo": [
-      "betterstack",
-      "pingdom",
-      "uptimerobot"
-    ]
-  },
-  {
     "slug": "openhands",
     "name": "OpenHands",
     "tagline": "AI agent platform that runs autonomous coding agents to plan, write, and ship changes across codebases end-to-end, with support for any model and self-hosted deployment.",
@@ -919,68 +673,6 @@ export const INITIAL_OPENSOURCE_TOOLS: OpenSourceAltTool[] = [
       "claude-code",
       "qoder",
       "codex"
-    ]
-  },
-  {
-    "slug": "home-assistant",
-    "name": "Home Assistant",
-    "tagline": "Open source home automation platform supporting 1000+ devices with local control, powerful automations, custom dashboards, and voice assistant. No cloud required.",
-    "url": "https://www.home-assistant.io/",
-    "repoUrl": "https://github.com/home-assistant/core",
-    "favicon": "",
-    "stars": 92701,
-    "license": "Apache-2.0",
-    "categories": [
-      "Smart Home Automation",
-      "AI Agent Platforms",
-      "Low-Code/No-Code Platforms",
-      "AI Personal Assistants"
-    ],
-    "alternativeTo": [
-      "homekit",
-      "amazon-alexa",
-      "google-assistant"
-    ]
-  },
-  {
-    "slug": "mermaid",
-    "name": "Mermaid",
-    "tagline": "Create flowcharts, sequence diagrams, Gantt charts, and more using a simple Markdown-like syntax that renders anywhere.",
-    "url": "https://mermaid.ai/open-source/",
-    "repoUrl": "https://github.com/mermaid-js/mermaid",
-    "favicon": "",
-    "stars": 91338,
-    "license": "MIT",
-    "categories": [
-      "Data Visualization",
-      "AI Agent Platforms",
-      "Low-Code/No-Code Platforms",
-      "AI Personal Assistants"
-    ],
-    "alternativeTo": [
-      "microsoft-visio",
-      "lucidchart"
-    ]
-  },
-  {
-    "slug": "crawl4ai",
-    "name": "Crawl4AI",
-    "tagline": "Open-source web crawler and scraper that produces clean, structured output optimized for LLMs, RAG pipelines, and AI agents. Supports async crawling, CSS/XPath/LLM extraction, and stealth browser control.",
-    "url": "https://crawl4ai.com/",
-    "repoUrl": "https://github.com/unclecode/crawl4ai",
-    "favicon": "",
-    "stars": 88448,
-    "license": "Apache-2.0",
-    "categories": [
-      "AI pipelines and agents",
-      "AI search tools",
-      "AI coding assistants",
-      "Scraping Platforms & SDKs"
-    ],
-    "alternativeTo": [
-      "browserbase",
-      "tavily",
-      "apify"
     ]
   },
   {
@@ -1047,48 +739,6 @@ export const INITIAL_OPENSOURCE_TOOLS: OpenSourceAltTool[] = [
     ]
   },
   {
-    "slug": "hoppscotch",
-    "name": "Hoppscotch",
-    "tagline": "Lightweight, fast, and feature-rich API client for developers. Test, debug, and document APIs with ease in a clean, modern interface.",
-    "url": "https://hoppscotch.com/",
-    "repoUrl": "https://github.com/hoppscotch/hoppscotch",
-    "favicon": "",
-    "stars": 81036,
-    "license": "MIT",
-    "categories": [
-      "API Clients",
-      "AI Agent Platforms",
-      "Low-Code/No-Code Platforms",
-      "AI Personal Assistants"
-    ],
-    "alternativeTo": [
-      "postman",
-      "apidog",
-      "testfully"
-    ]
-  },
-  {
-    "slug": "obs-studio",
-    "name": "OBS Studio",
-    "tagline": "OBS Studio offers high-quality video recording and live streaming capabilities, supporting multiple platforms and providers.",
-    "url": "https://obsproject.com/",
-    "repoUrl": "https://github.com/obsproject/obs-studio",
-    "favicon": "",
-    "stars": 80471,
-    "license": "GPL-2.0",
-    "categories": [
-      "Screen Recording",
-      "AI Agent Platforms",
-      "Low-Code/No-Code Platforms",
-      "AI Personal Assistants"
-    ],
-    "alternativeTo": [
-      "loom",
-      "bandicam",
-      "screen-studio"
-    ]
-  },
-  {
     "slug": "appflowy",
     "name": "AppFlowy",
     "tagline": "Open source collaborative workspace combining notes, databases, and AI with full data ownership, offline support, and self-hosting options.",
@@ -1107,89 +757,6 @@ export const INITIAL_OPENSOURCE_TOOLS: OpenSourceAltTool[] = [
       "notion",
       "onenote",
       "confluence"
-    ]
-  },
-  {
-    "slug": "elasticsearch",
-    "name": "Elasticsearch",
-    "tagline": "Elasticsearch is an open-source, RESTful search engine designed for scalability, reliability, and easy management.",
-    "url": "https://www.elastic.co/elasticsearch",
-    "repoUrl": "https://github.com/elastic/elasticsearch",
-    "favicon": "",
-    "stars": 78938,
-    "license": "",
-    "categories": [
-      "Log Management",
-      "Search Engines",
-      "NoSQL & Document Databases",
-      "AI Agent Platforms"
-    ],
-    "alternativeTo": [
-      "algolia",
-      "aws-kendra",
-      "sumo-logic"
-    ]
-  },
-  {
-    "slug": "grafana",
-    "name": "Grafana",
-    "tagline": "Grafana unifies metrics, logs, traces, profiles, and business data into one OpenTelemetry-native platform with AI-assisted root cause analysis and adaptive cost controls.",
-    "url": "https://grafana.com/",
-    "repoUrl": "https://github.com/grafana/grafana",
-    "favicon": "",
-    "stars": 78446,
-    "license": "AGPL-3.0",
-    "categories": [
-      "Infrastructure Monitoring",
-      "Performance Monitoring (APM)",
-      "Data Visualization",
-      "AI Agent Platforms"
-    ],
-    "alternativeTo": [
-      "datadog",
-      "splunk",
-      "new-relic"
-    ]
-  },
-  {
-    "slug": "gpt4all",
-    "name": "GPT4All",
-    "tagline": "GPT4All runs open-source language models locally on Windows, macOS, and Linux with no cloud dependency, keeping your data on your machine.",
-    "url": "https://www.nomic.ai/gpt4all",
-    "repoUrl": "https://github.com/nomic-ai/gpt4all",
-    "favicon": "",
-    "stars": 77332,
-    "license": "MIT",
-    "categories": [
-      "Local Model Runners",
-      "AI Agent Platforms",
-      "Low-Code/No-Code Platforms",
-      "AI Personal Assistants"
-    ],
-    "alternativeTo": [
-      "lm-studio",
-      "msty-studio"
-    ]
-  },
-  {
-    "slug": "mole",
-    "name": "Mole",
-    "tagline": "Native macOS app that cleans caches, uninstalls apps with leftovers, maps disk usage, and shows live system metrics. One-time purchase, lifetime updates.",
-    "url": "https://github.com/tw93/Mole",
-    "repoUrl": "https://github.com/tw93/Mole",
-    "favicon": "",
-    "stars": 77079,
-    "license": "GPL-3.0",
-    "categories": [
-      "System Cleanup & Optimization",
-      "AI Agent Platforms",
-      "Low-Code/No-Code Platforms",
-      "AI Personal Assistants"
-    ],
-    "alternativeTo": [
-      "ccleaner",
-      "cleanmymac",
-      "appcleaner"
     ]
   },
   {
@@ -1235,48 +802,6 @@ export const INITIAL_OPENSOURCE_TOOLS: OpenSourceAltTool[] = [
     ]
   },
   {
-    "slug": "strapi",
-    "name": "Strapi",
-    "tagline": "TypeScript headless CMS that generates REST and GraphQL APIs from your content model, with a no-code builder, plugin system, and full self-hosting support.",
-    "url": "https://strapi.io/",
-    "repoUrl": "https://github.com/strapi/strapi",
-    "favicon": "",
-    "stars": 73649,
-    "license": "MIT",
-    "categories": [
-      "Headless CMS",
-      "AI Agent Platforms",
-      "Low-Code/No-Code Platforms",
-      "AI Personal Assistants"
-    ],
-    "alternativeTo": [
-      "storyblok",
-      "sanity",
-      "contentful"
-    ]
-  },
-  {
-    "slug": "vaultwarden",
-    "name": "Vaultwarden",
-    "tagline": "Unofficial Bitwarden-compatible server written in Rust, built for self-hosting on low-resource hardware without sacrificing client compatibility.",
-    "url": "https://github.com/dani-garcia/vaultwarden",
-    "repoUrl": "https://github.com/dani-garcia/vaultwarden",
-    "favicon": "",
-    "stars": 72060,
-    "license": "AGPL-3.0",
-    "categories": [
-      "Password Managers",
-      "AI Agent Platforms",
-      "Low-Code/No-Code Platforms",
-      "AI Personal Assistants"
-    ],
-    "alternativeTo": [
-      "1password",
-      "proton-pass",
-      "lastpass"
-    ]
-  },
-  {
     "slug": "ladybird",
     "name": "Ladybird",
     "tagline": "Open source web browser with its own engine, built from scratch without Blink, WebKit, or Gecko. Non-profit backed, no search deals, no user monetization.",
@@ -1295,27 +820,6 @@ export const INITIAL_OPENSOURCE_TOOLS: OpenSourceAltTool[] = [
       "firefox",
       "arc",
       "dia"
-    ]
-  },
-  {
-    "slug": "mem0",
-    "name": "Mem0",
-    "tagline": "Adds persistent, searchable memory to AI agents and apps, so they remember user preferences and past interactions across sessions without pipeline changes.",
-    "url": "https://mem0.ai/",
-    "repoUrl": "https://github.com/mem0ai/mem0",
-    "favicon": "",
-    "stars": 70007,
-    "license": "Apache-2.0",
-    "categories": [
-      "AI Memory & Context",
-      "AI Agent Platforms",
-      "Low-Code/No-Code Platforms",
-      "AI Personal Assistants"
-    ],
-    "alternativeTo": [
-      "pinecone",
-      "supermemory",
-      "langchain"
     ]
   },
   {
@@ -1382,65 +886,6 @@ export const INITIAL_OPENSOURCE_TOOLS: OpenSourceAltTool[] = [
     ]
   },
   {
-    "slug": "coolify",
-    "name": "Coolify",
-    "tagline": "Self-hostable deployment platform that lets you deploy apps, databases, and 280+ one-click services to any server via SSH, with Git integration and automatic SSL.",
-    "url": "https://coolify.io/",
-    "repoUrl": "https://github.com/coollabsio/coolify",
-    "favicon": "",
-    "stars": 67612,
-    "license": "Apache-2.0",
-    "categories": [
-      "PaaS & Deployment Tools",
-      "Control Panels",
-      "Cloud Infrastructure Management",
-      "AI Agent Platforms"
-    ],
-    "alternativeTo": [
-      "vercel",
-      "netlify",
-      "cloudron"
-    ]
-  },
-  {
-    "slug": "alacritty",
-    "name": "Alacritty",
-    "tagline": "Modern cross-platform terminal emulator with OpenGL acceleration, extensive configuration options, and vi mode support for enhanced productivity.",
-    "url": "https://alacritty.org/",
-    "repoUrl": "https://github.com/alacritty/alacritty",
-    "favicon": "",
-    "stars": 66464,
-    "license": "Apache-2.0",
-    "categories": [
-      "Terminal Emulators",
-      "AI Agent Platforms",
-      "Low-Code/No-Code Platforms",
-      "AI Personal Assistants"
-    ],
-    "alternativeTo": [
-      "terminal",
-      "warp"
-    ]
-  },
-  {
-    "slug": "warp",
-    "name": "Warp",
-    "tagline": "Terminal built for running AI coding agents like Claude Code, Codex, and Gemini CLI, with shared context, interactive code review, and multi-session management.",
-    "url": "https://www.warp.dev/terminal",
-    "repoUrl": "https://github.com/warpdotdev/warp",
-    "favicon": "",
-    "stars": 66212,
-    "license": "AGPL-3.0",
-    "categories": [
-      "AI terminals",
-      "AI Agent Platforms",
-      "Low-Code/No-Code Platforms"
-    ],
-    "alternativeTo": [
-      "terminal"
-    ]
-  },
-  {
     "slug": "nocodb",
     "name": "NocoDB",
     "tagline": "Convert any database into a no-code platform with spreadsheet interface. Connect PostgreSQL/MySQL or use hosted database. Scale to millions of rows effortlessly.",
@@ -1480,47 +925,6 @@ export const INITIAL_OPENSOURCE_TOOLS: OpenSourceAltTool[] = [
       "notion",
       "obsidian",
       "onenote"
-    ]
-  },
-  {
-    "slug": "ghostty",
-    "name": "Ghostty",
-    "tagline": "Experience blazing-fast terminal performance with GPU acceleration and platform-native UI. Cross-platform compatibility meets modern design.",
-    "url": "https://ghostty.org/",
-    "repoUrl": "https://github.com/ghostty-org/ghostty",
-    "favicon": "",
-    "stars": 64798,
-    "license": "MIT",
-    "categories": [
-      "Terminal Emulators",
-      "AI Agent Platforms",
-      "Low-Code/No-Code Platforms",
-      "AI Personal Assistants"
-    ],
-    "alternativeTo": [
-      "terminal",
-      "warp"
-    ]
-  },
-  {
-    "slug": "litellm",
-    "name": "LiteLLM",
-    "tagline": "Acts as a unified proxy across 100+ LLMs, normalizing them to the OpenAI format while handling virtual keys, budgets, rate limits, fallbacks, and cost tracking.",
-    "url": "https://www.litellm.ai/",
-    "repoUrl": "https://github.com/berriai/litellm",
-    "favicon": "",
-    "stars": 64428,
-    "license": "",
-    "categories": [
-      "AI Gateways",
-      "AI Agent Platforms",
-      "Low-Code/No-Code Platforms",
-      "AI Personal Assistants"
-    ],
-    "alternativeTo": [
-      "openrouter",
-      "eden-ai",
-      "requesty"
     ]
   },
   {
@@ -1566,48 +970,6 @@ export const INITIAL_OPENSOURCE_TOOLS: OpenSourceAltTool[] = [
     ]
   },
   {
-    "slug": "twenty",
-    "name": "Twenty",
-    "tagline": "Self-hostable CRM built for technical teams who need a fully customizable, extensible platform without vendor lock-in or proprietary tooling.",
-    "url": "https://twenty.com/",
-    "repoUrl": "https://github.com/twentyhq/twenty",
-    "favicon": "",
-    "stars": 61860,
-    "license": "AGPL-3.0",
-    "categories": [
-      "other open source CRM options",
-      "CRM Systems",
-      "AI Agent Platforms",
-      "Low-Code/No-Code Platforms"
-    ],
-    "alternativeTo": [
-      "attio",
-      "salesforce",
-      "hubspot"
-    ]
-  },
-  {
-    "slug": "pocketbase",
-    "name": "PocketBase",
-    "tagline": "A lightweight, self-hosted backend solution with real-time database, authentication, and file storage capabilities.",
-    "url": "https://pocketbase.io/",
-    "repoUrl": "https://github.com/pocketbase/pocketbase",
-    "favicon": "",
-    "stars": 61630,
-    "license": "MIT",
-    "categories": [
-      "Backend-as-a-Service (BaaS)",
-      "AI Agent Platforms",
-      "Low-Code/No-Code Platforms",
-      "AI Personal Assistants"
-    ],
-    "alternativeTo": [
-      "supabase",
-      "appwrite",
-      "firebase"
-    ]
-  },
-  {
     "slug": "minio",
     "name": "MinIO",
     "tagline": "Open source S3-compatible object storage optimized for cloud-native and AI applications, delivering unmatched performance and scalability",
@@ -1626,6 +988,692 @@ export const INITIAL_OPENSOURCE_TOOLS: OpenSourceAltTool[] = [
       "amazon-s3",
       "azure-blob-storage",
       "cloudflare-r2"
+    ]
+  },
+  {
+    "slug": "jellyfin",
+    "name": "Jellyfin",
+    "tagline": "Free, open source media server that lets you collect, manage, and stream your personal library to any device, with no fees, tracking, or vendor lock-in.",
+    "url": "https://jellyfin.org/",
+    "repoUrl": "https://github.com/jellyfin/jellyfin",
+    "favicon": "",
+    "stars": 60031,
+    "license": "GPL-2.0",
+    "categories": [
+      "Media Servers",
+      "AI Agent Platforms",
+      "Low-Code/No-Code Platforms",
+      "AI Personal Assistants"
+    ],
+    "alternativeTo": [
+      "netflix",
+      "amazon-prime",
+      "stremio"
+    ]
+  },
+  {
+    "slug": "multica",
+    "name": "Multica",
+    "tagline": "Open-source platform that manages coding agents as team members, with task queues, skill libraries, runtime monitoring, and a unified activity feed.",
+    "url": "https://multica.ai/",
+    "repoUrl": "https://github.com/multica-ai/multica",
+    "favicon": "",
+    "stars": 59001,
+    "license": "",
+    "categories": [
+      "AI Agent Platforms",
+      "Low-Code/No-Code Platforms",
+      "AI Personal Assistants"
+    ],
+    "alternativeTo": [
+      "linear",
+      "claude-managed-agents",
+      "play"
+    ]
+  },
+  {
+    "slug": "joplin",
+    "name": "Joplin",
+    "tagline": "Cross-platform note-taking app with end-to-end encryption, Markdown support, web clipping, and sync via Dropbox, OneDrive, or Joplin Cloud.",
+    "url": "https://joplinapp.org/",
+    "repoUrl": "",
+    "favicon": "",
+    "stars": 57465,
+    "license": "",
+    "categories": [
+      "keeping notes private",
+      "Note-Taking",
+      "Personal Knowledge Management (PKM)",
+      "Secure & Encrypted Notes"
+    ],
+    "alternativeTo": [
+      "obsidian",
+      "onenote",
+      "apple-notes"
+    ]
+  },
+  {
+    "slug": "goose",
+    "name": "Goose",
+    "tagline": "Local AI agent with a desktop app, CLI, and API that connects to 15+ LLM providers and 70+ extensions for code, research, automation, and data tasks.",
+    "url": "https://goose-docs.ai/",
+    "repoUrl": "https://github.com/aaif-goose/goose",
+    "favicon": "",
+    "stars": 57282,
+    "license": "Apache-2.0",
+    "categories": [
+      "AI Agent Platforms",
+      "AI Coding Agents",
+      "Low-Code/No-Code Platforms"
+    ],
+    "alternativeTo": [
+      "claude-code",
+      "grok-bot",
+      "chatgpt-work"
+    ]
+  },
+  {
+    "slug": "flowise-ai",
+    "name": "Flowise AI",
+    "tagline": "Open source platform for building AI agents, chatbots, and multi-agent systems using a drag-and-drop interface, with support for 100+ LLMs and RAG.",
+    "url": "https://flowiseai.com/",
+    "repoUrl": "https://github.com/flowiseai/flowise",
+    "favicon": "",
+    "stars": 55610,
+    "license": "Apache-2.0",
+    "categories": [
+      "AI Agent Platforms",
+      "Low-Code/No-Code Platforms",
+      "AI Personal Assistants"
+    ],
+    "alternativeTo": [
+      "n8n",
+      "make",
+      "power-apps"
+    ]
+  },
+  {
+    "slug": "cherry-studio",
+    "name": "Cherry Studio",
+    "tagline": "Desktop AI client for Windows, macOS, and Linux that connects 300+ models from 50+ providers, with local storage, a built-in knowledge base, and autonomous agent mode.",
+    "url": "https://cherryai.com/",
+    "repoUrl": "",
+    "favicon": "",
+    "stars": 54090,
+    "license": "AGPL-3.0",
+    "categories": [
+      "AI chat interfaces",
+      "AI personal assistant",
+      "AI Agent Platforms"
+    ],
+    "alternativeTo": [
+      "claude",
+      "chatgpt",
+      "typingmind"
+    ]
+  },
+  {
+    "slug": "tldraw",
+    "name": "Tldraw",
+    "tagline": "Virtual whiteboard that works instantly on any device, no signup required, with real-time multiplayer collaboration built in.",
+    "url": "https://www.tldraw.com/",
+    "repoUrl": "https://github.com/tldraw/tldraw",
+    "favicon": "",
+    "stars": 51715,
+    "license": "",
+    "categories": [
+      "virtual whiteboard",
+      "Collaborative Workspaces",
+      "Whiteboarding",
+      "Online Design"
+    ],
+    "alternativeTo": [
+      "miro",
+      "microsoft-visio",
+      "lucidchart"
+    ]
+  },
+  {
+    "slug": "metabase",
+    "name": "Metabase",
+    "tagline": "Open-source business intelligence platform for data exploration, visualization, and sharing. Empowers teams to make data-driven decisions effortlessly.",
+    "url": "https://metabase.com/",
+    "repoUrl": "https://github.com/metabase/metabase",
+    "favicon": "",
+    "stars": 50780,
+    "license": "",
+    "categories": [
+      "Data Visualization",
+      "BI Platforms",
+      "AI Agent Platforms",
+      "Low-Code/No-Code Platforms"
+    ],
+    "alternativeTo": [
+      "power-bi",
+      "tableau",
+      "looker"
+    ]
+  },
+  {
+    "slug": "aider",
+    "name": "Aider",
+    "tagline": "Terminal-based AI coding tool that lets you edit existing codebases or start new projects using LLMs like Claude, GPT, and DeepSeek.",
+    "url": "https://aider.chat/",
+    "repoUrl": "https://github.com/aider-ai/aider",
+    "favicon": "",
+    "stars": 50348,
+    "license": "Apache-2.0",
+    "categories": [
+      "AI pair programming",
+      "AI coding agents",
+      "AI Coding Assistants",
+      "AI Agent Platforms"
+    ],
+    "alternativeTo": [
+      "claude-code",
+      "qoder",
+      "codex"
+    ]
+  },
+  {
+    "slug": "siyuan",
+    "name": "SiYuan",
+    "tagline": "Personal knowledge management system with WYSIWYG block editing, bidirectional links, spaced repetition flashcards, a relational database, and end-to-end encrypted sync.",
+    "url": "https://b3log.org/siyuan/en/",
+    "repoUrl": "https://github.com/siyuan-note/siyuan",
+    "favicon": "",
+    "stars": 47523,
+    "license": "AGPL-3.0",
+    "categories": [
+      "Note-Taking",
+      "Personal Knowledge Management (PKM)",
+      "AI Agent Platforms",
+      "Low-Code/No-Code Platforms"
+    ],
+    "alternativeTo": [
+      "notion",
+      "obsidian",
+      "onenote"
+    ]
+  },
+  {
+    "slug": "losslesscut",
+    "name": "LosslessCut",
+    "tagline": "Desktop app for lossless video and audio editing. Cut, trim, merge, and remux files in seconds without re-encoding, using FFmpeg under the hood.",
+    "url": "https://losslesscut.app/",
+    "repoUrl": "https://github.com/mifi/lossless-cut",
+    "favicon": "",
+    "stars": 46677,
+    "license": "GPL-2.0",
+    "categories": [
+      "video editors",
+      "Audio Editors",
+      "AI Agent Platforms"
+    ],
+    "alternativeTo": [
+      "capcut",
+      "premiere-pro",
+      "davinci-resolve"
+    ]
+  },
+  {
+    "slug": "rocket-chat",
+    "name": "Rocket.Chat",
+    "tagline": "Open source communication platform combining messaging, voice, video, and AI for organizations that need full data control, air-gapped deployments, and zero-trust security.",
+    "url": "https://rocket.chat/",
+    "repoUrl": "https://github.com/rocketchat/rocket.chat",
+    "favicon": "",
+    "stars": 46600,
+    "license": "MIT",
+    "categories": [
+      "team chat tools",
+      "Team Chat & Messaging",
+      "Collaborative Workspaces",
+      "Video Conferencing & Virtual Office"
+    ],
+    "alternativeTo": [
+      "microsoft-teams",
+      "discord",
+      "slack"
+    ]
+  },
+  {
+    "slug": "jan",
+    "name": "Jan",
+    "tagline": "Jan runs open-source AI models on your own hardware or connects to cloud providers like OpenAI, Anthropic, and Google, keeping your conversations off third-party servers.",
+    "url": "https://jan.ai/",
+    "repoUrl": "https://github.com/janhq/jan",
+    "favicon": "",
+    "stars": 46374,
+    "license": "Apache-2.0",
+    "categories": [
+      "AI Personal Assistants",
+      "AI Chat Interfaces",
+      "Local Model Runners",
+      "AI Agent Platforms"
+    ],
+    "alternativeTo": [
+      "claude",
+      "chatgpt",
+      "gemini"
+    ]
+  },
+  {
+    "slug": "zen-browser",
+    "name": "Zen Browser",
+    "tagline": "A Firefox-based browser offering enhanced privacy, split views, and extensive customization options for a personalized browsing experience.",
+    "url": "https://zen-browser.app/",
+    "repoUrl": "https://github.com/zen-browser/desktop",
+    "favicon": "",
+    "stars": 46148,
+    "license": "MPL-2.0",
+    "categories": [
+      "Web Browsers",
+      "AI Agent Platforms",
+      "Low-Code/No-Code Platforms",
+      "AI Personal Assistants"
+    ],
+    "alternativeTo": [
+      "firefox",
+      "arc",
+      "dia"
+    ]
+  },
+  {
+    "slug": "logseq",
+    "name": "Logseq",
+    "tagline": "Local-first, open-source knowledge management tool with bidirectional linking, outlines, flashcards, PDF annotations, and whiteboards for building a connected second brain.",
+    "url": "https://logseq.com/",
+    "repoUrl": "https://github.com/logseq/logseq",
+    "favicon": "",
+    "stars": 45781,
+    "license": "AGPL-3.0",
+    "categories": [
+      "Note-Taking",
+      "Personal Knowledge Management (PKM)",
+      "AI Agent Platforms",
+      "Low-Code/No-Code Platforms"
+    ],
+    "alternativeTo": [
+      "notion",
+      "obsidian",
+      "google-keep"
+    ]
+  },
+  {
+    "slug": "puter",
+    "name": "Puter",
+    "tagline": "Puter is a cloud-based desktop OS you run in the browser, with built-in apps, file storage, and support for hosting web apps and sites.",
+    "url": "https://puter.com/",
+    "repoUrl": "",
+    "favicon": "",
+    "stars": 44320,
+    "license": "AGPL-3.0",
+    "categories": [
+      "Cloud File Sync & Share",
+      "Encrypted Storage",
+      "AI Agent Platforms",
+      "Low-Code/No-Code Platforms"
+    ],
+    "alternativeTo": [
+      "google-drive",
+      "dropbox",
+      "microsoft-onedrive"
+    ]
+  },
+  {
+    "slug": "outline",
+    "name": "Outline",
+    "tagline": "Team knowledge base with real-time collaboration, AI-powered search, Slack integration, and self-hosting support for internal docs and wikis.",
+    "url": "https://www.getoutline.com/",
+    "repoUrl": "https://github.com/outline/outline",
+    "favicon": "",
+    "stars": 41465,
+    "license": "BUSL-1.1",
+    "categories": [
+      "collaborative wikis",
+      "Collaborative Notes & Wikis",
+      "Wiki Software",
+      "Internal Knowledge Bases"
+    ],
+    "alternativeTo": [
+      "notion",
+      "confluence",
+      "craft"
+    ]
+  },
+  {
+    "slug": "handy",
+    "name": "Handy",
+    "tagline": "Cross-platform desktop app that transcribes your voice into any text field using a keyboard shortcut, with all processing done locally on your machine.",
+    "url": "https://handy.computer/",
+    "repoUrl": "https://github.com/cjpais/handy",
+    "favicon": "",
+    "stars": 41309,
+    "license": "MIT",
+    "categories": [
+      "Voice Dictation",
+      "AI Agent Platforms",
+      "Low-Code/No-Code Platforms",
+      "AI Personal Assistants"
+    ],
+    "alternativeTo": [
+      "wisprflow",
+      "aqua-voice",
+      "audiopen"
+    ]
+  },
+  {
+    "slug": "mattermost",
+    "name": "Mattermost",
+    "tagline": "Mattermost provides a flexible, open-source platform for secure team collaboration, designed for organizations with strict security and privacy requirements.",
+    "url": "https://mattermost.com/",
+    "repoUrl": "https://github.com/mattermost/mattermost",
+    "favicon": "",
+    "stars": 39786,
+    "license": "",
+    "categories": [
+      "Team Chat & Messaging",
+      "Collaborative Workspaces",
+      "Encrypted Communication",
+      "AI Agent Platforms"
+    ],
+    "alternativeTo": [
+      "microsoft-teams",
+      "slack",
+      "twist"
+    ]
+  },
+  {
+    "slug": "spacedrive",
+    "name": "Spacedrive",
+    "tagline": "A cross-platform file manager that unifies your devices into a seamless, organized digital workspace.",
+    "url": "https://www.spacedrive.com/",
+    "repoUrl": "https://github.com/spacedriveapp/spacedrive",
+    "favicon": "",
+    "stars": 39683,
+    "license": "Apache-2.0",
+    "categories": [
+      "Cloud File Sync & Share",
+      "File Management",
+      "AI Agent Platforms",
+      "Low-Code/No-Code Platforms"
+    ],
+    "alternativeTo": [
+      "google-drive",
+      "dropbox",
+      "microsoft-onedrive"
+    ]
+  },
+  {
+    "slug": "buzz",
+    "name": "Buzz",
+    "tagline": "Workspace that combines team chat, project planning, and git management with AI agents that collaborate alongside your team on shared context.",
+    "url": "https://buzz.xyz/",
+    "repoUrl": "https://github.com/block/buzz",
+    "favicon": "",
+    "stars": 37909,
+    "license": "Apache-2.0",
+    "categories": [
+      "Team Chat & Messaging",
+      "AI Agent Platforms",
+      "Low-Code/No-Code Platforms",
+      "AI Personal Assistants"
+    ],
+    "alternativeTo": [
+      "microsoft-teams",
+      "slack",
+      "chanty"
+    ]
+  },
+  {
+    "slug": "nextcloud",
+    "name": "Nextcloud",
+    "tagline": "Nextcloud offers on-premises file sync, sharing and collaboration platform with advanced security and privacy features.",
+    "url": "https://nextcloud.com/",
+    "repoUrl": "https://github.com/nextcloud/server",
+    "favicon": "",
+    "stars": 37718,
+    "license": "AGPL-3.0",
+    "categories": [
+      "Cloud File Sync & Share",
+      "Collaborative Workspaces",
+      "AI Agent Platforms",
+      "Low-Code/No-Code Platforms"
+    ],
+    "alternativeTo": [
+      "microsoft-teams",
+      "google-drive",
+      "proton-drive"
+    ]
+  },
+  {
+    "slug": "tabby",
+    "name": "Tabby",
+    "tagline": "Self-hosted AI coding assistant that enhances productivity with context-aware suggestions and privacy-focused implementation.",
+    "url": "https://tabby.tabbyml.com/",
+    "repoUrl": "https://github.com/tabbyml/tabby",
+    "favicon": "",
+    "stars": 33942,
+    "license": "Apache-2.0",
+    "categories": [
+      "AI Coding Assistants",
+      "AI Agent Platforms",
+      "Low-Code/No-Code Platforms",
+      "AI Personal Assistants"
+    ],
+    "alternativeTo": [
+      "qoder",
+      "codex",
+      "cursor"
+    ]
+  },
+  {
+    "slug": "nanoclaw",
+    "name": "NanoClaw",
+    "tagline": "Self-hosted AI agent that connects to WhatsApp, Telegram, Slack, and a dozen more messaging apps, running each agent in an isolated Docker container with credential injection via a secure vault.",
+    "url": "https://nanoclaw.dev/",
+    "repoUrl": "https://github.com/nanocoai/nanoclaw",
+    "favicon": "",
+    "stars": 31210,
+    "license": "MIT",
+    "categories": [
+      "AI Personal Assistants",
+      "AI Agent Platforms",
+      "Low-Code/No-Code Platforms"
+    ],
+    "alternativeTo": [
+      "grok-bot",
+      "meta-muse",
+      "openai-dots"
+    ]
+  },
+  {
+    "slug": "qwen-code",
+    "name": "Qwen Code",
+    "tagline": "Terminal-based AI coding agent that reads your codebase, edits files and runs commands, with support for Qwen, OpenAI, Anthropic, Gemini and local models.",
+    "url": "https://qwenlm.github.io/qwen-code-docs/",
+    "repoUrl": "https://github.com/QwenLM/qwen-code",
+    "favicon": "",
+    "stars": 31103,
+    "license": "Apache-2.0",
+    "categories": [
+      "AI Coding Agents",
+      "AI Agent Platforms",
+      "Low-Code/No-Code Platforms",
+      "AI Personal Assistants"
+    ],
+    "alternativeTo": [
+      "claude-code",
+      "codex",
+      "cursor"
+    ]
+  },
+  {
+    "slug": "karakeep",
+    "name": "Karakeep",
+    "tagline": "Self-hostable bookmark manager that saves links, notes, images, and PDFs, then automatically tags and organizes them using AI for faster retrieval.",
+    "url": "https://karakeep.app/",
+    "repoUrl": "https://github.com/karakeep-app/karakeep",
+    "favicon": "",
+    "stars": 31024,
+    "license": "AGPL-3.0",
+    "categories": [
+      "bookmark manager",
+      "Bookmark Managers",
+      "Read-it-Later & Knowledge Hubs",
+      "AI Agent Platforms"
+    ],
+    "alternativeTo": [
+      "pocket",
+      "raindrop",
+      "readwise-reader"
+    ]
+  },
+  {
+    "slug": "ente",
+    "name": "Ente",
+    "tagline": "End-to-end encrypted cloud storage for photos and videos, offering privacy, security, and seamless cross-device syncing.",
+    "url": "https://ente.io/",
+    "repoUrl": "https://github.com/ente/ente",
+    "favicon": "",
+    "stars": 30772,
+    "license": "AGPL-3.0",
+    "categories": [
+      "Photo & Video Management",
+      "Encrypted Storage",
+      "AI Agent Platforms",
+      "Low-Code/No-Code Platforms"
+    ],
+    "alternativeTo": [
+      "google-drive",
+      "dropbox",
+      "microsoft-onedrive"
+    ]
+  },
+  {
+    "slug": "jitsi",
+    "name": "Jitsi",
+    "tagline": "Host encrypted video conferences directly in your browser, deploy on your own servers, or integrate into applications - all with this powerful open source platform.",
+    "url": "https://jitsi.org/",
+    "repoUrl": "https://github.com/jitsi/jitsi-meet",
+    "favicon": "",
+    "stars": 30347,
+    "license": "Apache-2.0",
+    "categories": [
+      "Video Conferencing & Virtual Office",
+      "AI Agent Platforms",
+      "Low-Code/No-Code Platforms",
+      "AI Personal Assistants"
+    ],
+    "alternativeTo": [
+      "microsoft-teams",
+      "zoom",
+      "google-meet"
+    ]
+  },
+  {
+    "slug": "reflex",
+    "name": "Reflex",
+    "tagline": "Build, iterate, and deploy full-stack web apps entirely in Python. Reflex combines an AI app builder, a full-stack framework, and one-click deployment in one platform.",
+    "url": "https://reflex.dev/",
+    "repoUrl": "https://github.com/reflex-dev/reflex",
+    "favicon": "",
+    "stars": 29064,
+    "license": "Apache-2.0",
+    "categories": [
+      "Low-Code/No-Code",
+      "Development Environments",
+      "AI Agent Platforms",
+      "Low-Code/No-Code Platforms"
+    ],
+    "alternativeTo": [
+      "lovable",
+      "base44",
+      "v0"
+    ]
+  },
+  {
+    "slug": "redash",
+    "name": "Redash",
+    "tagline": "Redash is an open-source data visualization and analytics platform that helps teams make sense of their data through SQL queries and interactive dashboards.",
+    "url": "http://redash.io/",
+    "repoUrl": "https://github.com/getredash/redash",
+    "favicon": "",
+    "stars": 28917,
+    "license": "BSD-2-Clause",
+    "categories": [
+      "Data Visualization",
+      "BI Platforms",
+      "AI Agent Platforms",
+      "Low-Code/No-Code Platforms"
+    ],
+    "alternativeTo": [
+      "power-bi",
+      "splunk",
+      "tableau"
+    ]
+  },
+  {
+    "slug": "huly",
+    "name": "Huly",
+    "tagline": "Combines project management, team chat, virtual office, and collaborative docs into a single platform. A self-hostable alternative to Linear, Jira, Slack, and Notion.",
+    "url": "https://huly.io/",
+    "repoUrl": "https://github.com/hcengineering/platform",
+    "favicon": "",
+    "stars": 28252,
+    "license": "EPL-2.0",
+    "categories": [
+      "Project management",
+      "collaborative workspace",
+      "Project Management Suites",
+      "Collaborative Workspaces"
+    ],
+    "alternativeTo": [
+      "notion",
+      "monday",
+      "linear"
+    ]
+  },
+  {
+    "slug": "graphite",
+    "name": "Graphite",
+    "tagline": "A free, open source vector graphics editor built around nondestructive, node-based design. Runs locally in the browser, exports SVG, PNG, and JPG.",
+    "url": "https://graphite.art/",
+    "repoUrl": "https://github.com/graphiteeditor/graphite",
+    "favicon": "",
+    "stars": 28112,
+    "license": "Apache-2.0",
+    "categories": [
+      "online design",
+      "Whiteboarding",
+      "Vector Graphics & Illustration"
+    ],
+    "alternativeTo": [
+      "photoshop",
+      "adobe-illustrator",
+      "pen-dev"
+    ]
+  },
+  {
+    "slug": "grok-build",
+    "name": "Grok Build",
+    "tagline": "Terminal-based coding agent powered by Grok 4.5 that plans, builds, tests, and deploys across any codebase with parallel subagents and plugin support.",
+    "url": "https://x.ai/cli",
+    "repoUrl": "https://github.com/xai-org/grok-build",
+    "favicon": "",
+    "stars": 28094,
+    "license": "Apache-2.0",
+    "categories": [
+      "AI Coding Agents",
+      "AI Agent Platforms",
+      "Low-Code/No-Code Platforms",
+      "AI Personal Assistants"
+    ],
+    "alternativeTo": [
+      "claude-code",
+      "codex",
+      "warp"
     ]
   }
 ];
