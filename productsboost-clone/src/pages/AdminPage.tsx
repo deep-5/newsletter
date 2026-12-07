@@ -2198,11 +2198,11 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                       type="button"
                       onClick={() => {
                         onLoadDemoAds();
-                        flashNotice('Loaded all 5 sample ads (1 Feed Spotlight + 4 Sidebar Cards)!');
+                        flashNotice('Restored UI/UX Community & active sponsor ads!');
                       }}
                       className="h-8 px-3 rounded-lg bg-[#D2F801] text-[#161616] text-[11.5px] font-bold hover:brightness-95"
                     >
-                      Run All 5 Demo Ads
+                      Load Default Ads
                     </button>
                   )}
                 </div>

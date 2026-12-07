@@ -24,6 +24,7 @@ import {
 } from '../data/mockData';
 import { VerifiedBadge, ProductLogoTile, VoteArrowIcon } from '../components/Icons';
 import { LaunchRowCard } from '../components/LaunchRowCard';
+import { CommunityAdBanner } from '../components/CommunityAdBanner';
 
 /* ========================= 1. HALL OF FAME (/leaderboard) ========================= */
 export const LeaderboardPage: React.FC<{
@@ -306,6 +307,8 @@ export const SearchPage: React.FC<{
           </button>
         )}
       </div>
+
+      <CommunityAdBanner variant="compact" badge="SPONSORED" />
 
       <div className="space-y-2.5">
         {filtered.slice(0, limit).map((item) => (
@@ -984,7 +987,11 @@ export const ProductDetailPage: React.FC<{
         </p>
       </div>
 
-      {/* Similar Launches */}
+      {/* Similar Launches + Sponsored Community Recommendation */}
+      <section aria-label="Sponsored community" className="pt-1">
+        <CommunityAdBanner variant="row" badge="SPONSORED COMMUNITY" />
+      </section>
+
       {similarProducts.length > 0 && (
         <section aria-label="Similar launches" className="pt-2 space-y-3">
           <div className="flex items-center justify-between gap-2">

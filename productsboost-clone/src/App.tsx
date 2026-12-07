@@ -36,6 +36,7 @@ import { LaunchHeroCard } from './components/LaunchHeroCard';
 import { StatsTrafficCard } from './components/StatsTrafficCard';
 import { LaunchRowCard } from './components/LaunchRowCard';
 import { FeaturedSpotAd } from './components/FeaturedSpotAd';
+import { CommunityAdBanner } from './components/CommunityAdBanner';
 import { SearchModal } from './components/SearchModal';
 import { PricingPage } from './pages/PricingPage';
 import { SponsorPage } from './pages/SponsorPage';
@@ -196,7 +197,7 @@ export default function App() {
   const [prefillSubmitUrl, setPrefillSubmitUrl] = useState('');
   const [bookedAds, setBookedAds] = useState<BookedAd[]>(() => {
     try {
-      const saved = localStorage.getItem('pb_ads_v4');
+      const saved = localStorage.getItem('pb_ads_v5');
       if (saved) {
         const parsed = JSON.parse(saved) as BookedAd[];
         if (Array.isArray(parsed) && parsed.length > 0) return parsed;
@@ -332,7 +333,7 @@ export default function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem('pb_ads_v4', JSON.stringify(bookedAds));
+      localStorage.setItem('pb_ads_v5', JSON.stringify(bookedAds));
     } catch {
       // ignore storage error
     }
@@ -1524,6 +1525,9 @@ export default function App() {
                   }
                   return (
                     <div className="space-y-4">
+                      {showFeedAd && (
+                        <CommunityAdBanner variant="compact" badge="FEATURED COMMUNITY" />
+                      )}
                       <ol className="space-y-3">
                         {pagedList.map((product, idx) => {
                           const rank = idx + 1;

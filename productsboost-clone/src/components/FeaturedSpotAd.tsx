@@ -22,7 +22,7 @@ export const FeaturedSpotAd: React.FC<FeaturedSpotAdProps> = ({ onNavigate, acti
                 SPONSORED
               </span>
             </div>
-            <p className="text-[12px] text-muted mt-0.5 truncate">{activeAd.headline}</p>
+            <p className="text-[12px] text-muted mt-0.5 line-clamp-2">{activeAd.headline}</p>
           </div>
         </div>
 

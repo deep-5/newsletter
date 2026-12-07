@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { LaunchProduct, RoutePath, ToolReview } from '../types';
 import { ProductLogoTile, VerifiedBadge, VoteArrowIcon } from '../components/Icons';
+import { CommunityAdBanner } from '../components/CommunityAdBanner';
 
 /* ========================= SIDE-BY-SIDE COMPARE (/compare) ========================= */
 export const ToolComparePage: React.FC<{
@@ -493,6 +494,9 @@ export const AiStacksPage: React.FC<{
           </p>
         </div>
       </section>
+
+      {/* Presented By Community Sponsor */}
+      <CommunityAdBanner variant="card" badge="COMMUNITY SPONSOR" />
 
       {/* Stacks Grid */}
       <div className="grid grid-cols-1 gap-5">
