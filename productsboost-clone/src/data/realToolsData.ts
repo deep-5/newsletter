@@ -4,8 +4,8 @@ export const TOTAL_ALTERN_COUNT = 130;
 
 export const REAL_CATEGORIES: string[] = [
   "All",
-  "DevTools",
   "Code Assistant",
+  "DevTools",
   "Image Generation",
   "AI Newsletters",
   "Video Generator",
@@ -46,6 +46,61 @@ export const REAL_CATEGORIES: string[] = [
 
 // Initial 60 tools bundled for instant 0ms first render; remaining tools load from /data/altern_tools.json
 export const REAL_TOOLS_DATA: LaunchProduct[] = [
+  {
+    "id": "alt-coderabbit",
+    "slug": "coderabbit",
+    "name": "CodeRabbit",
+    "tagline": "Line-by-line AI feedback on every pull request",
+    "description": "CodeRabbit analyzes every pull request and posts line-by-line feedback on bugs, security issues, and performance problems, plus a plain-English summary of what the PR actually changes. Engineering teams use it to catch issues before a human reviewer sees the PR, which speeds up the review cycle noticeably once a team gets used to trusting it.",
+    "category": "Code Assistant",
+    "domain": "coderabbit.ai",
+    "url": "https://coderabbit.ai/",
+    "visits": 0,
+    "votes": 0,
+    "makerName": "coderabbit.ai",
+    "makerInitial": "C",
+    "makerColor": "#DC2626",
+    "boosted": true,
+    "verified": true,
+    "week": 49,
+    "year": 2026,
+    "logoBg": "#DC2626",
+    "logoFg": "#FFFFFF",
+    "logoIcon": "C",
+    "launchedAt": "2026-12-08",
+    "pricing": "Freemium",
+    "tags": [
+      "Code Assistant"
+    ]
+  },
+  {
+    "id": "alt-cursor",
+    "slug": "cursor",
+    "name": "Cursor",
+    "tagline": "AI-first code editor, forked from VS Code",
+    "description": "Cursor is a code editor built as a fork of VS Code, designed around AI assistance rather than treating it as an add-on. It offers multi-file code completion that draws on context across your whole codebase instead of just the open file, along with a chat interface for asking questions about your code, generating functions, and making larger multi-file edits or refactors directly from natural language instructions.\n\nIt's aimed at developers who want AI help woven into their daily editing workflow instead of switching between a chatbot and their IDE. Because it's a VS Code fork, most extensions, themes, and keybindings carry over, so the switching cost is low for anyone already using VS Code. Common uses include writing boilerplate, navigating unfamiliar codebases, debugging, and applying changes across several files at once.\n\nWhat sets it apart from plugin-based AI coding tools is that the AI is built into the editor's core rather than bolted on, giving it deeper access to project context and letting it apply edits inline with review and diff tools rather than just pasting suggestions into a chat window. It supports multiple underlying models and is priced as a monthly subscription with usage-based tiers rather than a flat unlimited plan.",
+    "category": "Code Assistant",
+    "domain": "cursor.sh",
+    "url": "https://cursor.sh/",
+    "visits": 0,
+    "votes": 0,
+    "makerName": "cursor.sh",
+    "makerInitial": "C",
+    "makerColor": "#1D4ED8",
+    "boosted": true,
+    "verified": true,
+    "week": 49,
+    "year": 2026,
+    "logoBg": "#EFF6FF",
+    "logoFg": "#1D4ED8",
+    "logoIcon": "C",
+    "launchedAt": "2026-12-04",
+    "pricing": "Freemium",
+    "screenshot": "/screenshots/cursor.webp",
+    "tags": [
+      "Code Assistant"
+    ]
+  },
   {
     "id": "alt-vellum",
     "slug": "vellum",
@@ -284,33 +339,6 @@ export const REAL_TOOLS_DATA: LaunchProduct[] = [
     "launchedAt": "2026-12-08",
     "tags": [
       "Marketing"
-    ]
-  },
-  {
-    "id": "alt-coderabbit",
-    "slug": "coderabbit",
-    "name": "CodeRabbit",
-    "tagline": "Line-by-line AI feedback on every pull request",
-    "description": "CodeRabbit analyzes every pull request and posts line-by-line feedback on bugs, security issues, and performance problems, plus a plain-English summary of what the PR actually changes. Engineering teams use it to catch issues before a human reviewer sees the PR, which speeds up the review cycle noticeably once a team gets used to trusting it.",
-    "category": "Code Assistant",
-    "domain": "coderabbit.ai",
-    "url": "https://coderabbit.ai/",
-    "visits": 0,
-    "votes": 0,
-    "makerName": "coderabbit.ai",
-    "makerInitial": "C",
-    "makerColor": "#DC2626",
-    "boosted": false,
-    "verified": false,
-    "week": 49,
-    "year": 2026,
-    "logoBg": "#DC2626",
-    "logoFg": "#FFFFFF",
-    "logoIcon": "C",
-    "launchedAt": "2026-12-08",
-    "pricing": "Freemium",
-    "tags": [
-      "Code Assistant"
     ]
   },
   {
@@ -1619,32 +1647,6 @@ export const REAL_TOOLS_DATA: LaunchProduct[] = [
     "pricing": "Freemium",
     "tags": [
       "Knowledge Management"
-    ]
-  },
-  {
-    "id": "alt-rox",
-    "slug": "rox",
-    "name": "Rox",
-    "tagline": "Revenue platform that assigns AI agents to sales accounts and automates rep busywork",
-    "description": "Rox is a revenue platform for large sales teams. It pulls account data and buying signals into one layer, then runs agents assigned to individual accounts that research prospects, update records and suggest next steps for reps. Its feature areas include prospecting, account and conversation intelligence, and sales engagement.\n\nA workflow builder called Autopilot, launched in March 2026, chains agents into processes that run without a seller starting each step. It targets enterprise teams, pricing is contract-based, and the results quoted on its site are self-reported.",
-    "category": "Sales Tools",
-    "domain": "rox.com",
-    "url": "https://www.rox.com/",
-    "visits": 0,
-    "votes": 0,
-    "makerName": "rox.com",
-    "makerInitial": "R",
-    "makerColor": "#059669",
-    "boosted": false,
-    "verified": false,
-    "week": 49,
-    "year": 2026,
-    "logoBg": "#059669",
-    "logoFg": "#FFFFFF",
-    "logoIcon": "R",
-    "launchedAt": "2026-12-07",
-    "tags": [
-      "Sales Tools"
     ]
   }
 ];
