@@ -37,6 +37,7 @@ import { StatsTrafficCard } from './components/StatsTrafficCard';
 import { LaunchRowCard } from './components/LaunchRowCard';
 import { FeaturedSpotAd } from './components/FeaturedSpotAd';
 import { CommunityAdBanner } from './components/CommunityAdBanner';
+import { FloatingSponsorAd } from './components/FloatingSponsorAd';
 import { SearchModal } from './components/SearchModal';
 import { PricingPage } from './pages/PricingPage';
 import { SponsorPage } from './pages/SponsorPage';
@@ -2022,6 +2023,13 @@ export default function App() {
         products={publicProducts}
         onNavigate={navigate}
         onRecordSearch={handleRecordSearch}
+      />
+
+      {/* OpenAlternative-Style Floating Bottom-Right Sponsor Ad */}
+      <FloatingSponsorAd
+        ads={bookedAds}
+        currentRoute={route}
+        onNavigate={navigate}
       />
     </div>
   );
