@@ -114,10 +114,13 @@ export default function App() {
   const [toolsLoaded, setToolsLoaded] = useState(false);
   const baseDatasetRef = React.useRef<LaunchProduct[]>(PRODUCTS_DATA);
   const dropsDatasetRef = React.useRef<LaunchProduct[]>([]);
+  const cloudToolsRef = React.useRef<LaunchProduct[]>([]);
   const effectiveReleaseDate =
     releasedUntilOverride && releasedUntilOverride > todayDateKey
       ? releasedUntilOverride
       : todayDateKey;
+  const effectiveReleaseDateRef = React.useRef<string>(effectiveReleaseDate);
+  effectiveReleaseDateRef.current = effectiveReleaseDate;
   const [products, setProducts] = useState<LaunchProduct[]>(() => {
     let custom: LaunchProduct[] = [];
     let stats: Record<string, { votes: number; visits: number }> = {};
@@ -364,14 +367,15 @@ export default function App() {
     const deletedSet = new Set(deletedIds);
 
     const baseList = baseDatasetRef.current;
+    const cloudList = cloudToolsRef.current;
     const unlockedDrops = dropsDatasetRef.current
       .filter((item) => item.launchedAt && item.launchedAt <= dateKey)
       .sort((a, b) => (b.launchedAt || '').localeCompare(a.launchedAt || ''));
 
-    // Combine newest unlocked daily drops first, then base directory, deduplicating by ID
+    // Combine cloud tools + newest unlocked daily drops + base directory, deduplicating by ID
     const seen = new Set<string>();
     const combined: LaunchProduct[] = [];
-    for (const item of [...unlockedDrops, ...baseList]) {
+    for (const item of [...cloudList, ...unlockedDrops, ...baseList]) {
       if (seen.has(item.id) || deletedSet.has(item.id)) continue;
       seen.add(item.id);
       combined.push(item);
@@ -417,8 +421,12 @@ export default function App() {
   useEffect(() => {
     let active = true;
     Promise.all([
-      fetch('/data/altern_tools.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
-      fetch('/data/daily_drops.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch('/data/altern_tools.json', { cache: 'no-cache' })
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null),
+      fetch('/data/daily_drops.json', { cache: 'no-cache' })
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null),
     ])
       .then(([fullList, dropsList]: [LaunchProduct[] | null, LaunchProduct[] | null]) => {
         if (!active) return;
@@ -718,14 +726,12 @@ export default function App() {
         submittedByEmail: r.submitted_by_email ? String(r.submitted_by_email) : undefined,
         rejectionReason: r.rejection_reason ? String(r.rejection_reason) : undefined,
       }));
-      setProducts((prev) => {
-        const cloudIds = new Set(cloudTools.map((c) => c.id));
-        return [...cloudTools, ...prev.filter((p) => !cloudIds.has(p.id))];
-      });
+      cloudToolsRef.current = cloudTools;
+      syncProductsForDate(effectiveReleaseDateRef.current);
     }
 
     return true;
-  }, []);
+  }, [syncProductsForDate]);
 
   useEffect(() => {
     void syncFromCloud();

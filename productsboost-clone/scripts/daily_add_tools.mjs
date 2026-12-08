@@ -7,8 +7,14 @@ const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 
 const LIVE_JSON_PATH = path.join(ROOT_DIR, 'public', 'data', 'altern_tools.json');
+const DROPS_JSON_PATH = path.join(ROOT_DIR, 'public', 'data', 'daily_drops.json');
 const QUEUE_JSON_PATH = path.join(__dirname, 'tools_queue.json');
 const REAL_TS_PATH = path.join(ROOT_DIR, 'src', 'data', 'realToolsData.ts');
+
+export function getTodayDateIST() {
+  const istMs = Date.now() + 5.5 * 60 * 60 * 1000;
+  return new Date(istMs).toISOString().slice(0, 10);
+}
 
 /**
  * Rebuild src/data/realToolsData.ts cleanly from the current live dataset.
@@ -109,6 +115,7 @@ export function selectDiverseBatch(candidates, count, launchedAt) {
 async function main() {
   const args = process.argv.slice(2);
   const dryRun = args.includes('--dry-run');
+  const forceRun = args.includes('--force');
   const initArg = args.find((a) => a.startsWith('--init='));
   const countArg = args.find((a) => a.startsWith('--count='));
   const dailyCount = countArg ? Math.max(1, parseInt(countArg.split('=')[1], 10) || 30) : 30;
@@ -118,6 +125,9 @@ async function main() {
   }
 
   const activeTools = JSON.parse(fs.readFileSync(LIVE_JSON_PATH, 'utf8'));
+  const scheduledDrops = fs.existsSync(DROPS_JSON_PATH)
+    ? JSON.parse(fs.readFileSync(DROPS_JSON_PATH, 'utf8'))
+    : [];
 
   if (initArg) {
     const keepCount = Math.max(1, parseInt(initArg.split('=')[1], 10) || 120);
@@ -151,26 +161,87 @@ async function main() {
     );
     return;
   }
+
   const queueTools = fs.existsSync(QUEUE_JSON_PATH)
     ? JSON.parse(fs.readFileSync(QUEUE_JSON_PATH, 'utf8'))
     : [];
 
   const seen = makeSeenSets(activeTools);
-  const todayStr = new Date().toISOString().slice(0, 10);
+  const todayStr = getTodayDateIST();
 
-  const uniqueCandidates = [];
-  for (const item of queueTools) {
-    if (!isDuplicate(item, seen)) {
-      markSeen(item, seen);
-      uniqueCandidates.push(item);
+  // 1) Prefer due pre-scheduled drops (launchedAt <= todayIST) so Git matches frontend runtime drops 1:1
+  const dueDrops = [];
+  const futureDrops = [];
+  for (const item of scheduledDrops) {
+    if (item.launchedAt && item.launchedAt <= todayStr) {
+      if (!isDuplicate(item, seen)) {
+        markSeen(item, seen);
+        dueDrops.push(item);
+      }
+    } else {
+      futureDrops.push(item);
     }
   }
 
-  const { selected, remaining: remainingQueue } = selectDiverseBatch(
-    uniqueCandidates,
-    dailyCount,
-    todayStr
-  );
+  let selected = [];
+  let remainingDrops = futureDrops;
+  let remainingQueue = queueTools;
+
+  if (dueDrops.length > 0) {
+    selected = dueDrops.sort((a, b) => (b.launchedAt || '').localeCompare(a.launchedAt || ''));
+    const promotedSeen = makeSeenSets([...activeTools, ...selected]);
+    remainingQueue = queueTools.filter((item) => !isDuplicate(item, promotedSeen));
+  } else {
+    const alreadyAddedToday = activeTools.some(
+      (item) => item.launchedAt && item.launchedAt >= todayStr
+    );
+    if (alreadyAddedToday && !forceRun) {
+      console.log(
+        JSON.stringify(
+          {
+            skipped: true,
+            reason: `Daily batch for ${todayStr} IST already live in altern_tools.json`,
+            liveCount: activeTools.length,
+            remainingDropsCount: scheduledDrops.length,
+          },
+          null,
+          2
+        )
+      );
+      return;
+    }
+
+    if (scheduledDrops.length > 0 && !forceRun) {
+      console.log(
+        JSON.stringify(
+          {
+            skipped: true,
+            reason: `No drops due on ${todayStr} IST; future schedule intact`,
+            liveCount: activeTools.length,
+            remainingDropsCount: scheduledDrops.length,
+          },
+          null,
+          2
+        )
+      );
+      return;
+    }
+
+    // 2) Fallback to diverse selection from tools_queue.json once pre-scheduled drops finish (or --force)
+    const uniqueCandidates = [];
+    for (const item of queueTools) {
+      if (!isDuplicate(item, seen)) {
+        markSeen(item, seen);
+        uniqueCandidates.push(item);
+      }
+    }
+
+    const batch = selectDiverseBatch(uniqueCandidates, dailyCount, todayStr);
+    selected = batch.selected;
+    remainingQueue = batch.remaining;
+    const promotedSeen = makeSeenSets([...activeTools, ...selected]);
+    remainingDrops = scheduledDrops.filter((item) => !isDuplicate(item, promotedSeen));
+  }
 
   if (selected.length === 0) {
     console.log('No new non-duplicate tools available to add today.');
@@ -185,12 +256,15 @@ async function main() {
       JSON.stringify(
         {
           dryRun: true,
+          source: dueDrops.length > 0 ? 'daily_drops' : 'tools_queue',
+          todayIST: todayStr,
           addedToday: selected.length,
           uniqueCategoriesAdded: selectedCats.length,
           firstAdded: selected[0]?.name,
           lastAdded: selected[selected.length - 1]?.name,
           previousLiveCount: activeTools.length,
           newLiveCount: nextActive.length,
+          remainingDropsCount: remainingDrops.length,
           remainingQueueCount: remainingQueue.length,
         },
         null,
@@ -201,6 +275,7 @@ async function main() {
   }
 
   fs.writeFileSync(LIVE_JSON_PATH, JSON.stringify(nextActive));
+  fs.writeFileSync(DROPS_JSON_PATH, JSON.stringify(remainingDrops));
   fs.writeFileSync(QUEUE_JSON_PATH, JSON.stringify(remainingQueue));
   writeRealToolsDataTs(nextActive);
 
@@ -208,11 +283,13 @@ async function main() {
     JSON.stringify(
       {
         dryRun: false,
+        source: dueDrops.length > 0 ? 'daily_drops' : 'tools_queue',
+        todayIST: todayStr,
         addedToday: selected.length,
         previousLiveCount: activeTools.length,
         newLiveCount: nextActive.length,
+        remainingDropsCount: remainingDrops.length,
         remainingQueueCount: remainingQueue.length,
-        launchedAt: todayStr,
       },
       null,
       2
