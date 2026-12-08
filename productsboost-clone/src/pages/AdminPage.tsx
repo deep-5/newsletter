@@ -830,7 +830,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
           highlight: pendingSubmissionsCount > 0,
           icon: Inbox,
         },
-        { id: 'queue', label: 'Daily +30 Queue', badge: `${upcomingQueue.length}`, icon: CalendarClock },
+        { id: 'queue', label: 'Daily Auto Queue', badge: `${upcomingQueue.length}`, icon: CalendarClock },
       ],
     },
     {
@@ -855,7 +855,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
     overview: 'Overview',
     tools: 'Tools Catalog',
     submissions: 'Approvals Queue',
-    queue: 'Daily +30 Queue',
+    queue: 'Daily Auto Queue',
     users: 'Users & Accounts',
     payments: 'Payments & Revenue',
     ads: 'Ads & Sponsors',
@@ -1049,8 +1049,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({
               className="h-8.5 px-3 rounded-lg bg-[#D2F801] text-[#161616] text-[11.5px] font-bold inline-flex items-center gap-1.5 hover:brightness-95 transition"
             >
               <CalendarClock className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Release +30 Now</span>
-              <span className="sm:hidden">+30</span>
+              <span className="hidden sm:inline">Release Next Day</span>
+              <span className="sm:hidden">Next Day</span>
             </button>
             <button
               type="button"
@@ -1773,7 +1773,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
               <div className="rounded-2xl border border-line bg-surface p-5 flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h2 className="text-[15px] font-bold text-ink">
-                    Scheduled Auto-Release Pipeline (+{siteSettings.dailyDropSize}/day)
+                    Scheduled Auto-Release Pipeline (1/category balanced daily)
                   </h2>
                   <p className="text-[12.5px] text-muted mt-0.5">
                     {groupedQueue.length} upcoming days queued ({upcomingQueue.length.toLocaleString()} AI tools waiting). Active release date: <strong>{releasedUntil}</strong>.
@@ -1789,7 +1789,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                   }}
                   className="h-9 px-4 rounded-xl bg-[#0367FC] text-white text-[12.5px] font-semibold hover:bg-[#0255d4]"
                 >
-                  Release Next Day (+30) Early
+                  Release Next Day Early
                 </button>
               </div>
 

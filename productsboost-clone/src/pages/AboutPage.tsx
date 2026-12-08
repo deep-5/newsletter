@@ -60,7 +60,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           </div>
 
           <h1 className="text-[22px] sm:text-[28px] font-bold tracking-tight leading-snug max-w-2xl">
-            I find, verify, and add 30 new AI tools across different categories every single day.
+            I find, verify, and add 1 new AI tool across every balanced category every single day.
           </h1>
 
           <p className="text-[13.5px] text-white/75 leading-relaxed max-w-2xl">
@@ -91,7 +91,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
       {/* 4 Live Directory Metrics */}
       <section className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {[
-          { label: 'Live AI tools', value: totalProducts.toLocaleString(), sub: '+30 added daily' },
+          { label: 'Live AI tools', value: totalProducts.toLocaleString(), sub: '1 per category daily' },
           { label: 'Categories', value: totalCategories.toLocaleString(), sub: 'Multi-category mix' },
           { label: 'Alternatives', value: totalAlternatives.toLocaleString(), sub: 'Open-source options' },
           { label: 'Official links', value: '100%', sub: 'Self-hosted directory' },

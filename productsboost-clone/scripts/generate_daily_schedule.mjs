@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  selectDiverseBatch,
+  getTodayDateIST,
+  selectBalancedCategoryBatch,
   writeRealToolsDataTs,
 } from './daily_add_tools.mjs';
 
@@ -44,7 +45,7 @@ for (const item of existingLive) {
   baseLive.push(item);
 }
 
-let pool = [];
+const pool = [];
 for (const item of [...existingDrops, ...existingQueue]) {
   const id = String(item.id || '').toLowerCase();
   const slug = String(item.slug || '').toLowerCase();
@@ -58,31 +59,30 @@ for (const item of [...existingDrops, ...existingQueue]) {
   pool.push(item);
 }
 
-// Release 2026-12-06 (+30) and 2026-12-07 (+30) directly into active live tools (210 total today)
-const { selected: batchDec06, remaining: afterDec06 } = selectDiverseBatch(
+const todayIST = getTodayDateIST();
+
+// Step 1 (Today): Add 1 tool ONLY from each NEW category (0 live tools so far)
+const { selected: newCatToday, remaining: afterToday } = selectBalancedCategoryBatch(
+  baseLive,
   pool,
-  30,
-  '2026-12-06'
-);
-const { selected: batchDec07, remaining: futurePool } = selectDiverseBatch(
-  afterDec06,
-  30,
-  '2026-12-07'
+  todayIST,
+  { onlyNewCategories: true }
 );
 
-const nextLive = [...batchDec07, ...batchDec06, ...baseLive];
+const nextLive = [...newCatToday, ...baseLive];
 
-// Pre-schedule ALL remaining tools from 2026-12-08 onward (+30 diverse tools/day)
-let rem = futurePool;
-let dayOffset = 0;
+// Step 2 (Tomorrow onward): Water-fill lower categories up to max, then +1/category across all categories
+let rem = afterToday;
+let virtualLive = [...nextLive];
+let dayOffset = 1;
 const scheduledDrops = [];
-const startDate = '2026-12-08';
 
 while (rem.length > 0) {
-  const releaseDate = addDays(startDate, dayOffset);
-  const { selected, remaining } = selectDiverseBatch(rem, 30, releaseDate);
+  const releaseDate = addDays(todayIST, dayOffset);
+  const { selected, remaining } = selectBalancedCategoryBatch(virtualLive, rem, releaseDate);
   if (selected.length === 0) break;
   scheduledDrops.push(...selected);
+  virtualLive.push(...selected);
   rem = remaining;
   dayOffset++;
 }
@@ -95,14 +95,15 @@ writeRealToolsDataTs(nextLive);
 console.log(
   JSON.stringify(
     {
+      todayIST,
+      liveBefore: baseLive.length,
+      addedNewCategoriesToday: newCatToday.length,
       liveTotalToday: nextLive.length,
-      dec06Added: batchDec06.length,
-      dec07Added: batchDec07.length,
-      dec07UniqueCategories: new Set(batchDec07.map((t) => t.category)).size,
+      liveUniqueCategories: new Set(nextLive.map((t) => t.category)).size,
       futureDropsTotal: scheduledDrops.length,
-      futureDaysScheduled: dayOffset,
-      firstFutureDate: startDate,
-      lastFutureDate: addDays(startDate, Math.max(0, dayOffset - 1)),
+      futureDaysScheduled: dayOffset - 1,
+      firstFutureDate: addDays(todayIST, 1),
+      lastFutureDate: addDays(todayIST, Math.max(1, dayOffset - 1)),
     },
     null,
     2

@@ -1029,6 +1029,11 @@ export default function App() {
     [products]
   );
 
+  const liveCategoryCount = useMemo(
+    () => new Set(publicProducts.map((p) => p.category)).size,
+    [publicProducts]
+  );
+
   const activeWeekInfo = WEEKS_DATA[8];
 
   const latestLaunchDate = useMemo(() => {
@@ -1242,7 +1247,7 @@ export default function App() {
         return (
           <AboutPage
             totalProducts={Math.max(publicProducts.length, TOTAL_ALTERN_COUNT)}
-            totalCategories={PRODUCT_CATEGORIES.length - 1}
+            totalCategories={Math.max(liveCategoryCount, PRODUCT_CATEGORIES.length - 1)}
             totalAlternatives={TOTAL_PROPRIETARY_COUNT}
             onNavigate={navigate}
           />
@@ -1284,7 +1289,7 @@ export default function App() {
               {/* Launch Hero Card */}
               <LaunchHeroCard
                 totalProducts={Math.max(publicProducts.length, TOTAL_ALTERN_COUNT)}
-                totalCategories={PRODUCT_CATEGORIES.length - 1}
+                totalCategories={Math.max(liveCategoryCount, PRODUCT_CATEGORIES.length - 1)}
                 totalAlternatives={TOTAL_PROPRIETARY_COUNT}
                 statsOpen={statsOpen}
                 onToggleStats={() => setStatsOpen((v) => !v)}
@@ -1301,7 +1306,7 @@ export default function App() {
                   totalVotes={totalVotes}
                   totalProducts={Math.max(publicProducts.length, TOTAL_ALTERN_COUNT)}
                   totalVisits={totalVisits}
-                  totalCategories={PRODUCT_CATEGORIES.length - 1}
+                  totalCategories={Math.max(liveCategoryCount, PRODUCT_CATEGORIES.length - 1)}
                 />
               )}
 

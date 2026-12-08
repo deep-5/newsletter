@@ -31,7 +31,7 @@ export const StatsTrafficCard: React.FC<StatsTrafficCardProps> = ({
           <div className="text-[11px] sm:text-[11.5px] font-medium text-ink-soft mt-1.5 leading-tight">
             Tools listed
           </div>
-          <div className="text-[10px] text-faint mt-0.5">+30 added daily</div>
+          <div className="text-[10px] text-faint mt-0.5">1 per category daily</div>
         </div>
 
         <div className="p-3.5 sm:p-4 flex flex-col items-center justify-center text-center min-w-0 border-l sm:border-l-0 border-line">
