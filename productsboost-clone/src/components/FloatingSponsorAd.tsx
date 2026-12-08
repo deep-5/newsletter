@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, ChevronRight, MessageCircle, Sparkles, X } from 'lucide-react';
 import { BookedAd, LaunchProduct, RoutePath } from '../types';
+import { getAdDayProgress } from '../utils/adSchedule';
 
 interface FloatingSponsorAdProps {
   ads: BookedAd[];
@@ -15,6 +16,7 @@ interface FloatingAdSlide {
   headline: string;
   url: string;
   ctaText: string;
+  dayBadge: string;
   isCommunity?: boolean;
 }
 
@@ -64,12 +66,14 @@ export const FloatingSponsorAd: React.FC<FloatingSponsorAdProps> = ({
       const key = ad.brandName.trim().toLowerCase();
       if (seen.has(key)) continue;
       seen.add(key);
+      const dayProgress = getAdDayProgress(ad);
       slides.push({
         id: `ad-${ad.id}`,
         brandName: ad.brandName,
         headline: ad.headline,
         url: ad.url,
         ctaText: ad.ctaText || 'Visit site',
+        dayBadge: dayProgress.shortLabel,
         isCommunity: ad.url.includes('whatsapp.com'),
       });
     }
@@ -83,12 +87,18 @@ export const FloatingSponsorAd: React.FC<FloatingSponsorAdProps> = ({
       const key = tool.name.trim().toLowerCase();
       if (seen.has(key)) continue;
       seen.add(key);
+      const toolProgress = getAdDayProgress({
+        spot: 'floating',
+        startDate: tool.launchedAt || '2026-12-07',
+        durationDays: 30,
+      });
       slides.push({
         id: `tool-${tool.id}`,
         brandName: tool.name,
         headline: tool.tagline,
         url: tool.url,
         ctaText: 'Visit website',
+        dayBadge: toolProgress.shortLabel,
       });
       addedTools++;
     }
@@ -222,20 +232,25 @@ export const FloatingSponsorAd: React.FC<FloatingSponsorAdProps> = ({
             {activeAd.headline}
           </p>
 
-          <div className="pt-1 flex items-center justify-between text-[11px]">
+          <div className="pt-1 flex items-center justify-between gap-2 text-[11px]">
             <span className="font-semibold text-[#0367FC] dark:text-[#66a3ff] inline-flex items-center gap-1">
               {activeAd.ctaText}
             </span>
-            <span
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                onNavigate('/sponsor');
-              }}
-              className="text-faint hover:text-ink transition-colors cursor-pointer tabular-nums"
-            >
-              {safeIndex + 1}/{playlist.length} · Sponsor
-            </span>
+            <div className="flex items-center gap-1.5 shrink-0">
+              <span className="rounded bg-sunk border border-line px-1.5 py-0.5 text-[9.5px] font-bold text-ink tabular-nums">
+                {activeAd.dayBadge}
+              </span>
+              <span
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  onNavigate('/sponsor');
+                }}
+                className="text-faint hover:text-ink transition-colors cursor-pointer tabular-nums"
+              >
+                {safeIndex + 1}/{playlist.length}
+              </span>
+            </div>
           </div>
 
           {playlist.length > 1 && (

@@ -385,7 +385,7 @@ export const AdPlacementShowcase: React.FC<AdPlacementShowcaseProps> = ({
                   </p>
                   <div className="flex items-center justify-between text-[11px]">
                     <span className="font-semibold text-[#0367FC]">{previewCta}</span>
-                    <span className="text-faint">$10 / 30 days (15s)</span>
+                    <span className="text-faint">2/30 day · $10/mo</span>
                   </div>
                   <div className="absolute inset-x-0 bottom-0 h-[2px] bg-[#0367FC]/75" />
                 </div>
@@ -405,6 +405,9 @@ export const AdPlacementShowcase: React.FC<AdPlacementShowcaseProps> = ({
                       </span>
                       <span className="rounded bg-[#D2F801] px-1.5 py-0.5 text-[9px] font-bold uppercase text-[#161616]">
                         {activeTab === 'featured' ? 'SPONSORED' : 'SPONSORED COMMUNITY'}
+                      </span>
+                      <span className="rounded bg-surface border border-line px-1.5 py-0.5 text-[9px] font-bold text-ink tabular-nums">
+                        2/7 day
                       </span>
                     </div>
                     <p className="text-[12px] text-ink-soft mt-1 leading-snug">
@@ -442,7 +445,7 @@ export const AdPlacementShowcase: React.FC<AdPlacementShowcaseProps> = ({
                     {previewBrand}
                   </div>
                   <div className="text-[10.5px] text-muted truncate">
-                    Sponsored &middot; Right Sidebar Card
+                    Sponsored &middot; 2/7 day
                   </div>
                 </div>
               </div>

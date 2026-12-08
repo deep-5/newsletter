@@ -9,7 +9,9 @@ export const DEMO_SAMPLE_ADS: BookedAd[] = [
     headline: UIUX_COMMUNITY_AD.description,
     url: UIUX_COMMUNITY_AD.url,
     ctaText: UIUX_COMMUNITY_AD.ctaText,
-    weekLabel: 'Feed Spotlight · Active',
+    weekLabel: 'Feed Spotlight · 7 Days',
+    startDate: '2026-12-07',
+    durationDays: 7,
     ownerEmail: 'deepkumarnandvana8134@gmail.com',
   },
   {
@@ -19,7 +21,9 @@ export const DEMO_SAMPLE_ADS: BookedAd[] = [
     headline: UIUX_COMMUNITY_AD.description,
     url: UIUX_COMMUNITY_AD.url,
     ctaText: UIUX_COMMUNITY_AD.ctaText,
-    weekLabel: 'Spot 1 · Design Community',
+    weekLabel: 'Spot 1 · 7 Days',
+    startDate: '2026-12-07',
+    durationDays: 7,
     ownerEmail: 'deepkumarnandvana8134@gmail.com',
   },
   {
@@ -30,6 +34,8 @@ export const DEMO_SAMPLE_ADS: BookedAd[] = [
     url: 'https://perplexity.ai',
     ctaText: 'Search free',
     weekLabel: 'Spot 2 · 7 Days',
+    startDate: '2026-12-06',
+    durationDays: 7,
     ownerEmail: 'growth@perplexity.ai',
   },
 ];

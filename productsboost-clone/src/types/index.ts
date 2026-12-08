@@ -102,6 +102,8 @@ export interface BookedAd {
   url: string;
   ctaText: string;
   weekLabel: string;
+  startDate?: string;
+  durationDays?: number;
   bannerUrl?: string;
   ownerEmail?: string;
 }

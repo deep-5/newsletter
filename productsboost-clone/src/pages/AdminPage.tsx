@@ -50,6 +50,7 @@ import {
   ThemeMode,
 } from '../types';
 import { AiraBoostLogo, ProductLogoTile, VerifiedBadge } from '../components/Icons';
+import { getAdDayProgress, getTodayDateIST } from '../utils/adSchedule';
 import {
   getSupabaseConfig,
   saveSupabaseConfig,
@@ -624,6 +625,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({
       url: adUrl.trim() || 'https://airaboost.vercel.app',
       ctaText: adCta.trim() || 'Try now',
       weekLabel: adSpot === 'floating' ? '30 Days (1 Month)' : '7-Day Active Slot',
+      startDate: getTodayDateIST(),
+      durationDays: adSpot === 'floating' ? 30 : 7,
       ownerEmail: OWNER_ADMIN_EMAIL,
     };
     onAddAd(ad);
@@ -2214,13 +2217,18 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                   )}
                 </div>
                 <div className="divide-y divide-line">
-                  {bookedAds.map((ad) => (
+                  {bookedAds.map((ad) => {
+                    const progress = getAdDayProgress(ad);
+                    return (
                     <div key={ad.id} className="py-3 flex items-center justify-between gap-3">
                       <div className="min-w-0">
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2 flex-wrap">
                           <span className="text-[13.5px] font-bold text-ink">{ad.brandName}</span>
                           <span className="rounded bg-[#D2F801] px-1.5 py-0.5 text-[9.5px] font-bold uppercase text-[#161616]">
                             {ad.spot}
+                          </span>
+                          <span className="rounded bg-sunk border border-line px-1.5 py-0.5 text-[9.5px] font-bold text-ink tabular-nums">
+                            {progress.shortLabel}
                           </span>
                         </div>
                         <div className="text-[12px] text-muted truncate">{ad.headline}</div>
@@ -2237,7 +2245,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                         Remove
                       </button>
                     </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             </div>

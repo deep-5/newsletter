@@ -4,6 +4,7 @@ import { BookedAd, RoutePath } from '../types';
 import { HALL_OF_FAME_WEEKS } from '../data/mockData';
 import { INITIAL_PROPRIETARY_TARGETS, TOTAL_PROPRIETARY_COUNT } from '../data/openAlternativesData';
 import { ProductLogoTile, AiraBoostLogo } from './Icons';
+import { getAdDayProgress } from '../utils/adSchedule';
 
 interface RightSidebarProps {
   onNavigate: (route: RoutePath) => void;
@@ -66,22 +67,31 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
       {sidebarAds.map((ad) => {
         const isInternalSpotlight = ad.id === 'default-airaboost-spotlight' || ad.url.startsWith('/');
         const href = ad.url.startsWith('http') || ad.url.startsWith('/') ? ad.url : `https://${ad.url}`;
+        const progress = getAdDayProgress(ad);
         return (
           <div key={ad.id} className="rounded-xl dot-border bg-surface p-3.5 space-y-3">
-            <div className="flex items-center gap-2.5">
-              {isInternalSpotlight ? (
-                <AiraBoostLogo size={32} />
-              ) : (
-                <div className="w-8 h-8 rounded-lg bg-ink text-paper flex items-center justify-center text-xs font-bold shrink-0">
-                  {ad.brandName.charAt(0).toUpperCase()}
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5 min-w-0">
+                {isInternalSpotlight ? (
+                  <AiraBoostLogo size={32} />
+                ) : (
+                  <div className="w-8 h-8 rounded-lg bg-ink text-paper flex items-center justify-center text-xs font-bold shrink-0">
+                    {ad.brandName.charAt(0).toUpperCase()}
+                  </div>
+                )}
+                <div className="min-w-0">
+                  <div className="text-[12.5px] font-semibold text-ink leading-tight truncate">
+                    {ad.brandName}
+                  </div>
+                  <div className="text-[10.5px] text-muted leading-tight">Sponsored</div>
                 </div>
-              )}
-              <div className="min-w-0">
-                <div className="text-[12.5px] font-semibold text-ink leading-tight truncate">
-                  {ad.brandName}
-                </div>
-                <div className="text-[10.5px] text-muted leading-tight">Sponsored</div>
               </div>
+              <span
+                title={`Running day ${progress.currentDay} of ${progress.totalDays}`}
+                className="rounded-md bg-sunk border border-line px-1.5 py-0.5 text-[10px] font-bold text-ink tabular-nums shrink-0"
+              >
+                {progress.shortLabel}
+              </span>
             </div>
 
             {isInternalSpotlight ? (
@@ -209,14 +219,15 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
         {/* 2x2 Slot Grid */}
         <div className="grid grid-cols-2 gap-1.5 text-[11px]">
           {[1, 2, 3, 4].map((num) => {
-            const taken = num <= sidebarAds.length;
-            return taken ? (
+            const occupyingAd = sidebarAds[num - 1];
+            const takenProgress = occupyingAd ? getAdDayProgress(occupyingAd) : null;
+            return occupyingAd && takenProgress ? (
               <div
                 key={num}
-                className="rounded-lg bg-sunk px-2.5 py-1.5 flex items-center justify-between text-muted"
+                className="rounded-lg bg-sunk px-2.5 py-1.5 flex items-center justify-between text-muted tabular-nums"
               >
                 <span>Spot {num}</span>
-                <span>Taken</span>
+                <span className="font-semibold text-ink-soft">{takenProgress.compactLabel}</span>
               </div>
             ) : (
               <button

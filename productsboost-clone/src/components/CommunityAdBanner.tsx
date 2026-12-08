@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowUpRight, MessageCircle, Sparkles } from 'lucide-react';
+import { getAdDayProgress } from '../utils/adSchedule';
 
 export const UIUX_COMMUNITY_AD = {
   brandName: 'Join our UI/UX Design Community',
@@ -8,6 +9,8 @@ export const UIUX_COMMUNITY_AD = {
     'A space where designers share ideas, trends, and practical tips. Learn something new, improve your design skills, and connect with like-minded creatives.',
   ctaText: 'Join the community',
   url: 'https://chat.whatsapp.com/HJ2V5txnytDLPaWDKb1yKw',
+  startDate: '2026-12-07',
+  durationDays: 7,
 } as const;
 
 interface CommunityAdBannerProps {
@@ -23,6 +26,12 @@ export const CommunityAdBanner: React.FC<CommunityAdBannerProps> = ({
   variant = 'row',
   badge = 'COMMUNITY SPOTLIGHT',
 }) => {
+  const dayProgress = getAdDayProgress({
+    spot: 'subpage',
+    startDate: UIUX_COMMUNITY_AD.startDate,
+    durationDays: UIUX_COMMUNITY_AD.durationDays,
+  });
+
   if (variant === 'compact') {
     return (
       <div className="rounded-xl border border-[#0367FC]/30 bg-[#ebf3ff]/70 dark:bg-[#0c1e3a]/75 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -37,6 +46,9 @@ export const CommunityAdBanner: React.FC<CommunityAdBannerProps> = ({
               </span>
               <span className="rounded bg-[#D2F801] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#161616]">
                 {badge}
+              </span>
+              <span className="rounded-md bg-surface border border-line px-1.5 py-0.5 text-[9.5px] font-bold text-ink tabular-nums">
+                {dayProgress.shortLabel}
               </span>
             </div>
             <p className="text-[12px] text-ink-soft mt-0.5 leading-snug">
@@ -69,10 +81,15 @@ export const CommunityAdBanner: React.FC<CommunityAdBannerProps> = ({
         />
         <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1.5 min-w-0">
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#D2F801] px-2.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-[#161616]">
-              <Sparkles className="w-3 h-3" />
-              {badge}
-            </span>
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#D2F801] px-2.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-[#161616]">
+                <Sparkles className="w-3 h-3" />
+                {badge}
+              </span>
+              <span className="rounded-full border border-white/20 bg-white/10 px-2 py-0.5 text-[9.5px] font-bold text-white tabular-nums">
+                {dayProgress.shortLabel}
+              </span>
+            </div>
             <h3 className="text-[16px] sm:text-[18px] font-bold leading-snug text-white">
               {UIUX_COMMUNITY_AD.brandName}
             </h3>
@@ -108,6 +125,9 @@ export const CommunityAdBanner: React.FC<CommunityAdBannerProps> = ({
             </span>
             <span className="rounded bg-[#D2F801] px-1.5 py-0.5 text-[9.5px] font-mono font-bold uppercase tracking-wider text-[#161616]">
               {badge}
+            </span>
+            <span className="rounded-md bg-sunk border border-line px-1.5 py-0.5 text-[9.5px] font-bold text-ink tabular-nums">
+              {dayProgress.shortLabel}
             </span>
           </div>
           <p className="text-[12px] text-ink-soft mt-0.5 leading-snug">

@@ -14,6 +14,7 @@ import {
 import { AdSpotType, BookedAd, RoutePath } from '../types';
 import { AiraBoostLogo } from '../components/Icons';
 import { AdPlacementShowcase } from '../components/AdPlacementShowcase';
+import { getTodayDateIST } from '../utils/adSchedule';
 
 interface SponsorPageProps {
   onNavigate: (route: RoutePath) => void;
@@ -641,6 +642,8 @@ export const SponsorPage: React.FC<SponsorPageProps> = ({
                         url: targetUrl.trim() || 'https://airaboost.vercel.app',
                         ctaText: ctaText.trim() || 'Try now',
                         weekLabel: selectedWindow,
+                        startDate: getTodayDateIST(),
+                        durationDays: spot === 'floating' ? 30 : 7,
                         bannerUrl: bannerUrl.trim() || undefined,
                         ownerEmail: ownerEmail.trim() || userEmail || undefined,
                       });

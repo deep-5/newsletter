@@ -1,6 +1,7 @@
 import React from 'react';
 import { Megaphone, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { BookedAd, RoutePath } from '../types';
+import { getAdDayProgress } from '../utils/adSchedule';
 
 interface FeaturedSpotAdProps {
   onNavigate: (route: RoutePath) => void;
@@ -9,6 +10,7 @@ interface FeaturedSpotAdProps {
 
 export const FeaturedSpotAd: React.FC<FeaturedSpotAdProps> = ({ onNavigate, activeAd }) => {
   if (activeAd) {
+    const progress = getAdDayProgress(activeAd);
     return (
       <li className="row-card is-boosted px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 min-h-[76px]">
         <div className="flex items-center gap-3.5 min-w-0">
@@ -16,10 +18,13 @@ export const FeaturedSpotAd: React.FC<FeaturedSpotAdProps> = ({ onNavigate, acti
             {activeAd.brandName.charAt(0).toUpperCase()}
           </div>
           <div className="min-w-0">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
               <span className="text-[14px] font-semibold text-ink truncate">{activeAd.brandName}</span>
               <span className="rounded bg-[#D2F801] px-1.5 py-0.5 text-[9.5px] font-mono font-bold uppercase tracking-wider text-[#161616]">
                 SPONSORED
+              </span>
+              <span className="rounded-md bg-sunk border border-line px-1.5 py-0.5 text-[10px] font-bold text-ink tabular-nums">
+                {progress.shortLabel}
               </span>
             </div>
             <p className="text-[12px] text-muted mt-0.5 line-clamp-2">{activeAd.headline}</p>
