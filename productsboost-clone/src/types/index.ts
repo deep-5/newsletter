@@ -92,9 +92,11 @@ export interface WinnerArchiveWeek {
   }[];
 }
 
+export type AdSpotType = 'featured' | 'sidebar' | 'floating' | 'subpage';
+
 export interface BookedAd {
   id: string;
-  spot: 'featured' | 'sidebar';
+  spot: AdSpotType;
   brandName: string;
   headline: string;
   url: string;
@@ -120,7 +122,7 @@ export interface PaymentRecord {
   id: string;
   orderNumber: string;
   userEmail: string;
-  plan: 'boost' | 'featured_ad' | 'sidebar_ad';
+  plan: 'boost' | 'featured_ad' | 'sidebar_ad' | 'floating_ad' | 'subpage_ad';
   itemLabel: string;
   amountUsd: number;
   status: 'paid' | 'pending' | 'refunded';
@@ -155,6 +157,8 @@ export interface SiteSettings {
   boostPriceUsd: number;
   featuredAdPriceUsd: number;
   sidebarAdPriceUsd: number;
+  floatingAdPriceUsd: number;
+  subpageAdPriceUsd: number;
   dailyDropSize: number;
   autoApproveSubmissions: boolean;
   maintenanceBanner: string;

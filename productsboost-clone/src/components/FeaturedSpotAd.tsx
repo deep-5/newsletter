@@ -53,7 +53,7 @@ export const FeaturedSpotAd: React.FC<FeaturedSpotAdProps> = ({ onNavigate, acti
             </span>
           </div>
           <p className="text-[12px] text-muted mt-0.5">
-            Featured banner under rank #3 · $29 / 7 days · 1 exclusive slot
+            Featured banner under rank #3 · $10 / 7 days · 1 exclusive slot
           </p>
         </div>
       </div>

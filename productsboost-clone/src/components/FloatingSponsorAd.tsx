@@ -48,8 +48,12 @@ export const FloatingSponsorAd: React.FC<FloatingSponsorAdProps> = ({
     const seen = new Set<string>();
     const slides: FloatingAdSlide[] = [];
 
-    // 1) Owner-booked sponsor ads first (external sponsors before community banner)
+    // 1) Owner-booked sponsor ads first (dedicated 'floating' bookings highest priority, external before WhatsApp)
+    const spotRank = (spot: BookedAd['spot']) =>
+      spot === 'floating' ? 0 : spot === 'featured' ? 1 : 2;
     const sponsorPriority = [...ads].sort((a, b) => {
+      const rankDiff = spotRank(a.spot) - spotRank(b.spot);
+      if (rankDiff !== 0) return rankDiff;
       const aWa = a.url.includes('whatsapp.com') ? 1 : 0;
       const bWa = b.url.includes('whatsapp.com') ? 1 : 0;
       return aWa - bWa;

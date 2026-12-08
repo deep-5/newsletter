@@ -3,6 +3,7 @@ import {
   CheckCircle2,
   Megaphone,
   LayoutGrid,
+  Layers,
   ArrowRight,
   ArrowLeft,
   Calendar,
@@ -10,7 +11,7 @@ import {
   ArrowUpRight,
   Sparkles,
 } from 'lucide-react';
-import { BookedAd, RoutePath } from '../types';
+import { AdSpotType, BookedAd, RoutePath } from '../types';
 import { AiraBoostLogo } from '../components/Icons';
 import { AdPlacementShowcase } from '../components/AdPlacementShowcase';
 
@@ -21,6 +22,8 @@ interface SponsorPageProps {
   userEmail?: string | null;
   featuredPriceUsd?: number;
   sidebarPriceUsd?: number;
+  floatingPriceUsd?: number;
+  subpagePriceUsd?: number;
 }
 
 export const SponsorPage: React.FC<SponsorPageProps> = ({
@@ -28,11 +31,13 @@ export const SponsorPage: React.FC<SponsorPageProps> = ({
   onBookAd,
   openSidebarSlots = 3,
   userEmail = null,
-  featuredPriceUsd = 29,
-  sidebarPriceUsd = 9,
+  featuredPriceUsd = 10,
+  sidebarPriceUsd = 5,
+  floatingPriceUsd = 10,
+  subpagePriceUsd = 5,
 }) => {
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
-  const [spot, setSpot] = useState<'featured' | 'sidebar'>('sidebar');
+  const [spot, setSpot] = useState<AdSpotType>('sidebar');
   const [selectedWindow, setSelectedWindow] = useState('Starting Today · 7 Days');
   const [brandName, setBrandName] = useState('');
   const [targetUrl, setTargetUrl] = useState('');
@@ -42,14 +47,62 @@ export const SponsorPage: React.FC<SponsorPageProps> = ({
   const [ctaText, setCtaText] = useState('Try now');
   const [submitted, setSubmitted] = useState(false);
 
-  const price = spot === 'featured' ? `$${featuredPriceUsd}` : `$${sidebarPriceUsd}`;
+  const spotMeta: Record<
+    AdSpotType,
+    { label: string; priceUsd: number; durationLabel: string; previewTag: string }
+  > = {
+    sidebar: {
+      label: 'Right Sidebar Card',
+      priceUsd: sidebarPriceUsd,
+      durationLabel: '7 days',
+      previewTag: 'Sidebar Card · $5',
+    },
+    featured: {
+      label: 'Feed Spotlight Banner',
+      priceUsd: featuredPriceUsd,
+      durationLabel: '7 days',
+      previewTag: 'Feed Spot · $10',
+    },
+    floating: {
+      label: 'Floating 15s Corner Ad',
+      priceUsd: floatingPriceUsd,
+      durationLabel: '30 days (1 Month)',
+      previewTag: '15s Corner Ad · $10/mo',
+    },
+    subpage: {
+      label: 'Sub-Pages Inline Banner',
+      priceUsd: subpagePriceUsd,
+      durationLabel: '7 days',
+      previewTag: 'Sub-Pages · $5',
+    },
+  };
 
-  const windows = [
-    'Starting Today · 7 Days',
-    'Starting Tomorrow · 7 Days',
-    'Next Monday · 7 Days',
-    'Custom 7-Day Window',
-  ];
+  const activeSpotMeta = spotMeta[spot];
+  const price = `$${activeSpotMeta.priceUsd}`;
+
+  const windows =
+    spot === 'floating'
+      ? [
+          'Starting Today · 30 Days (1 Month)',
+          'Starting Tomorrow · 30 Days (1 Month)',
+          '1st of Next Month · 30 Days (1 Month)',
+          'Custom 30-Day Window',
+        ]
+      : [
+          'Starting Today · 7 Days',
+          'Starting Tomorrow · 7 Days',
+          'Next Monday · 7 Days',
+          'Custom 7-Day Window',
+        ];
+
+  const handleChooseSpot = (nextSpot: AdSpotType) => {
+    setSpot(nextSpot);
+    setSelectedWindow(
+      nextSpot === 'floating'
+        ? 'Starting Today · 30 Days (1 Month)'
+        : 'Starting Today · 7 Days'
+    );
+  };
 
   const previewBrand = brandName.trim() || 'Your AI Brand';
   const previewHeadline =
@@ -76,7 +129,7 @@ export const SponsorPage: React.FC<SponsorPageProps> = ({
             Put your AI tool in front of daily visitors
           </h1>
           <p className="text-[13px] text-white/75 max-w-xl leading-relaxed">
-            Book a dedicated 7-day sponsorship across our daily directory &amp; every tool page. One-time booking with live preview — zero subscriptions.
+            Book transparent fixed-duration sponsorships across our directory &amp; tool pages — 7-day Feed &amp; Sidebar placements or 30-day (1 Month) 15s corner rotation.
           </p>
         </div>
       </section>
@@ -126,7 +179,7 @@ export const SponsorPage: React.FC<SponsorPageProps> = ({
           </div>
           <h2 className="text-[19px] font-bold text-ink">Ad spot reserved &amp; live preview added!</h2>
           <p className="text-[13px] text-muted max-w-md mx-auto">
-            Your <strong className="text-ink">{spot === 'featured' ? 'Feed Spotlight Banner' : 'Right Sidebar Card'}</strong> ({selectedWindow} &middot; {price}) is now active in the sidebar/feed preview.
+            Your <strong className="text-ink">{activeSpotMeta.label}</strong> ({selectedWindow} &middot; {price}) is now active in the live directory preview.
           </p>
           <div className="pt-2 flex items-center justify-center gap-3">
             <button
@@ -150,14 +203,14 @@ export const SponsorPage: React.FC<SponsorPageProps> = ({
         </div>
       ) : (
         <>
-          {/* STEP 1: Choose Placement */}
+          {/* STEP 1: Choose Placement (All 4 Placements) */}
           {step === 1 && (
-            <div className="space-y-3">
+            <div className="space-y-4">
               <div className="text-[13px] font-semibold text-ink">Choose your ad placement</div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {/* Right Sidebar Card ($9) */}
+                {/* 1. Right Sidebar Card ($5 / 7 days) */}
                 <div
-                  onClick={() => setSpot('sidebar')}
+                  onClick={() => handleChooseSpot('sidebar')}
                   className={`rounded-2xl p-5 cursor-pointer transition-all flex flex-col justify-between space-y-5 ${
                     spot === 'sidebar'
                       ? 'border-2 border-[#0367FC] bg-[#ebf3ff]/55 dark:bg-[#0c1e3a]/70 shadow-sm'
@@ -183,8 +236,10 @@ export const SponsorPage: React.FC<SponsorPageProps> = ({
                     </div>
 
                     <div className="mt-4 flex items-baseline gap-1.5">
-                      <span className="text-[32px] font-extrabold text-ink leading-none">$9</span>
-                      <span className="text-[12px] text-muted">/ 7 days</span>
+                      <span className="text-[32px] font-extrabold text-ink leading-none">
+                        ${sidebarPriceUsd}
+                      </span>
+                      <span className="text-[12px] text-muted">/ 7 days (1 Week)</span>
                     </div>
 
                     <ul className="mt-4 space-y-2 text-[12px] text-ink-soft">
@@ -205,19 +260,19 @@ export const SponsorPage: React.FC<SponsorPageProps> = ({
                   <button
                     type="button"
                     onClick={() => {
-                      setSpot('sidebar');
+                      handleChooseSpot('sidebar');
                       setStep(2);
                     }}
                     className="w-full h-10 rounded-xl bg-[#0367FC] hover:bg-[#0255d4] text-white text-[12.5px] font-semibold flex items-center justify-center gap-1.5 transition-colors"
                   >
-                    <span>Book Sidebar &middot; $9</span>
+                    <span>Book Sidebar &middot; ${sidebarPriceUsd} (7 Days)</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
 
-                {/* Feed Spotlight Banner ($29) */}
+                {/* 2. Feed Spotlight Banner ($10 / 7 days) */}
                 <div
-                  onClick={() => setSpot('featured')}
+                  onClick={() => handleChooseSpot('featured')}
                   className={`rounded-2xl p-5 cursor-pointer transition-all flex flex-col justify-between space-y-5 ${
                     spot === 'featured'
                       ? 'border-2 border-[#0367FC] bg-[#ebf3ff]/55 dark:bg-[#0c1e3a]/70 shadow-sm'
@@ -243,8 +298,10 @@ export const SponsorPage: React.FC<SponsorPageProps> = ({
                     </div>
 
                     <div className="mt-4 flex items-baseline gap-1.5">
-                      <span className="text-[32px] font-extrabold text-ink leading-none">$29</span>
-                      <span className="text-[12px] text-muted">/ 7 days</span>
+                      <span className="text-[32px] font-extrabold text-ink leading-none">
+                        ${featuredPriceUsd}
+                      </span>
+                      <span className="text-[12px] text-muted">/ 7 days (1 Week)</span>
                     </div>
 
                     <ul className="mt-4 space-y-2 text-[12px] text-ink-soft">
@@ -265,12 +322,136 @@ export const SponsorPage: React.FC<SponsorPageProps> = ({
                   <button
                     type="button"
                     onClick={() => {
-                      setSpot('featured');
+                      handleChooseSpot('featured');
                       setStep(2);
                     }}
                     className="w-full h-10 rounded-xl bg-[#161616] dark:bg-white text-white dark:text-[#161616] text-[12.5px] font-semibold hover:opacity-90 flex items-center justify-center gap-1.5 transition-opacity"
                   >
-                    <span>Book Spotlight &middot; $29</span>
+                    <span>Book Spotlight &middot; ${featuredPriceUsd} (7 Days)</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+
+                {/* 3. Floating 15s Corner Ad ($10 / 1 Month) */}
+                <div
+                  onClick={() => handleChooseSpot('floating')}
+                  className={`rounded-2xl p-5 cursor-pointer transition-all flex flex-col justify-between space-y-5 ${
+                    spot === 'floating'
+                      ? 'border-2 border-[#0367FC] bg-[#ebf3ff]/55 dark:bg-[#0c1e3a]/70 shadow-sm'
+                      : 'border border-line bg-surface hover:border-line-strong'
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="text-[15px] font-bold text-ink">Floating 15s Corner Ad</span>
+                          <span className="rounded-full bg-[#D2F801] px-2 py-0.5 text-[10px] font-bold text-[#161616]">
+                            1 Month · 15s Loop
+                          </span>
+                        </div>
+                        <p className="text-[12px] text-muted mt-1">
+                          Sticky bottom-right widget rotating every 15 seconds across pages.
+                        </p>
+                      </div>
+                      <div className="w-9 h-9 rounded-xl bg-[#0367FC] text-white flex items-center justify-center shrink-0">
+                        <Sparkles className="w-4 h-4" />
+                      </div>
+                    </div>
+
+                    <div className="mt-4 flex items-baseline gap-1.5">
+                      <span className="text-[32px] font-extrabold text-ink leading-none">
+                        ${floatingPriceUsd}
+                      </span>
+                      <span className="text-[12px] text-muted">/ 30 days (1 Month)</span>
+                    </div>
+
+                    <ul className="mt-4 space-y-2 text-[12px] text-ink-soft">
+                      {[
+                        'Runs for a full 30 days (1 Month) non-stop',
+                        'Rotates every 15s in the bottom-right corner',
+                        'Visible on Home, Alternatives, Categories & Stacks',
+                        'Official favicon, headline & direct outbound link',
+                      ].map((line) => (
+                        <li key={line} className="flex items-center gap-2">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#0367FC] dark:text-[#66a3ff] shrink-0" />
+                          <span>{line}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      handleChooseSpot('floating');
+                      setStep(2);
+                    }}
+                    className="w-full h-10 rounded-xl bg-[#0367FC] hover:bg-[#0255d4] text-white text-[12.5px] font-semibold flex items-center justify-center gap-1.5 transition-colors"
+                  >
+                    <span>Book 15s Corner Ad &middot; ${floatingPriceUsd} (1 Month)</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+
+                {/* 4. Sub-Pages Inline Banner ($5 / 7 days) */}
+                <div
+                  onClick={() => handleChooseSpot('subpage')}
+                  className={`rounded-2xl p-5 cursor-pointer transition-all flex flex-col justify-between space-y-5 ${
+                    spot === 'subpage'
+                      ? 'border-2 border-[#0367FC] bg-[#ebf3ff]/55 dark:bg-[#0c1e3a]/70 shadow-sm'
+                      : 'border border-line bg-surface hover:border-line-strong'
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="text-[15px] font-bold text-ink">Sub-Pages Inline Banner</span>
+                          <span className="rounded-full bg-sunk border border-line px-2 py-0.5 text-[10px] font-semibold text-ink">
+                            4 Sub-Pages
+                          </span>
+                        </div>
+                        <p className="text-[12px] text-muted mt-1">
+                          Inline banner on Alternatives, Categories, AI Stacks &amp; Tool pages.
+                        </p>
+                      </div>
+                      <div className="w-9 h-9 rounded-xl bg-[#ebf3ff] dark:bg-[#0c1e3a] text-[#0367FC] dark:text-[#66a3ff] flex items-center justify-center shrink-0">
+                        <Layers className="w-4 h-4" />
+                      </div>
+                    </div>
+
+                    <div className="mt-4 flex items-baseline gap-1.5">
+                      <span className="text-[32px] font-extrabold text-ink leading-none">
+                        ${subpagePriceUsd}
+                      </span>
+                      <span className="text-[12px] text-muted">/ 7 days (1 Week)</span>
+                    </div>
+
+                    <ul className="mt-4 space-y-2 text-[12px] text-ink-soft">
+                      {[
+                        'Shown on /alternatives, /categories, /stacks & /p/:slug',
+                        'High-intent developer & buyer traffic',
+                        'Clean horizontal card with brand badge & CTA',
+                        'Budget-friendly $5 one-time 7-day run',
+                      ].map((line) => (
+                        <li key={line} className="flex items-center gap-2">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#0367FC] dark:text-[#66a3ff] shrink-0" />
+                          <span>{line}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      handleChooseSpot('subpage');
+                      setStep(2);
+                    }}
+                    className="w-full h-10 rounded-xl border border-line bg-surface hover:border-[#0367FC] text-ink text-[12.5px] font-semibold flex items-center justify-center gap-1.5 transition-colors"
+                  >
+                    <span>Book Sub-Pages &middot; ${subpagePriceUsd} (7 Days)</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
@@ -279,7 +460,7 @@ export const SponsorPage: React.FC<SponsorPageProps> = ({
               {/* Interactive Placement Map Preview so advertisers immediately see where ads run */}
               <AdPlacementShowcase
                 selectedSpot={spot}
-                onSelectSpot={setSpot}
+                onSelectSpot={handleChooseSpot}
                 brandName={brandName}
                 headline={headline}
                 ctaText={ctaText}
@@ -292,7 +473,9 @@ export const SponsorPage: React.FC<SponsorPageProps> = ({
           {/* STEP 2: Pick Run Window */}
           {step === 2 && (
             <div className="rounded-2xl border border-line bg-surface p-5 space-y-4">
-              <div className="text-[14px] font-bold text-ink">Select 7-day start window</div>
+              <div className="text-[14px] font-bold text-ink">
+                Select {spot === 'floating' ? '30-day (1 Month)' : '7-day'} start window
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {windows.map((wk) => {
                   const selected = selectedWindow === wk;
@@ -465,7 +648,7 @@ export const SponsorPage: React.FC<SponsorPageProps> = ({
                     }}
                     className="rounded-xl bg-[#0367FC] hover:bg-[#0255d4] text-white px-5 py-2.5 text-[13px] font-semibold inline-flex items-center gap-1.5 transition-colors"
                   >
-                    Reserve {spot === 'featured' ? 'Spotlight' : 'Sidebar'} &middot; {price}
+                    Reserve {activeSpotMeta.label} &middot; {price}
                   </button>
                 </div>
               </div>
@@ -475,7 +658,7 @@ export const SponsorPage: React.FC<SponsorPageProps> = ({
                 <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-muted">
                   <span>Live Preview</span>
                   <span className="rounded-full bg-[#D2F801] px-2 py-0.5 text-[9.5px] font-bold text-[#161616]">
-                    {spot === 'featured' ? 'Feed Spot' : 'Sidebar Card'}
+                    {activeSpotMeta.previewTag}
                   </span>
                 </div>
 
@@ -516,7 +699,7 @@ export const SponsorPage: React.FC<SponsorPageProps> = ({
                       <div>
                         <div className="text-[13px] font-bold leading-snug">{previewBrand}</div>
                         <div className="text-[10.5px] text-white/80 mt-0.5">
-                          {spot === 'featured' ? 'Feed Spotlight · $29' : 'Sidebar card · $9'}
+                          {activeSpotMeta.label} &middot; {price} / {activeSpotMeta.durationLabel}
                         </div>
                       </div>
                     </div>
@@ -534,7 +717,7 @@ export const SponsorPage: React.FC<SponsorPageProps> = ({
 
               <AdPlacementShowcase
                 selectedSpot={spot}
-                onSelectSpot={setSpot}
+                onSelectSpot={handleChooseSpot}
                 brandName={brandName}
                 headline={headline}
                 ctaText={ctaText}

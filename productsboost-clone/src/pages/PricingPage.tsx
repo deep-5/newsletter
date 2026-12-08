@@ -16,6 +16,10 @@ import { AdPlacementShowcase } from '../components/AdPlacementShowcase';
 
 interface PricingPageProps {
   onNavigate: (route: RoutePath) => void;
+  featuredPriceUsd?: number;
+  sidebarPriceUsd?: number;
+  floatingPriceUsd?: number;
+  subpagePriceUsd?: number;
 }
 
 const COMPARISON_ROWS = [
@@ -37,16 +41,22 @@ const PRICING_FAQS = [
     a: 'No. Every product is still ranked purely by community upvotes. Boost highlights your card in Vibrant Blue, grants the verified badge, and positions your launch above standard free entries.',
   },
   {
-    q: 'How do the 7-day ad placements work?',
-    a: 'You can book either the Feed Spotlight Banner ($29 / 7 days) shown under rank #3 or one of 4 Right Sidebar Cards ($9 / 7 days) visible on every page across the directory.',
+    q: 'How do the ad placements and durations work?',
+    a: 'Feed Spotlight Banner ($10 / 7 days) sits under rank #3, Right Sidebar Cards ($5 / 7 days) appear beside every page, Sub-Pages Banners ($5 / 7 days) run inside /alternatives, /categories & /stacks, and the Floating 15s Corner Ad runs for a full 30 days (1 Month) at $10.',
   },
   {
     q: 'Are there any recurring subscriptions?',
-    a: 'Never. Both Boost listings ($4.99) and 7-day sponsorships ($9 / $29) are simple one-time payments with zero auto-renewals.',
+    a: 'Never. Both Boost listings ($4.99) and sponsorships ($5 / 7 days or $10) are simple one-time payments with zero auto-renewals.',
   },
 ];
 
-export const PricingPage: React.FC<PricingPageProps> = ({ onNavigate }) => {
+export const PricingPage: React.FC<PricingPageProps> = ({
+  onNavigate,
+  featuredPriceUsd = 10,
+  sidebarPriceUsd = 5,
+  floatingPriceUsd = 10,
+  subpagePriceUsd = 5,
+}) => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
@@ -206,7 +216,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onNavigate }) => {
               <span>Ad Placements</span>
             </div>
             <p className="text-[12.5px] text-muted mt-0.5">
-              High-visibility 7-day sponsorships across our daily directory.
+              Fixed-price sponsorships across our daily directory — 7-day banners ($5–$10) and 30-day 15s floating corner loop ($10).
             </p>
           </div>
           <button
@@ -233,8 +243,10 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onNavigate }) => {
                 </span>
               </div>
               <div className="mt-4 flex items-baseline gap-1.5">
-                <span className="text-[28px] font-extrabold text-ink leading-none">$29</span>
-                <span className="text-[12px] text-muted">/ 7 days</span>
+                <span className="text-[28px] font-extrabold text-ink leading-none">
+                  ${featuredPriceUsd}
+                </span>
+                <span className="text-[12px] text-muted">/ 7 days (1 Week)</span>
               </div>
               <p className="text-[12px] text-muted mt-2">
                 Full-width sponsored banner positioned right below the top 3 daily tools.
@@ -245,7 +257,40 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onNavigate }) => {
               onClick={() => onNavigate('/sponsor')}
               className="w-full h-9 rounded-xl bg-[#161616] dark:bg-white text-white dark:text-[#161616] text-[12.5px] font-semibold hover:opacity-90 flex items-center justify-center gap-1 transition-opacity"
             >
-              <span>Reserve Spotlight &middot; $29</span>
+              <span>Reserve Spotlight &middot; ${featuredPriceUsd}</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          <div className="rounded-2xl border border-line bg-surface p-5 flex flex-col justify-between space-y-4">
+            <div>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <span className="w-6 h-6 rounded-lg bg-[#0367FC] text-white text-[11px] font-bold flex items-center justify-center">
+                    15s
+                  </span>
+                  <span className="text-[15px] font-bold text-ink">Floating 15s Corner Ad</span>
+                </div>
+                <span className="rounded-full bg-[#D2F801] px-2 py-0.5 text-[10px] font-bold text-[#161616]">
+                  30 Days (1 Month)
+                </span>
+              </div>
+              <div className="mt-4 flex items-baseline gap-1.5">
+                <span className="text-[28px] font-extrabold text-ink leading-none">
+                  ${floatingPriceUsd}
+                </span>
+                <span className="text-[12px] text-muted">/ 30 days (1 Month)</span>
+              </div>
+              <p className="text-[12px] text-muted mt-2">
+                Sticky bottom-right corner ad rotating every 15s across directory pages for a full month.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('/sponsor')}
+              className="w-full h-9 rounded-xl bg-[#0367FC] hover:bg-[#0255d4] text-white text-[12.5px] font-semibold flex items-center justify-center gap-1 transition-colors"
+            >
+              <span>Book 15s Corner Ad &middot; ${floatingPriceUsd}</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </button>
           </div>
@@ -264,8 +309,10 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onNavigate }) => {
                 </span>
               </div>
               <div className="mt-4 flex items-baseline gap-1.5">
-                <span className="text-[28px] font-extrabold text-ink leading-none">$9</span>
-                <span className="text-[12px] text-muted">/ 7 days</span>
+                <span className="text-[28px] font-extrabold text-ink leading-none">
+                  ${sidebarPriceUsd}
+                </span>
+                <span className="text-[12px] text-muted">/ 7 days (1 Week)</span>
               </div>
               <p className="text-[12px] text-muted mt-2">
                 Dedicated visual card displayed beside every feed &amp; tool detail page.
@@ -276,7 +323,40 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onNavigate }) => {
               onClick={() => onNavigate('/sponsor')}
               className="w-full h-9 rounded-xl bg-[#0367FC] hover:bg-[#0255d4] text-white text-[12.5px] font-semibold flex items-center justify-center gap-1 transition-colors"
             >
-              <span>Book this spot &middot; $9</span>
+              <span>Book this spot &middot; ${sidebarPriceUsd}</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          <div className="rounded-2xl border border-line bg-surface p-5 flex flex-col justify-between space-y-4">
+            <div>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <span className="w-6 h-6 rounded-lg bg-sunk border border-line text-ink text-[11px] font-bold flex items-center justify-center">
+                    +
+                  </span>
+                  <span className="text-[15px] font-bold text-ink">Sub-Pages Inline Banner</span>
+                </div>
+                <span className="rounded-full bg-sunk border border-line px-2 py-0.5 text-[10px] font-medium text-muted">
+                  7 Days
+                </span>
+              </div>
+              <div className="mt-4 flex items-baseline gap-1.5">
+                <span className="text-[28px] font-extrabold text-ink leading-none">
+                  ${subpagePriceUsd}
+                </span>
+                <span className="text-[12px] text-muted">/ 7 days (1 Week)</span>
+              </div>
+              <p className="text-[12px] text-muted mt-2">
+                Inline sponsored banner inside /alternatives, /categories, /stacks &amp; tool detail pages.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('/sponsor')}
+              className="w-full h-9 rounded-xl border border-line bg-surface hover:border-[#0367FC] text-ink text-[12.5px] font-semibold flex items-center justify-center gap-1 transition-colors"
+            >
+              <span>Book Sub-Pages &middot; ${subpagePriceUsd}</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </button>
           </div>

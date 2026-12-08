@@ -37,6 +37,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import {
+  AdSpotType,
   AuditLogEntry,
   BookedAd,
   LaunchProduct,
@@ -145,8 +146,8 @@ CREATE TABLE IF NOT EXISTS public.audit_logs (
 CREATE TABLE IF NOT EXISTS public.site_settings (
   id INTEGER PRIMARY KEY DEFAULT 1,
   boost_price_usd NUMERIC(10, 2) NOT NULL DEFAULT 4.99,
-  featured_ad_price_usd NUMERIC(10, 2) NOT NULL DEFAULT 29.00,
-  sidebar_ad_price_usd NUMERIC(10, 2) NOT NULL DEFAULT 9.00,
+  featured_ad_price_usd NUMERIC(10, 2) NOT NULL DEFAULT 10.00,
+  sidebar_ad_price_usd NUMERIC(10, 2) NOT NULL DEFAULT 5.00,
   daily_drop_size INTEGER NOT NULL DEFAULT 30,
   auto_approve_submissions BOOLEAN NOT NULL DEFAULT false,
   maintenance_banner TEXT NOT NULL DEFAULT ''
@@ -317,7 +318,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   const [payAmount, setPayAmount] = useState('4.99');
 
   // Ads Manager State
-  const [adSpot, setAdSpot] = useState<'sidebar' | 'featured'>('sidebar');
+  const [adSpot, setAdSpot] = useState<AdSpotType>('sidebar');
   const [adBrand, setAdBrand] = useState('');
   const [adHeadline, setAdHeadline] = useState('');
   const [adUrl, setAdUrl] = useState('');
@@ -622,16 +623,20 @@ export const AdminPage: React.FC<AdminPageProps> = ({
       headline: adHeadline.trim() || 'Explore our AI product on AIRABoost.',
       url: adUrl.trim() || 'https://airaboost.vercel.app',
       ctaText: adCta.trim() || 'Try now',
-      weekLabel: '7-Day Active Slot',
+      weekLabel: adSpot === 'floating' ? '30 Days (1 Month)' : '7-Day Active Slot',
       ownerEmail: OWNER_ADMIN_EMAIL,
     };
     onAddAd(ad);
     setAdBrand('');
     setAdHeadline('');
     setAdUrl('');
-    flashNotice(
-      `Published "${ad.brandName}" (${adSpot === 'featured' ? 'Feed Spotlight' : 'Right Sidebar'})!`
-    );
+    const spotLabels: Record<AdSpotType, string> = {
+      sidebar: 'Right Sidebar',
+      featured: 'Feed Spotlight',
+      floating: 'Floating 15s Corner Ad',
+      subpage: 'Sub-Pages Banner',
+    };
+    flashNotice(`Published "${ad.brandName}" (${spotLabels[adSpot]})!`);
   };
 
   const handleCreateManualPayment = (e: React.FormEvent) => {
@@ -2144,11 +2149,13 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                   <label className="block text-[11.5px] font-medium text-muted mb-1">Placement</label>
                   <select
                     value={adSpot}
-                    onChange={(e) => setAdSpot(e.target.value as 'sidebar' | 'featured')}
+                    onChange={(e) => setAdSpot(e.target.value as AdSpotType)}
                     className="w-full h-10 rounded-xl border border-line bg-surface px-3 text-[13px] text-ink"
                   >
-                    <option value="sidebar">Right Sidebar Card (${siteSettings.sidebarAdPriceUsd})</option>
-                    <option value="featured">Feed Spotlight Banner (${siteSettings.featuredAdPriceUsd})</option>
+                    <option value="sidebar">Right Sidebar Card (${siteSettings.sidebarAdPriceUsd} / 7 days)</option>
+                    <option value="featured">Feed Spotlight Banner (${siteSettings.featuredAdPriceUsd} / 7 days)</option>
+                    <option value="floating">Floating 15s Corner Ad (${siteSettings.floatingAdPriceUsd} / 1 Month)</option>
+                    <option value="subpage">Sub-Pages Inline Banner (${siteSettings.subpageAdPriceUsd} / 7 days)</option>
                   </select>
                 </div>
                 <input
@@ -2532,7 +2539,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                   </div>
                   <div>
                     <label className="block text-[11.5px] font-medium text-muted mb-1">
-                      Featured Spotlight Ad (USD)
+                      Featured Spotlight Ad ($/7 days)
                     </label>
                     <input
                       type="number"
@@ -2546,7 +2553,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                   </div>
                   <div>
                     <label className="block text-[11.5px] font-medium text-muted mb-1">
-                      Right Sidebar Ad (USD)
+                      Right Sidebar Ad ($/7 days)
                     </label>
                     <input
                       type="number"
@@ -2554,6 +2561,34 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                       value={siteSettings.sidebarAdPriceUsd}
                       onChange={(e) =>
                         onUpdateSiteSettings({ sidebarAdPriceUsd: parseFloat(e.target.value) || 0 })
+                      }
+                      className="w-full h-10 rounded-xl border border-line bg-surface px-3 text-[13px] text-ink"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11.5px] font-medium text-muted mb-1">
+                      Floating 15s Ad ($/1 Month)
+                    </label>
+                    <input
+                      type="number"
+                      step="1"
+                      value={siteSettings.floatingAdPriceUsd}
+                      onChange={(e) =>
+                        onUpdateSiteSettings({ floatingAdPriceUsd: parseFloat(e.target.value) || 0 })
+                      }
+                      className="w-full h-10 rounded-xl border border-line bg-surface px-3 text-[13px] text-ink"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11.5px] font-medium text-muted mb-1">
+                      Sub-Pages Banner ($/7 days)
+                    </label>
+                    <input
+                      type="number"
+                      step="1"
+                      value={siteSettings.subpageAdPriceUsd}
+                      onChange={(e) =>
+                        onUpdateSiteSettings({ subpageAdPriceUsd: parseFloat(e.target.value) || 0 })
                       }
                       className="w-full h-10 rounded-xl border border-line bg-surface px-3 text-[13px] text-ink"
                     />

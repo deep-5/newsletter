@@ -7,19 +7,19 @@ import {
   Megaphone,
   Sparkles,
 } from 'lucide-react';
+import { AdSpotType } from '../types';
 import { AiraBoostLogo } from './Icons';
 
-export type PlacementPreviewKey = 'sidebar' | 'featured' | 'floating' | 'subpages';
+export type PlacementPreviewKey = AdSpotType;
 
 interface AdPlacementShowcaseProps {
-  selectedSpot?: 'sidebar' | 'featured';
-  onSelectSpot?: (spot: 'sidebar' | 'featured') => void;
+  selectedSpot?: AdSpotType;
+  onSelectSpot?: (spot: AdSpotType) => void;
   brandName?: string;
   headline?: string;
   ctaText?: string;
   targetUrl?: string;
   bannerUrl?: string;
-  compact?: boolean;
 }
 
 const PLACEMENTS: {
@@ -32,28 +32,28 @@ const PLACEMENTS: {
   {
     id: 'sidebar',
     label: 'Right Sidebar Card',
-    priceTag: '$9 / 7 days',
+    priceTag: '$5 / 7 days',
     whereText: 'Right column next to Daily Feed, Categories, Alternatives & every Tool page',
     icon: LayoutGrid,
   },
   {
     id: 'featured',
     label: 'Feed Spotlight (Rank #3)',
-    priceTag: '$29 / 7 days',
+    priceTag: '$10 / 7 days',
     whereText: 'Full-width highlighted row directly below Rank #3 on the Daily Feed',
     icon: Megaphone,
   },
   {
     id: 'floating',
     label: 'Floating 15s Corner Ad',
-    priceTag: 'Auto-Rotated (15s)',
-    whereText: 'Bottom-right sticky card rotating every 15s across all desktop directory pages',
+    priceTag: '$10 / 1 Month',
+    whereText: 'Bottom-right sticky card rotating every 15s for 30 days across all desktop pages',
     icon: Sparkles,
   },
   {
-    id: 'subpages',
+    id: 'subpage',
     label: 'Stacks, Alternatives & Tool Pages',
-    priceTag: 'Included',
+    priceTag: '$5 / 7 days',
     whereText: 'Shown inside /alternatives, /categories, /stacks & /p/:slug tool pages',
     icon: Layers,
   },
@@ -81,7 +81,6 @@ export const AdPlacementShowcase: React.FC<AdPlacementShowcaseProps> = ({
   ctaText = '',
   targetUrl = '',
   bannerUrl = '',
-  compact = false,
 }) => {
   const [internalTab, setInternalTab] = useState<PlacementPreviewKey>(selectedSpot || 'sidebar');
 
@@ -95,9 +94,7 @@ export const AdPlacementShowcase: React.FC<AdPlacementShowcaseProps> = ({
 
   const handleSelectTab = (key: PlacementPreviewKey) => {
     setInternalTab(key);
-    if (key === 'sidebar' || key === 'featured') {
-      onSelectSpot?.(key);
-    }
+    onSelectSpot?.(key);
   };
 
   const previewBrand = brandName.trim() || 'Your AI Brand';
@@ -192,7 +189,7 @@ export const AdPlacementShowcase: React.FC<AdPlacementShowcaseProps> = ({
                 <span className="text-[10px] font-bold text-ink ml-1">AIRABoost</span>
               </div>
               <span className="text-[9.5px] text-muted font-mono">
-                {activeTab === 'subpages' ? '/stacks · /alternatives · /p/tool' : '/ (Daily Feed)'}
+                {activeTab === 'subpage' ? '/stacks · /alternatives · /p/tool' : '/ (Daily Feed)'}
               </span>
             </div>
 
@@ -212,13 +209,13 @@ export const AdPlacementShowcase: React.FC<AdPlacementShowcaseProps> = ({
                 {/* Mini Hero */}
                 <div className="rounded-lg bg-[#161616] px-2.5 py-2 text-white">
                   <div className="text-[9px] font-bold text-[#D2F801]">
-                    {activeTab === 'subpages' ? 'SUB-PAGE HEADER' : 'DAILY FEED HERO'}
+                    {activeTab === 'subpage' ? 'SUB-PAGE HEADER' : 'DAILY FEED HERO'}
                   </div>
                   <div className="h-1.5 w-2/3 rounded bg-white/25 mt-1" />
                 </div>
 
                 {/* Sub-page Banner Highlight */}
-                {activeTab === 'subpages' ? (
+                {activeTab === 'subpage' ? (
                   <div className="rounded-lg border-2 border-[#0367FC] bg-[#ebf3ff] dark:bg-[#0c1e3a] px-2.5 py-2 flex items-center justify-between gap-2 animate-ad-fade">
                     <div className="min-w-0">
                       <div className="flex items-center gap-1">
@@ -263,7 +260,7 @@ export const AdPlacementShowcase: React.FC<AdPlacementShowcaseProps> = ({
                           {previewBrand}
                         </span>
                         <span className="rounded bg-[#D2F801] px-1 text-[7.5px] font-bold text-[#161616]">
-                          SPOTLIGHT · $29
+                          SPOTLIGHT · $10
                         </span>
                       </div>
                       <div className="text-[8.5px] text-muted truncate">{previewHeadline}</div>
@@ -275,7 +272,7 @@ export const AdPlacementShowcase: React.FC<AdPlacementShowcaseProps> = ({
                 ) : (
                   <div className="rounded-md border border-dashed border-line px-2 py-1 flex items-center justify-between text-[8.5px] text-faint">
                     <span>Rank #3 Spotlight Ad Slot</span>
-                    <span>$29</span>
+                    <span>$10</span>
                   </div>
                 )}
 
@@ -309,7 +306,7 @@ export const AdPlacementShowcase: React.FC<AdPlacementShowcaseProps> = ({
                           : 'bg-surface border border-line text-muted'
                       }`}
                     >
-                      $9
+                      $5
                     </span>
                   </div>
                   <div className="rounded bg-gradient-to-br from-[#161616] to-[#0367FC] h-10 p-1.5 flex items-end">
@@ -388,13 +385,13 @@ export const AdPlacementShowcase: React.FC<AdPlacementShowcaseProps> = ({
                   </p>
                   <div className="flex items-center justify-between text-[11px]">
                     <span className="font-semibold text-[#0367FC]">{previewCta}</span>
-                    <span className="text-faint">15s rotation</span>
+                    <span className="text-faint">$10 / 30 days (15s)</span>
                   </div>
                   <div className="absolute inset-x-0 bottom-0 h-[2px] bg-[#0367FC]/75" />
                 </div>
               </div>
             </div>
-          ) : activeTab === 'featured' || activeTab === 'subpages' ? (
+          ) : activeTab === 'featured' || activeTab === 'subpage' ? (
             <div className="flex-1 flex items-center">
               <div className="w-full rounded-xl border border-[#0367FC]/35 bg-[#ebf3ff]/65 dark:bg-[#0c1e3a]/75 p-4 space-y-3 shadow-2xs">
                 <div className="flex items-start gap-3">
@@ -466,7 +463,7 @@ export const AdPlacementShowcase: React.FC<AdPlacementShowcaseProps> = ({
                   <div>
                     <div className="text-[12.5px] font-bold leading-snug">{previewBrand}</div>
                     <div className="text-[10px] text-white/80 mt-0.5">
-                      Sidebar slot &middot; $9 / 7 days
+                      Sidebar slot &middot; $5 / 7 days
                     </div>
                   </div>
                 </div>

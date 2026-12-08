@@ -273,14 +273,16 @@ export default function App() {
   const [siteSettings, setSiteSettings] = useState<SiteSettings>(() => {
     const defaults: SiteSettings = {
       boostPriceUsd: 4.99,
-      featuredAdPriceUsd: 29,
-      sidebarAdPriceUsd: 9,
+      featuredAdPriceUsd: 10,
+      sidebarAdPriceUsd: 5,
+      floatingAdPriceUsd: 10,
+      subpageAdPriceUsd: 5,
       dailyDropSize: 30,
       autoApproveSubmissions: false,
       maintenanceBanner: '',
     };
     try {
-      const raw = localStorage.getItem('pb_site_settings_v1');
+      const raw = localStorage.getItem('pb_site_settings_v2');
       return raw ? { ...defaults, ...(JSON.parse(raw) as Partial<SiteSettings>) } : defaults;
     } catch {
       return defaults;
@@ -329,7 +331,7 @@ export default function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem('pb_site_settings_v1', JSON.stringify(siteSettings));
+      localStorage.setItem('pb_site_settings_v2', JSON.stringify(siteSettings));
     } catch {
       // ignore
     }
@@ -689,14 +691,22 @@ export default function App() {
 
     if (Array.isArray(settingsRows) && settingsRows[0]) {
       const s = settingsRows[0];
-      setSiteSettings({
+      const rawFeatured = Number(s.featured_ad_price_usd ?? 10);
+      const rawSidebar = Number(s.sidebar_ad_price_usd ?? 5);
+      // Migrate legacy initial defaults (29 / 9) cleanly to updated (10 / 5) rates
+      const featuredPrice = rawFeatured === 29 && rawSidebar === 9 ? 10 : rawFeatured;
+      const sidebarPrice = rawFeatured === 29 && rawSidebar === 9 ? 5 : rawSidebar;
+      setSiteSettings((prev) => ({
+        ...prev,
         boostPriceUsd: Number(s.boost_price_usd ?? 4.99),
-        featuredAdPriceUsd: Number(s.featured_ad_price_usd ?? 29),
-        sidebarAdPriceUsd: Number(s.sidebar_ad_price_usd ?? 9),
+        featuredAdPriceUsd: featuredPrice,
+        sidebarAdPriceUsd: sidebarPrice,
+        floatingAdPriceUsd: Number(s.floating_ad_price_usd ?? 10),
+        subpageAdPriceUsd: Number(s.subpage_ad_price_usd ?? 5),
         dailyDropSize: Number(s.daily_drop_size ?? 30),
         autoApproveSubmissions: Boolean(s.auto_approve_submissions),
         maintenanceBanner: String(s.maintenance_banner || ''),
-      });
+      }));
     }
 
     if (Array.isArray(toolRows) && toolRows.length > 0) {
@@ -819,13 +829,24 @@ export default function App() {
 
   const handleBookAd = (ad: BookedAd) => {
     setBookedAds((prev) => [ad, ...prev]);
-    const amount =
-      ad.spot === 'featured' ? siteSettings.featuredAdPriceUsd : siteSettings.sidebarAdPriceUsd;
+    const priceBySpot: Record<BookedAd['spot'], number> = {
+      featured: siteSettings.featuredAdPriceUsd,
+      floating: siteSettings.floatingAdPriceUsd,
+      sidebar: siteSettings.sidebarAdPriceUsd,
+      subpage: siteSettings.subpageAdPriceUsd,
+    };
+    const planBySpot: Record<BookedAd['spot'], PaymentRecord['plan']> = {
+      featured: 'featured_ad',
+      floating: 'floating_ad',
+      sidebar: 'sidebar_ad',
+      subpage: 'subpage_ad',
+    };
+    const amount = priceBySpot[ad.spot];
     const pay: PaymentRecord = {
       id: `pay-${Date.now()}`,
       orderNumber: `AB-${Date.now().toString().slice(-6)}`,
       userEmail: ad.ownerEmail || userEmail || 'sponsor@unknown.com',
-      plan: ad.spot === 'featured' ? 'featured_ad' : 'sidebar_ad',
+      plan: planBySpot[ad.spot],
       itemLabel: `${ad.brandName} (${ad.weekLabel})`,
       amountUsd: amount,
       status: 'pending',
@@ -1195,7 +1216,15 @@ export default function App() {
       case '/search':
         return <SearchPage products={publicProducts} onNavigate={navigate} />;
       case '/pricing':
-        return <PricingPage onNavigate={navigate} />;
+        return (
+          <PricingPage
+            onNavigate={navigate}
+            featuredPriceUsd={siteSettings.featuredAdPriceUsd}
+            sidebarPriceUsd={siteSettings.sidebarAdPriceUsd}
+            floatingPriceUsd={siteSettings.floatingAdPriceUsd}
+            subpagePriceUsd={siteSettings.subpageAdPriceUsd}
+          />
+        );
       case '/sponsor':
         return (
           <SponsorPage
@@ -1208,6 +1237,8 @@ export default function App() {
             userEmail={userEmail}
             featuredPriceUsd={siteSettings.featuredAdPriceUsd}
             sidebarPriceUsd={siteSettings.sidebarAdPriceUsd}
+            floatingPriceUsd={siteSettings.floatingAdPriceUsd}
+            subpagePriceUsd={siteSettings.subpageAdPriceUsd}
           />
         );
       case '/submit':

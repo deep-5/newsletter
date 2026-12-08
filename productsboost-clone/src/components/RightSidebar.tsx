@@ -99,7 +99,7 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
                       Feature your AI product here
                     </div>
                     <div className="text-[10.5px] text-white/80 mt-0.5">
-                      Sidebar slot · $9 / 7 days
+                      Sidebar slot · $5 / 7 days
                     </div>
                   </div>
                 </div>
@@ -196,7 +196,7 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
                 Promote your product here
               </div>
               <div className="text-[10.5px] text-white/80 mt-0.5">
-                7 days · $9 · Open spot
+                7 days · $5 · Open spot
               </div>
             </div>
           </div>
@@ -237,7 +237,7 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
 
         <div className="flex items-center justify-between pt-0.5">
           <div className="text-[11.5px] text-muted">
-            <span className="text-[15px] font-bold text-ink">$9</span> / 7 days
+            <span className="text-[15px] font-bold text-ink">$5</span> / 7 days
           </div>
           <button
             type="button"
