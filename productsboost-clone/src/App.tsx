@@ -1951,7 +1951,7 @@ export default function App() {
   }
 
   return (
-    <div className="app-bg min-h-dvh pb-16 lg:pb-0 overflow-x-clip">
+    <div className="app-bg min-h-dvh pb-44 lg:pb-0 overflow-x-clip">
       {siteSettings.maintenanceBanner.trim() && (
         <div className="bg-[#0367FC] text-white text-center text-[12px] font-medium px-4 py-2">
           {siteSettings.maintenanceBanner}
@@ -2006,7 +2006,7 @@ export default function App() {
 
       {/* Sticky Floating Compare Tray */}
       {compareIds.length > 0 && route !== '/compare' && (
-        <div className="fixed bottom-16 lg:bottom-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-24px)] max-w-xl rounded-2xl border border-[#0367FC]/40 bg-[#161616] text-white px-4 py-2.5 shadow-2xl flex flex-wrap items-center justify-between gap-2.5">
+        <div className="fixed bottom-[82px] lg:bottom-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-24px)] max-w-xl rounded-2xl border border-[#0367FC]/40 bg-[#161616] text-white px-4 py-2.5 shadow-2xl flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex items-center gap-2 min-w-0 flex-1 flex-wrap">
             <span className="inline-flex items-center gap-1 rounded-full bg-[#D2F801] px-2 py-0.5 text-[10px] font-bold text-[#161616] shrink-0">
               <GitCompare className="w-3 h-3" />
@@ -2062,6 +2062,7 @@ export default function App() {
         products={publicProducts}
         currentRoute={route}
         onNavigate={navigate}
+        hideOnMobileOverlay={compareIds.length > 0 && route !== '/compare'}
       />
     </div>
   );

@@ -8,6 +8,7 @@ interface FloatingSponsorAdProps {
   products: LaunchProduct[];
   currentRoute: RoutePath;
   onNavigate: (route: RoutePath) => void;
+  hideOnMobileOverlay?: boolean;
 }
 
 interface FloatingAdSlide {
@@ -41,6 +42,7 @@ export const FloatingSponsorAd: React.FC<FloatingSponsorAdProps> = ({
   products,
   currentRoute,
   onNavigate,
+  hideOnMobileOverlay = false,
 }) => {
   const [dismissed, setDismissed] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -145,11 +147,13 @@ export const FloatingSponsorAd: React.FC<FloatingSponsorAdProps> = ({
   return (
     <aside
       aria-label="Sponsored advertisement"
-      className="fixed bottom-4 right-4 z-40 hidden xl:block w-[274px]"
+      className={`fixed bottom-[88px] inset-x-3 sm:left-auto sm:right-3 sm:w-[310px] lg:bottom-4 lg:right-4 lg:w-[274px] z-40 ${
+        hideOnMobileOverlay ? 'hidden lg:block' : 'block'
+      }`}
     >
       {/* Outer double-ring container matching OpenAlternative's floating card */}
       <div className="relative rounded-2xl border border-line bg-surface/95 backdrop-blur-md p-1 shadow-[0_14px_34px_-10px_rgba(0,0,0,0.16)] dark:shadow-[0_18px_40px_-10px_rgba(0,0,0,0.65)] group transition-all hover:border-[#0367FC]/45">
-        {/* Perched top-right 'Ad' pill + manual next/dismiss controls */}
+        {/* Perched top-right 'Ad' pill + manual next/dismiss controls (always tappable on mobile) */}
         <div className="absolute -top-2.5 right-3 flex items-center gap-1 z-10">
           {playlist.length > 1 && (
             <button
@@ -161,9 +165,9 @@ export const FloatingSponsorAd: React.FC<FloatingSponsorAdProps> = ({
               }}
               aria-label="Next ad"
               title={`Next ad (${safeIndex + 1}/${playlist.length})`}
-              className="opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity inline-flex items-center justify-center w-4 h-4 rounded-md border border-line bg-surface text-muted hover:text-ink shadow-2xs"
+              className="opacity-100 lg:opacity-0 lg:group-hover:opacity-100 focus:opacity-100 transition-opacity inline-flex items-center justify-center w-5 h-5 lg:w-4 lg:h-4 rounded-md border border-line bg-surface text-muted hover:text-ink shadow-2xs"
             >
-              <ChevronRight className="w-2.5 h-2.5" />
+              <ChevronRight className="w-3 h-3 lg:w-2.5 lg:h-2.5" />
             </button>
           )}
           <span className="inline-flex items-center gap-1 rounded-md border border-line bg-surface px-1.5 py-0.5 text-[10px] font-semibold leading-none text-muted shadow-2xs">
@@ -179,9 +183,9 @@ export const FloatingSponsorAd: React.FC<FloatingSponsorAdProps> = ({
             }}
             aria-label="Dismiss ad"
             title="Dismiss ad"
-            className="opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity inline-flex items-center justify-center w-4 h-4 rounded-md border border-line bg-surface text-muted hover:text-ink shadow-2xs"
+            className="opacity-100 lg:opacity-0 lg:group-hover:opacity-100 focus:opacity-100 transition-opacity inline-flex items-center justify-center w-5 h-5 lg:w-4 lg:h-4 rounded-md border border-line bg-surface text-muted hover:text-ink shadow-2xs"
           >
-            <X className="w-2.5 h-2.5" />
+            <X className="w-3 h-3 lg:w-2.5 lg:h-2.5" />
           </button>
         </div>
 
@@ -197,30 +201,30 @@ export const FloatingSponsorAd: React.FC<FloatingSponsorAdProps> = ({
               onNavigate(href as RoutePath);
             }
           }}
-          className="animate-ad-fade relative overflow-hidden block rounded-xl border border-line/80 bg-surface p-3.5 space-y-2.5 hover:bg-sunk/40 transition-colors"
+          className="animate-ad-fade relative overflow-hidden block rounded-xl border border-line/80 bg-surface p-2.5 lg:p-3.5 space-y-1.5 lg:space-y-2.5 hover:bg-sunk/40 transition-colors"
         >
           <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5 min-w-0">
+            <div className="flex items-center gap-2 lg:gap-2.5 min-w-0">
               {faviconUrl && !imgFailed ? (
-                <div className="w-7 h-7 rounded-lg border border-line bg-white dark:bg-[#1e1e24] flex items-center justify-center overflow-hidden shrink-0 shadow-2xs">
+                <div className="w-6 h-6 lg:w-7 lg:h-7 rounded-lg border border-line bg-white dark:bg-[#1e1e24] flex items-center justify-center overflow-hidden shrink-0 shadow-2xs">
                   <img
                     src={faviconUrl}
                     alt=""
                     aria-hidden="true"
                     onError={() => setImgFailed(true)}
-                    className="w-4 h-4 object-contain"
+                    className="w-3.5 h-3.5 lg:w-4 lg:h-4 object-contain"
                   />
                 </div>
               ) : (
-                <div className="w-7 h-7 rounded-lg bg-[#0367FC] text-white flex items-center justify-center shrink-0 shadow-2xs">
+                <div className="w-6 h-6 lg:w-7 lg:h-7 rounded-lg bg-[#0367FC] text-white flex items-center justify-center shrink-0 shadow-2xs">
                   {activeAd.isCommunity ? (
-                    <MessageCircle className="w-3.5 h-3.5" />
+                    <MessageCircle className="w-3 h-3 lg:w-3.5 lg:h-3.5" />
                   ) : (
-                    <Sparkles className="w-3.5 h-3.5" />
+                    <Sparkles className="w-3 h-3 lg:w-3.5 lg:h-3.5" />
                   )}
                 </div>
               )}
-              <span className="text-[14px] font-bold tracking-tight text-ink group-hover:text-[#0367FC] transition-colors truncate">
+              <span className="text-[13px] lg:text-[14px] font-bold tracking-tight text-ink group-hover:text-[#0367FC] transition-colors truncate">
                 {activeAd.brandName}
               </span>
             </div>
@@ -228,11 +232,11 @@ export const FloatingSponsorAd: React.FC<FloatingSponsorAdProps> = ({
             <ArrowUpRight className="w-3.5 h-3.5 text-faint group-hover:text-[#0367FC] shrink-0 transition-colors" />
           </div>
 
-          <p className="text-[12.5px] leading-relaxed text-muted line-clamp-3">
+          <p className="text-[11.5px] lg:text-[12.5px] leading-snug lg:leading-relaxed text-muted line-clamp-1 lg:line-clamp-3">
             {activeAd.headline}
           </p>
 
-          <div className="pt-1 flex items-center justify-between gap-2 text-[11px]">
+          <div className="pt-0.5 lg:pt-1 flex items-center justify-between gap-2 text-[10.5px] lg:text-[11px]">
             <span className="font-semibold text-[#0367FC] dark:text-[#66a3ff] inline-flex items-center gap-1">
               {activeAd.ctaText}
             </span>
