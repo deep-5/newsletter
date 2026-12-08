@@ -1,12 +1,25 @@
-import React, { useMemo, useState } from 'react';
-import { ArrowUpRight, MessageCircle, Sparkles, X } from 'lucide-react';
-import { BookedAd, RoutePath } from '../types';
+import React, { useEffect, useMemo, useState } from 'react';
+import { ArrowUpRight, ChevronRight, MessageCircle, Sparkles, X } from 'lucide-react';
+import { BookedAd, LaunchProduct, RoutePath } from '../types';
 
 interface FloatingSponsorAdProps {
   ads: BookedAd[];
+  products: LaunchProduct[];
   currentRoute: RoutePath;
   onNavigate: (route: RoutePath) => void;
 }
+
+interface FloatingAdSlide {
+  id: string;
+  brandName: string;
+  headline: string;
+  url: string;
+  ctaText: string;
+  isCommunity?: boolean;
+}
+
+const ROTATION_INTERVAL_MS = 15_000;
+const MAX_TOOL_SLIDES = 30;
 
 function extractDomain(rawUrl: string): string {
   try {
@@ -18,30 +31,81 @@ function extractDomain(rawUrl: string): string {
 }
 
 /**
- * OpenAlternative-inspired floating bottom-right Ad card styled with AIRABoost tokens.
- * Displays active booked sponsor ads without introducing mock/fake ad entries.
+ * OpenAlternative-inspired floating bottom-right Ad card that rotates
+ * every 15 seconds across active sponsor ads and verified directory tools.
  */
 export const FloatingSponsorAd: React.FC<FloatingSponsorAdProps> = ({
   ads,
+  products,
   currentRoute,
   onNavigate,
 }) => {
   const [dismissed, setDismissed] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [imgFailed, setImgFailed] = useState(false);
 
-  const activeAd = useMemo(() => {
-    const uniqueByBrand = new Map<string, BookedAd>();
-    for (const ad of ads) {
+  const playlist = useMemo<FloatingAdSlide[]>(() => {
+    const seen = new Set<string>();
+    const slides: FloatingAdSlide[] = [];
+
+    // 1) Owner-booked sponsor ads first (external sponsors before community banner)
+    const sponsorPriority = [...ads].sort((a, b) => {
+      const aWa = a.url.includes('whatsapp.com') ? 1 : 0;
+      const bWa = b.url.includes('whatsapp.com') ? 1 : 0;
+      return aWa - bWa;
+    });
+
+    for (const ad of sponsorPriority) {
       if (!ad.brandName || !ad.url || ad.id === 'default-airaboost-spotlight') continue;
       const key = ad.brandName.trim().toLowerCase();
-      if (!uniqueByBrand.has(key)) uniqueByBrand.set(key, ad);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      slides.push({
+        id: `ad-${ad.id}`,
+        brandName: ad.brandName,
+        headline: ad.headline,
+        url: ad.url,
+        ctaText: ad.ctaText || 'Visit site',
+        isCommunity: ad.url.includes('whatsapp.com'),
+      });
     }
-    const list = Array.from(uniqueByBrand.values());
-    if (list.length === 0) return null;
-    // Prefer external product/tool sponsor first if available alongside community ad
-    const preferred = list.find((a) => !a.url.includes('whatsapp.com'));
-    return preferred || list[0];
-  }, [ads]);
+
+    // 2) Verified real tools from the live directory so rotation spans 30+ unique products
+    let addedTools = 0;
+    for (const tool of products) {
+      if (addedTools >= MAX_TOOL_SLIDES) break;
+      if (!tool.name || !tool.url || !tool.url.startsWith('http')) continue;
+      if (!tool.tagline || tool.tagline.length > 130) continue;
+      const key = tool.name.trim().toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      slides.push({
+        id: `tool-${tool.id}`,
+        brandName: tool.name,
+        headline: tool.tagline,
+        url: tool.url,
+        ctaText: 'Visit website',
+      });
+      addedTools++;
+    }
+
+    return slides;
+  }, [ads, products]);
+
+  const safeIndex = playlist.length > 0 ? activeIndex % playlist.length : 0;
+  const activeAd = playlist[safeIndex] || null;
+
+  useEffect(() => {
+    if (dismissed || playlist.length <= 1) return;
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % playlist.length);
+    }, ROTATION_INTERVAL_MS);
+    return () => window.clearInterval(timer);
+  }, [dismissed, playlist.length]);
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [activeAd?.id]);
 
   // Keep Admin Console, auth, and sponsor checkout focused without floating overlay
   if (
@@ -63,7 +127,6 @@ export const FloatingSponsorAd: React.FC<FloatingSponsorAdProps> = ({
   const faviconUrl = domain
     ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=64`
     : '';
-  const isCommunity = activeAd.url.includes('whatsapp.com');
 
   return (
     <aside
@@ -72,8 +135,23 @@ export const FloatingSponsorAd: React.FC<FloatingSponsorAdProps> = ({
     >
       {/* Outer double-ring container matching OpenAlternative's floating card */}
       <div className="relative rounded-2xl border border-line bg-surface/95 backdrop-blur-md p-1 shadow-[0_14px_34px_-10px_rgba(0,0,0,0.16)] dark:shadow-[0_18px_40px_-10px_rgba(0,0,0,0.65)] group transition-all hover:border-[#0367FC]/45">
-        {/* Perched top-right 'Ad' badge straddling outer border */}
+        {/* Perched top-right 'Ad' pill + manual next/dismiss controls */}
         <div className="absolute -top-2.5 right-3 flex items-center gap-1 z-10">
+          {playlist.length > 1 && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                setActiveIndex((prev) => (prev + 1) % playlist.length);
+              }}
+              aria-label="Next ad"
+              title={`Next ad (${safeIndex + 1}/${playlist.length})`}
+              className="opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity inline-flex items-center justify-center w-4 h-4 rounded-md border border-line bg-surface text-muted hover:text-ink shadow-2xs"
+            >
+              <ChevronRight className="w-2.5 h-2.5" />
+            </button>
+          )}
           <span className="inline-flex items-center gap-1 rounded-md border border-line bg-surface px-1.5 py-0.5 text-[10px] font-semibold leading-none text-muted shadow-2xs">
             <span className="w-1.5 h-1.5 rounded-full bg-[#D2F801] ring-1 ring-[#161616]/20" />
             Ad
@@ -93,8 +171,9 @@ export const FloatingSponsorAd: React.FC<FloatingSponsorAdProps> = ({
           </button>
         </div>
 
-        {/* Inner surface card */}
+        {/* Inner surface card with smooth fade + 15s countdown bar */}
         <a
+          key={activeAd.id}
           href={href}
           target={isInternal ? undefined : '_blank'}
           rel={isInternal ? undefined : 'noopener noreferrer'}
@@ -104,7 +183,7 @@ export const FloatingSponsorAd: React.FC<FloatingSponsorAdProps> = ({
               onNavigate(href as RoutePath);
             }
           }}
-          className="block rounded-xl border border-line/80 bg-surface p-3.5 space-y-2.5 hover:bg-sunk/40 transition-colors"
+          className="animate-ad-fade relative overflow-hidden block rounded-xl border border-line/80 bg-surface p-3.5 space-y-2.5 hover:bg-sunk/40 transition-colors"
         >
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
@@ -120,7 +199,7 @@ export const FloatingSponsorAd: React.FC<FloatingSponsorAdProps> = ({
                 </div>
               ) : (
                 <div className="w-7 h-7 rounded-lg bg-[#0367FC] text-white flex items-center justify-center shrink-0 shadow-2xs">
-                  {isCommunity ? (
+                  {activeAd.isCommunity ? (
                     <MessageCircle className="w-3.5 h-3.5" />
                   ) : (
                     <Sparkles className="w-3.5 h-3.5" />
@@ -141,7 +220,7 @@ export const FloatingSponsorAd: React.FC<FloatingSponsorAdProps> = ({
 
           <div className="pt-1 flex items-center justify-between text-[11px]">
             <span className="font-semibold text-[#0367FC] dark:text-[#66a3ff] inline-flex items-center gap-1">
-              {activeAd.ctaText || 'Learn more'}
+              {activeAd.ctaText}
             </span>
             <span
               onClick={(e) => {
@@ -149,11 +228,23 @@ export const FloatingSponsorAd: React.FC<FloatingSponsorAdProps> = ({
                 e.stopPropagation();
                 onNavigate('/sponsor');
               }}
-              className="text-faint hover:text-ink transition-colors cursor-pointer"
+              className="text-faint hover:text-ink transition-colors cursor-pointer tabular-nums"
             >
-              Sponsor spot
+              {safeIndex + 1}/{playlist.length} · Sponsor
             </span>
           </div>
+
+          {playlist.length > 1 && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-line/40"
+            >
+              <div
+                key={`bar-${activeAd.id}-${safeIndex}`}
+                className="h-full w-full bg-[#0367FC] animate-ad-progress"
+              />
+            </div>
+          )}
         </a>
       </div>
     </aside>

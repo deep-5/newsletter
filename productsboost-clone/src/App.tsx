@@ -2025,9 +2025,10 @@ export default function App() {
         onRecordSearch={handleRecordSearch}
       />
 
-      {/* OpenAlternative-Style Floating Bottom-Right Sponsor Ad */}
+      {/* OpenAlternative-Style Floating Bottom-Right Sponsor Ad (15s Rotation) */}
       <FloatingSponsorAd
         ads={bookedAds}
+        products={publicProducts}
         currentRoute={route}
         onNavigate={navigate}
       />
