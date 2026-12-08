@@ -5,7 +5,7 @@
       "name": "Claude",
       "description": "A next generation AI assistant built for work and trained to be safe, accurate, and secure.",
       "favicon": "https://www.google.com/s2/favicons?domain=claude.ai&sz=64",
-      "count": 11,
+      "count": 7,
       "matchedCount": 7
     },
     {
@@ -13,7 +13,7 @@
       "name": "Claude Code",
       "description": "An agentic coding tool that runs in your terminal, reads your codebase, and executes tasks like writing features, fixing bugs, and running tests.",
       "favicon": "https://www.google.com/s2/favicons?domain=claude.ai&sz=64",
-      "count": 20,
+      "count": 16,
       "matchedCount": 16
     },
     {
@@ -21,7 +21,7 @@
       "name": "ChatGPT",
       "description": "An AI chatbot, capable of understanding and generating human-like text, assisting in conversations, answering queries, and more.",
       "favicon": "https://www.google.com/s2/favicons?domain=chatgpt.com&sz=64",
-      "count": 13,
+      "count": 8,
       "matchedCount": 8
     },
     {
@@ -45,7 +45,7 @@
       "name": "Notion",
       "description": "An all-in-one workspace for note-taking, project management, knowledge sharing, and collaboration across teams.",
       "favicon": "https://www.google.com/s2/favicons?domain=notion.so&sz=64",
-      "count": 23,
+      "count": 22,
       "matchedCount": 22
     },
     {
@@ -60,33 +60,17 @@
       "slug": "wisprflow",
       "name": "Wispr Flow",
       "description": "Flow transforms complex workflows into intelligent automation using AI-powered visual builders that connect your apps and data seamlessly.",
-      "favicon": "",
-      "count": 8,
+      "favicon": "https://www.google.com/s2/favicons?domain=wisprflow.ai&sz=64",
+      "count": 3,
       "matchedCount": 3
-    },
-    {
-      "slug": "netflix",
-      "name": "Netflix",
-      "description": "Watch thousands of movies, TV shows, and documentaries on-demand with personalized recommendations and offline viewing across all devices.",
-      "favicon": "",
-      "count": 2,
-      "matchedCount": 2
     },
     {
       "slug": "grok-bot",
       "name": "Grok Bot",
       "description": "AI teammates you can give real work to. Bots can sign in to your tools, use them just like you do, and come back with finished work.",
-      "favicon": "",
-      "count": 15,
+      "favicon": "https://www.google.com/s2/favicons?domain=x.ai&sz=64",
+      "count": 11,
       "matchedCount": 11
-    },
-    {
-      "slug": "spotify",
-      "name": "Spotify",
-      "description": "Access millions of songs, podcasts, and playlists instantly with personalized recommendations and offline listening across all your devices.",
-      "favicon": "https://www.google.com/s2/favicons?domain=spotify.com&sz=64",
-      "count": 2,
-      "matchedCount": 2
     },
     {
       "slug": "microsoft-teams",
@@ -100,7 +84,7 @@
       "slug": "microsoft-word",
       "name": "Microsoft Word",
       "description": "Create professional documents, reports, and letters with advanced formatting, collaboration tools, and seamless integration across devices.",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=office.com&sz=64",
       "count": 5,
       "matchedCount": 5
     },
@@ -108,7 +92,7 @@
       "slug": "photoshop",
       "name": "Adobe Photoshop",
       "description": "Raster graphics editor for photo retouching, compositing, and digital painting, with precision layer-based tools for photographers, designers, and artists.",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=adobe.com&sz=64",
       "count": 5,
       "matchedCount": 5
     },
@@ -116,7 +100,7 @@
       "slug": "premiere-pro",
       "name": "Adobe Premiere Pro",
       "description": "Professional video editing software for polished films, with advanced color correction, audio mixing, and integration across creative workflows.",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=adobe.com&sz=64",
       "count": 5,
       "matchedCount": 5
     },
@@ -124,8 +108,8 @@
       "slug": "gemini",
       "name": "Gemini",
       "description": "Google's advanced AI assistant that helps you write, code, analyze data, and solve complex problems through natural conversation and multimodal understanding.",
-      "favicon": "",
-      "count": 6,
+      "favicon": "https://www.google.com/s2/favicons?domain=gemini.google.com&sz=64",
+      "count": 4,
       "matchedCount": 4
     },
     {
@@ -148,17 +132,9 @@
       "slug": "power-bi",
       "name": "Power BI",
       "description": "A business analytics service by Microsoft that allows you to visualize and analyze your data with powerful interactive dashboards, reports, and more.",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=powerbi.microsoft.com&sz=64",
       "count": 9,
       "matchedCount": 9
-    },
-    {
-      "slug": "grok",
-      "name": "Grok",
-      "description": "A free AI assistant designed by xAI to maximize truth and objectivity. Grok offers real-time search, image generation, trend analysis, and more.",
-      "favicon": "",
-      "count": 6,
-      "matchedCount": 0
     },
     {
       "slug": "discord",
@@ -173,7 +149,7 @@
       "name": "n8n",
       "description": "AI workflow automation platform that connects apps and services without coding. Build complex integrations with drag-and-drop interface.",
       "favicon": "https://www.google.com/s2/favicons?domain=n8n.io&sz=64",
-      "count": 6,
+      "count": 4,
       "matchedCount": 4
     },
     {
@@ -188,8 +164,8 @@
       "slug": "qoder",
       "name": "Qoder",
       "description": "An agentic coding platform for real software, think deeper, build better.",
-      "favicon": "",
-      "count": 9,
+      "favicon": "https://www.google.com/s2/favicons?domain=qoder.com&sz=64",
+      "count": 7,
       "matchedCount": 7
     },
     {
@@ -212,7 +188,7 @@
       "slug": "pocket",
       "name": "Pocket",
       "description": "A digital bookmarking tool that allows you to save articles, videos, and other content to read later, even when you're offline. Shut down in 2025.",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=getpocket.com&sz=64",
       "count": 10,
       "matchedCount": 10
     },
@@ -220,7 +196,7 @@
       "slug": "microsoft-365",
       "name": "Microsoft 365",
       "description": "A cloud-based suite of business applications from Microsoft that includes Office 365, SharePoint, Exchange, and Teams.",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=microsoft365.com&sz=64",
       "count": 5,
       "matchedCount": 5
     },
@@ -237,30 +213,30 @@
       "name": "Airtable",
       "description": "A cloud-based platform that combines the simplicity of a spreadsheet with the complexity of a database for organizing data.",
       "favicon": "https://www.google.com/s2/favicons?domain=airtable.com&sz=64",
-      "count": 10,
+      "count": 9,
       "matchedCount": 9
     },
     {
       "slug": "chatgpt-work",
       "name": "ChatGPT Work",
       "description": "OpenAI's ChatGPT Work pulls context from your team's connected tools, files, and desktop apps to plan and finish multi-step work like docs, sheets, and slides.",
-      "favicon": "",
-      "count": 8,
+      "favicon": "https://www.google.com/s2/favicons?domain=openai.com&sz=64",
+      "count": 4,
       "matchedCount": 4
     },
     {
       "slug": "codex",
       "name": "Codex",
       "description": "AI coding agent from OpenAI that reads your codebase, writes and edits code, runs tests, and handles multi-step tasks via natural language.",
-      "favicon": "",
-      "count": 24,
+      "favicon": "https://www.google.com/s2/favicons?domain=openai.com&sz=64",
+      "count": 18,
       "matchedCount": 18
     },
     {
       "slug": "excel",
       "name": "Microsoft Excel",
       "description": "A powerful spreadsheet software that allows users to analyze, manipulate, and visualize data.",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=office.com&sz=64",
       "count": 6,
       "matchedCount": 6
     },
@@ -269,14 +245,14 @@
       "name": "Confluence",
       "description": "The leading collaboration software and enterprise wiki for intranets and knowledge management.",
       "favicon": "https://www.google.com/s2/favicons?domain=atlassian.com&sz=64",
-      "count": 10,
+      "count": 8,
       "matchedCount": 8
     },
     {
       "slug": "firefox",
       "name": "Firefox",
       "description": "A privacy-focused web browse that blocks trackers by default, offers extensive extension support, and syncs bookmarks, passwords, and tabs across devices.",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=firefox.com&sz=64",
       "count": 8,
       "matchedCount": 8
     },
@@ -285,14 +261,14 @@
       "name": "Lovable",
       "description": "Create fully functional applications by describing your idea, with AI-powered code generation and beautiful design",
       "favicon": "https://www.google.com/s2/favicons?domain=lovable.dev&sz=64",
-      "count": 3,
+      "count": 2,
       "matchedCount": 2
     },
     {
       "slug": "adobe-illustrator",
       "name": "Adobe Illustrator",
       "description": "Vector graphics editor for logos, icons, illustrations, and print or web graphics with precision drawing tools, typography controls, and scalable output.",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=adobe.com&sz=64",
       "count": 5,
       "matchedCount": 5
     },
@@ -301,7 +277,7 @@
       "name": "Cursor",
       "description": "AI-powered code editor that enhances programming productivity with intelligent autocomplete, code generation, and real-time assistance for developers.",
       "favicon": "https://www.google.com/s2/favicons?domain=cursor.com&sz=64",
-      "count": 16,
+      "count": 10,
       "matchedCount": 10
     },
     {
@@ -309,14 +285,14 @@
       "name": "Perplexity",
       "description": "An AI-powered answer engine that provides accurate, trusted, and real-time answers to any question.",
       "favicon": "https://www.google.com/s2/favicons?domain=perplexity.ai&sz=64",
-      "count": 5,
+      "count": 2,
       "matchedCount": 2
     },
     {
       "slug": "pen-dev",
       "name": "pen.dev",
       "description": "An agentic canvas for building bold software. Design with agents, refine every detail on canvas, and ship it back to code.",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=pen.dev&sz=64",
       "count": 6,
       "matchedCount": 6
     },
@@ -325,14 +301,14 @@
       "name": "Figma",
       "description": "A collaborative interface design tool that enables the entire team’s design process to happen in one online tool.",
       "favicon": "https://www.google.com/s2/favicons?domain=figma.com&sz=64",
-      "count": 6,
+      "count": 3,
       "matchedCount": 3
     },
     {
       "slug": "amazon-s3",
       "name": "Amazon S3",
       "description": "A highly durable, secure, and scalable object storage service that allows you to store and retrieve any amount of data from anywhere on the web.",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=aws.amazon.com&sz=64",
       "count": 6,
       "matchedCount": 6
     },
@@ -341,38 +317,30 @@
       "name": "ClickUp",
       "description": "An all-in-one project management tool suitable for various company sizes.",
       "favicon": "https://www.google.com/s2/favicons?domain=clickup.com&sz=64",
-      "count": 25,
+      "count": 15,
       "matchedCount": 15
     },
     {
       "slug": "antigravity",
       "name": "Antigravity",
       "description": "Google agent-first development platform where AI agents work across the editor, terminal, and browser to plan, write, and verify code.",
-      "favicon": "",
-      "count": 9,
+      "favicon": "https://www.google.com/s2/favicons?domain=antigravity.dev&sz=64",
+      "count": 6,
       "matchedCount": 6
     },
     {
       "slug": "davinci-resolve",
       "name": "DaVinci Resolve",
       "description": "Professional video editing software combining cutting, color correction, visual effects, and audio post-production for filmmakers and content creators.",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=blackmagicdesign.com&sz=64",
       "count": 5,
       "matchedCount": 5
-    },
-    {
-      "slug": "amazon-prime",
-      "name": "Amazon Prime",
-      "description": "Subscription service offering free shipping on Amazon orders, streaming video and music, exclusive deals, and access to Prime Reading and Prime Gaming.",
-      "favicon": "",
-      "count": 2,
-      "matchedCount": 2
     },
     {
       "slug": "arc",
       "name": "Arc",
       "description": "Experience a calmer, more personal internet in this browser designed for you. Let go of the clicks, the clutter, the distractions with the Arc browser.",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=arc.net&sz=64",
       "count": 8,
       "matchedCount": 8
     },
@@ -380,24 +348,16 @@
       "slug": "solarwinds",
       "name": "SolarWinds",
       "description": "Monitor, manage, and optimize your IT infrastructure with network performance monitoring, security tools, and database management.",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=solarwinds.com&sz=64",
       "count": 8,
       "matchedCount": 8
-    },
-    {
-      "slug": "filmora",
-      "name": "Filmora",
-      "description": "Create professional-quality videos with intuitive drag-and-drop editing, built-in effects, and AI-powered tools for content creators of all skill levels.",
-      "favicon": "",
-      "count": 5,
-      "matchedCount": 0
     },
     {
       "slug": "meta-muse",
       "name": "Meta Muse",
       "description": "Meta's personal AI agent you chat with on mobile, Mac or WhatsApp, with a persistent, isolated Linux VM and browser that you and the agent share.",
-      "favicon": "",
-      "count": 6,
+      "favicon": "https://www.google.com/s2/favicons?domain=meta.com&sz=64",
+      "count": 4,
       "matchedCount": 4
     }
   ],
@@ -408,7 +368,7 @@
       "tagline": "A personal AI assistant that connects to your existing chat apps and handles real tasks like email, calendar, and flight check-ins on your behalf.",
       "url": "https://openclaw.ai/",
       "repoUrl": "https://github.com/openclaw/openclaw",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=openclaw.ai&sz=64",
       "stars": 395623,
       "license": "MIT",
       "categories": [
@@ -418,8 +378,7 @@
       ],
       "alternativeTo": [
         "grok-bot",
-        "meta-muse",
-        "openai-dots"
+        "meta-muse"
       ]
     },
     {
@@ -428,7 +387,7 @@
       "tagline": "Cross-platform desktop agent from Nous Research that connects to Telegram, Discord, Slack, WhatsApp, and more, with persistent memory, scheduling, and isolated sandboxing.",
       "url": "https://hermes-agent.nousresearch.com/",
       "repoUrl": "https://github.com/nousresearch/hermes-agent",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=hermes-agent.nousresearch.com&sz=64",
       "stars": 268045,
       "license": "MIT",
       "categories": [
@@ -438,8 +397,7 @@
       ],
       "alternativeTo": [
         "grok-bot",
-        "meta-muse",
-        "openai-dots"
+        "meta-muse"
       ]
     },
     {
@@ -448,7 +406,7 @@
       "tagline": "Open source AI coding agent that works in your terminal, IDE, or desktop app, supporting 75+ LLM providers with no code storage.",
       "url": "https://opencode.ai/",
       "repoUrl": "https://github.com/anomalyco/opencode",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=opencode.ai&sz=64",
       "stars": 230857,
       "license": "MIT",
       "categories": [
@@ -469,7 +427,7 @@
       "tagline": "Self-hosted AI platform that connects local and cloud models, extends with Python, and keeps your data under your control.",
       "url": "https://openwebui.com/",
       "repoUrl": "https://github.com/open-webui/open-webui",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=openwebui.com&sz=64",
       "stars": 160151,
       "license": "BSD-3-Clause",
       "categories": [
@@ -490,7 +448,7 @@
       "tagline": "Agent Development Environment that runs Claude Code, Codex, Gemini, and other CLI agents in parallel across isolated git worktrees, with terminals, browser, diff review, and git tools built in.",
       "url": "https://www.onorca.dev/",
       "repoUrl": "https://github.com/stablyai/orca",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=www.onorca.dev&sz=64",
       "stars": 153989,
       "license": "MIT",
       "categories": [
@@ -500,9 +458,7 @@
         "Low-Code/No-Code Platforms"
       ],
       "alternativeTo": [
-        "codex",
-        "conductor",
-        "kiro"
+        "codex"
       ]
     },
     {
@@ -511,7 +467,7 @@
       "tagline": "Terminal-based AI coding agent that inspects files, edits code, runs commands, and integrates into CI pipelines using OpenAI's Codex models.",
       "url": "https://learn.chatgpt.com/docs/codex/cli",
       "repoUrl": "https://github.com/openai/codex",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=learn.chatgpt.com&sz=64",
       "stars": 137247,
       "license": "Apache-2.0",
       "categories": [
@@ -522,8 +478,7 @@
       ],
       "alternativeTo": [
         "claude-code",
-        "cursor",
-        "github-copilot"
+        "cursor"
       ]
     },
     {
@@ -532,7 +487,7 @@
       "tagline": "Virtual whiteboard for sketching diagrams, flowcharts, and wireframes with a distinctive hand-drawn look. Real-time collaboration built in.",
       "url": "https://excalidraw.com/",
       "repoUrl": "https://github.com/excalidraw/excalidraw",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=excalidraw.com&sz=64",
       "stars": 136853,
       "license": "MIT",
       "categories": [
@@ -541,9 +496,7 @@
         "Online Design"
       ],
       "alternativeTo": [
-        "miro",
-        "microsoft-visio",
-        "lucidchart"
+        "miro"
       ]
     },
     {
@@ -552,7 +505,7 @@
       "tagline": "Terminal-based coding agent with a minimal core, 15+ LLM providers, tree-structured session history, and a TypeScript extension system for building your own workflows.",
       "url": "https://pi.dev/",
       "repoUrl": "https://github.com/earendil-works/pi",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=pi.dev&sz=64",
       "stars": 125464,
       "license": "MIT",
       "categories": [
@@ -572,7 +525,7 @@
       "tagline": "A modernized Vim fork with built-in LSP, Lua scripting, Tree-sitter parsing, and an async plugin architecture that works the same across every platform.",
       "url": "https://neovim.io/",
       "repoUrl": "https://github.com/neovim/neovim",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=neovim.io&sz=64",
       "stars": 104177,
       "license": "",
       "categories": [
@@ -582,9 +535,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "cursor",
-        "jetbrains",
-        "visual-studio-code"
+        "cursor"
       ]
     },
     {
@@ -593,7 +544,7 @@
       "tagline": "Browser-based, open source video editor built for privacy. No installs, no account required, works on any platform.",
       "url": "https://opencut.app/",
       "repoUrl": "https://github.com/opencut-app/opencut",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=opencut.app&sz=64",
       "stars": 99828,
       "license": "MIT",
       "categories": [
@@ -614,7 +565,7 @@
       "tagline": "A Rust-built code editor from the creators of Atom and Tree-sitter, combining native performance with multiplayer collaboration and deep AI integration.",
       "url": "https://zed.dev/",
       "repoUrl": "https://github.com/zed-industries/zed",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=zed.dev&sz=64",
       "stars": 96308,
       "license": "GPL-3.0",
       "categories": [
@@ -635,7 +586,7 @@
       "tagline": "AI agent platform that runs autonomous coding agents to plan, write, and ship changes across codebases end-to-end, with support for any model and self-hosted deployment.",
       "url": "https://openhands.dev/",
       "repoUrl": "https://github.com/openhands/openhands",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=openhands.dev&sz=64",
       "stars": 94823,
       "license": "MIT",
       "categories": [
@@ -656,7 +607,7 @@
       "tagline": "Advanced AI coding assistant that enhances development workflow with intelligent code suggestions, automated debugging, and seamless integration.",
       "url": "https://t3.codes/",
       "repoUrl": "https://github.com/pingdotgg/t3code",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=t3.codes&sz=64",
       "stars": 88356,
       "license": "MIT",
       "categories": [
@@ -667,8 +618,7 @@
       ],
       "alternativeTo": [
         "claude-code",
-        "codex",
-        "conductor"
+        "codex"
       ]
     },
     {
@@ -677,7 +627,7 @@
       "tagline": "An open-source, local-first knowledge base that merges structured docs, infinite whiteboards, databases, and AI into a single workspace for teams and creators.",
       "url": "https://affine.pro/",
       "repoUrl": "https://github.com/toeverything/AFFiNE",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=affine.pro&sz=64",
       "stars": 82077,
       "license": "MIT",
       "categories": [
@@ -698,7 +648,7 @@
       "tagline": "Real-time observability platform with agentic AI troubleshooting for infrastructure, containers, Kubernetes, databases, logs and traces.",
       "url": "https://github.com/netdata/netdata",
       "repoUrl": "https://github.com/netdata/netdata",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
       "stars": 81768,
       "license": "GPL-3.0",
       "categories": [
@@ -708,9 +658,7 @@
         "Low-Code/No-Code Platforms"
       ],
       "alternativeTo": [
-        "solarwinds",
-        "datadog",
-        "appdynamics"
+        "solarwinds"
       ]
     },
     {
@@ -719,7 +667,7 @@
       "tagline": "Open source collaborative workspace combining notes, databases, and AI with full data ownership, offline support, and self-hosting options.",
       "url": "https://appflowy.io/",
       "repoUrl": "https://github.com/appflowy-io/appflowy",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=appflowy.io&sz=64",
       "stars": 79926,
       "license": "AGPL-3.0",
       "categories": [
@@ -740,7 +688,7 @@
       "tagline": "Connects proprietary, licensed, and public financial data with AI agents in a self-hostable workspace for asset managers, hedge funds, and banks.",
       "url": "https://openbb.co/",
       "repoUrl": "https://github.com/openbq-org/OpenBB",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=openbb.co&sz=64",
       "stars": 76018,
       "license": "AGPL-3.0",
       "categories": [
@@ -750,9 +698,7 @@
         "AI Agent Platforms"
       ],
       "alternativeTo": [
-        "power-bi",
-        "bloomberg-terminal",
-        "tableau"
+        "power-bi"
       ]
     },
     {
@@ -761,7 +707,7 @@
       "tagline": "Connect any SQL database, build charts with drag-and-drop or raw SQL, and publish interactive dashboards without writing application code.",
       "url": "https://superset.apache.org/",
       "repoUrl": "https://github.com/apache/superset",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=superset.apache.org&sz=64",
       "stars": 75785,
       "license": "Apache-2.0",
       "categories": [
@@ -771,9 +717,7 @@
         "Low-Code/No-Code Platforms"
       ],
       "alternativeTo": [
-        "power-bi",
-        "splunk",
-        "tableau"
+        "power-bi"
       ]
     },
     {
@@ -782,7 +726,7 @@
       "tagline": "Open source web browser with its own engine, built from scratch without Blink, WebKit, or Gecko. Non-profit backed, no search deals, no user monetization.",
       "url": "https://ladybird.org/",
       "repoUrl": "https://github.com/LadybirdBrowser/ladybird",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=ladybird.org&sz=64",
       "stars": 70294,
       "license": "BSD-2-Clause",
       "categories": [
@@ -793,8 +737,7 @@
       ],
       "alternativeTo": [
         "firefox",
-        "arc",
-        "dia"
+        "arc"
       ]
     },
     {
@@ -803,7 +746,7 @@
       "tagline": "Coding agent that lets LLMs write and execute code, manage files, and control your computer using local or low-cost models.",
       "url": "https://www.openinterpreter.com/",
       "repoUrl": "https://github.com/openinterpreter/openinterpreter",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=www.openinterpreter.com&sz=64",
       "stars": 69019,
       "license": "Apache-2.0",
       "categories": [
@@ -814,8 +757,7 @@
       ],
       "alternativeTo": [
         "claude-code",
-        "codex",
-        "devin"
+        "codex"
       ]
     },
     {
@@ -824,7 +766,7 @@
       "tagline": "A desktop and self-hostable AI app for chatting with documents, running local LLMs, and using AI agents without writing code or creating an account.",
       "url": "https://anythingllm.com/",
       "repoUrl": "https://github.com/mintplex-labs/anything-llm",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=anythingllm.com&sz=64",
       "stars": 68886,
       "license": "MIT",
       "categories": [
@@ -835,8 +777,7 @@
       ],
       "alternativeTo": [
         "claude",
-        "chatgpt",
-        "typingmind"
+        "chatgpt"
       ]
     },
     {
@@ -845,7 +786,7 @@
       "tagline": "Pull-based monitoring system with a multi-dimensional data model, PromQL query language, built-in alerting, and a time series database built for cloud native environments.",
       "url": "https://prometheus.io/",
       "repoUrl": "https://github.com/prometheus/prometheus",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=prometheus.io&sz=64",
       "stars": 68147,
       "license": "Apache-2.0",
       "categories": [
@@ -855,9 +796,7 @@
         "Low-Code/No-Code Platforms"
       ],
       "alternativeTo": [
-        "solarwinds",
-        "datadog",
-        "splunk"
+        "solarwinds"
       ]
     },
     {
@@ -866,7 +805,7 @@
       "tagline": "Convert any database into a no-code platform with spreadsheet interface. Connect PostgreSQL/MySQL or use hosted database. Scale to millions of rows effortlessly.",
       "url": "https://nocodb.com/",
       "repoUrl": "https://github.com/nocodb/nocodb",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=nocodb.com&sz=64",
       "stars": 65681,
       "license": "AGPL-3.0",
       "categories": [
@@ -876,9 +815,7 @@
         "Low-Code/No-Code Platforms"
       ],
       "alternativeTo": [
-        "airtable",
-        "google-sheets",
-        "airplane"
+        "airtable"
       ]
     },
     {
@@ -887,7 +824,7 @@
       "tagline": "Memos is a self-hosted, open-source note-taking app built around a private timeline. Write in Markdown, skip the folder setup, and keep your data on your own server.",
       "url": "https://usememos.com/",
       "repoUrl": "https://github.com/usememos/memos",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=usememos.com&sz=64",
       "stars": 64862,
       "license": "MIT",
       "categories": [
@@ -908,7 +845,7 @@
       "tagline": "Open source project management platform combining issues, wikis, and AI agents in one workspace. Available on cloud, self-hosted, and air-gapped deployments.",
       "url": "https://plane.so/",
       "repoUrl": "",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=plane.so&sz=64",
       "stars": 63703,
       "license": "AGPL-3.0",
       "categories": [
@@ -929,7 +866,7 @@
       "tagline": "Design, prototype, and hand off to developers in one platform. Supports design systems, tokens, flexible layouts, and AI workflows with real CSS/HTML output.",
       "url": "https://penpot.app/",
       "repoUrl": "https://github.com/penpot/penpot",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=penpot.app&sz=64",
       "stars": 63120,
       "license": "MPL-2.0",
       "categories": [
@@ -950,7 +887,7 @@
       "tagline": "Open source S3-compatible object storage optimized for cloud-native and AI applications, delivering unmatched performance and scalability",
       "url": "https://min.io/",
       "repoUrl": "https://github.com/minio/minio",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=min.io&sz=64",
       "stars": 61305,
       "license": "AGPL-3.0",
       "categories": [
@@ -960,30 +897,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "amazon-s3",
-        "azure-blob-storage",
-        "cloudflare-r2"
-      ]
-    },
-    {
-      "slug": "jellyfin",
-      "name": "Jellyfin",
-      "tagline": "Free, open source media server that lets you collect, manage, and stream your personal library to any device, with no fees, tracking, or vendor lock-in.",
-      "url": "https://jellyfin.org/",
-      "repoUrl": "https://github.com/jellyfin/jellyfin",
-      "favicon": "",
-      "stars": 60031,
-      "license": "GPL-2.0",
-      "categories": [
-        "Media Servers",
-        "AI Agent Platforms",
-        "Low-Code/No-Code Platforms",
-        "AI Personal Assistants"
-      ],
-      "alternativeTo": [
-        "netflix",
-        "amazon-prime",
-        "stremio"
+        "amazon-s3"
       ]
     },
     {
@@ -992,7 +906,7 @@
       "tagline": "Open-source platform that manages coding agents as team members, with task queues, skill libraries, runtime monitoring, and a unified activity feed.",
       "url": "https://multica.ai/",
       "repoUrl": "https://github.com/multica-ai/multica",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=multica.ai&sz=64",
       "stars": 59001,
       "license": "",
       "categories": [
@@ -1001,9 +915,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "linear",
-        "claude-managed-agents",
-        "play"
+        "linear"
       ]
     },
     {
@@ -1012,7 +924,7 @@
       "tagline": "Cross-platform note-taking app with end-to-end encryption, Markdown support, web clipping, and sync via Dropbox, OneDrive, or Joplin Cloud.",
       "url": "https://joplinapp.org/",
       "repoUrl": "",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=joplinapp.org&sz=64",
       "stars": 57465,
       "license": "",
       "categories": [
@@ -1023,8 +935,7 @@
       ],
       "alternativeTo": [
         "obsidian",
-        "onenote",
-        "apple-notes"
+        "onenote"
       ]
     },
     {
@@ -1033,7 +944,7 @@
       "tagline": "Local AI agent with a desktop app, CLI, and API that connects to 15+ LLM providers and 70+ extensions for code, research, automation, and data tasks.",
       "url": "https://goose-docs.ai/",
       "repoUrl": "https://github.com/aaif-goose/goose",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=goose-docs.ai&sz=64",
       "stars": 57282,
       "license": "Apache-2.0",
       "categories": [
@@ -1053,7 +964,7 @@
       "tagline": "Open source platform for building AI agents, chatbots, and multi-agent systems using a drag-and-drop interface, with support for 100+ LLMs and RAG.",
       "url": "https://flowiseai.com/",
       "repoUrl": "https://github.com/flowiseai/flowise",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=flowiseai.com&sz=64",
       "stars": 55610,
       "license": "Apache-2.0",
       "categories": [
@@ -1062,9 +973,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "n8n",
-        "make",
-        "power-apps"
+        "n8n"
       ]
     },
     {
@@ -1073,7 +982,7 @@
       "tagline": "Desktop AI client for Windows, macOS, and Linux that connects 300+ models from 50+ providers, with local storage, a built-in knowledge base, and autonomous agent mode.",
       "url": "https://cherryai.com/",
       "repoUrl": "",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=cherryai.com&sz=64",
       "stars": 54090,
       "license": "AGPL-3.0",
       "categories": [
@@ -1083,8 +992,7 @@
       ],
       "alternativeTo": [
         "claude",
-        "chatgpt",
-        "typingmind"
+        "chatgpt"
       ]
     },
     {
@@ -1093,7 +1001,7 @@
       "tagline": "Virtual whiteboard that works instantly on any device, no signup required, with real-time multiplayer collaboration built in.",
       "url": "https://www.tldraw.com/",
       "repoUrl": "https://github.com/tldraw/tldraw",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=www.tldraw.com&sz=64",
       "stars": 51715,
       "license": "",
       "categories": [
@@ -1103,9 +1011,7 @@
         "Online Design"
       ],
       "alternativeTo": [
-        "miro",
-        "microsoft-visio",
-        "lucidchart"
+        "miro"
       ]
     },
     {
@@ -1114,7 +1020,7 @@
       "tagline": "Open-source business intelligence platform for data exploration, visualization, and sharing. Empowers teams to make data-driven decisions effortlessly.",
       "url": "https://metabase.com/",
       "repoUrl": "https://github.com/metabase/metabase",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=metabase.com&sz=64",
       "stars": 50780,
       "license": "",
       "categories": [
@@ -1124,9 +1030,7 @@
         "Low-Code/No-Code Platforms"
       ],
       "alternativeTo": [
-        "power-bi",
-        "tableau",
-        "looker"
+        "power-bi"
       ]
     },
     {
@@ -1135,7 +1039,7 @@
       "tagline": "Terminal-based AI coding tool that lets you edit existing codebases or start new projects using LLMs like Claude, GPT, and DeepSeek.",
       "url": "https://aider.chat/",
       "repoUrl": "https://github.com/aider-ai/aider",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=aider.chat&sz=64",
       "stars": 50348,
       "license": "Apache-2.0",
       "categories": [
@@ -1156,7 +1060,7 @@
       "tagline": "Personal knowledge management system with WYSIWYG block editing, bidirectional links, spaced repetition flashcards, a relational database, and end-to-end encrypted sync.",
       "url": "https://b3log.org/siyuan/en/",
       "repoUrl": "https://github.com/siyuan-note/siyuan",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=b3log.org&sz=64",
       "stars": 47523,
       "license": "AGPL-3.0",
       "categories": [
@@ -1177,7 +1081,7 @@
       "tagline": "Desktop app for lossless video and audio editing. Cut, trim, merge, and remux files in seconds without re-encoding, using FFmpeg under the hood.",
       "url": "https://losslesscut.app/",
       "repoUrl": "https://github.com/mifi/lossless-cut",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=losslesscut.app&sz=64",
       "stars": 46677,
       "license": "GPL-2.0",
       "categories": [
@@ -1197,7 +1101,7 @@
       "tagline": "Open source communication platform combining messaging, voice, video, and AI for organizations that need full data control, air-gapped deployments, and zero-trust security.",
       "url": "https://rocket.chat/",
       "repoUrl": "https://github.com/rocketchat/rocket.chat",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=rocket.chat&sz=64",
       "stars": 46600,
       "license": "MIT",
       "categories": [
@@ -1208,8 +1112,7 @@
       ],
       "alternativeTo": [
         "microsoft-teams",
-        "discord",
-        "slack"
+        "discord"
       ]
     },
     {
@@ -1218,7 +1121,7 @@
       "tagline": "Jan runs open-source AI models on your own hardware or connects to cloud providers like OpenAI, Anthropic, and Google, keeping your conversations off third-party servers.",
       "url": "https://jan.ai/",
       "repoUrl": "https://github.com/janhq/jan",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=jan.ai&sz=64",
       "stars": 46374,
       "license": "Apache-2.0",
       "categories": [
@@ -1239,7 +1142,7 @@
       "tagline": "A Firefox-based browser offering enhanced privacy, split views, and extensive customization options for a personalized browsing experience.",
       "url": "https://zen-browser.app/",
       "repoUrl": "https://github.com/zen-browser/desktop",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=zen-browser.app&sz=64",
       "stars": 46148,
       "license": "MPL-2.0",
       "categories": [
@@ -1250,8 +1153,7 @@
       ],
       "alternativeTo": [
         "firefox",
-        "arc",
-        "dia"
+        "arc"
       ]
     },
     {
@@ -1260,7 +1162,7 @@
       "tagline": "Local-first, open-source knowledge management tool with bidirectional linking, outlines, flashcards, PDF annotations, and whiteboards for building a connected second brain.",
       "url": "https://logseq.com/",
       "repoUrl": "https://github.com/logseq/logseq",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=logseq.com&sz=64",
       "stars": 45781,
       "license": "AGPL-3.0",
       "categories": [
@@ -1271,8 +1173,7 @@
       ],
       "alternativeTo": [
         "notion",
-        "obsidian",
-        "google-keep"
+        "obsidian"
       ]
     },
     {
@@ -1281,7 +1182,7 @@
       "tagline": "Puter is a cloud-based desktop OS you run in the browser, with built-in apps, file storage, and support for hosting web apps and sites.",
       "url": "https://puter.com/",
       "repoUrl": "",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=puter.com&sz=64",
       "stars": 44320,
       "license": "AGPL-3.0",
       "categories": [
@@ -1291,9 +1192,7 @@
         "Low-Code/No-Code Platforms"
       ],
       "alternativeTo": [
-        "google-drive",
-        "dropbox",
-        "microsoft-onedrive"
+        "google-drive"
       ]
     },
     {
@@ -1302,7 +1201,7 @@
       "tagline": "Team knowledge base with real-time collaboration, AI-powered search, Slack integration, and self-hosting support for internal docs and wikis.",
       "url": "https://www.getoutline.com/",
       "repoUrl": "https://github.com/outline/outline",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=www.getoutline.com&sz=64",
       "stars": 41465,
       "license": "BUSL-1.1",
       "categories": [
@@ -1313,8 +1212,7 @@
       ],
       "alternativeTo": [
         "notion",
-        "confluence",
-        "craft"
+        "confluence"
       ]
     },
     {
@@ -1323,7 +1221,7 @@
       "tagline": "Cross-platform desktop app that transcribes your voice into any text field using a keyboard shortcut, with all processing done locally on your machine.",
       "url": "https://handy.computer/",
       "repoUrl": "https://github.com/cjpais/handy",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=handy.computer&sz=64",
       "stars": 41309,
       "license": "MIT",
       "categories": [
@@ -1333,9 +1231,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "wisprflow",
-        "aqua-voice",
-        "audiopen"
+        "wisprflow"
       ]
     },
     {
@@ -1344,7 +1240,7 @@
       "tagline": "Mattermost provides a flexible, open-source platform for secure team collaboration, designed for organizations with strict security and privacy requirements.",
       "url": "https://mattermost.com/",
       "repoUrl": "https://github.com/mattermost/mattermost",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=mattermost.com&sz=64",
       "stars": 39786,
       "license": "",
       "categories": [
@@ -1354,9 +1250,7 @@
         "AI Agent Platforms"
       ],
       "alternativeTo": [
-        "microsoft-teams",
-        "slack",
-        "twist"
+        "microsoft-teams"
       ]
     },
     {
@@ -1365,7 +1259,7 @@
       "tagline": "A cross-platform file manager that unifies your devices into a seamless, organized digital workspace.",
       "url": "https://www.spacedrive.com/",
       "repoUrl": "https://github.com/spacedriveapp/spacedrive",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=www.spacedrive.com&sz=64",
       "stars": 39683,
       "license": "Apache-2.0",
       "categories": [
@@ -1375,9 +1269,7 @@
         "Low-Code/No-Code Platforms"
       ],
       "alternativeTo": [
-        "google-drive",
-        "dropbox",
-        "microsoft-onedrive"
+        "google-drive"
       ]
     },
     {
@@ -1386,7 +1278,7 @@
       "tagline": "Workspace that combines team chat, project planning, and git management with AI agents that collaborate alongside your team on shared context.",
       "url": "https://buzz.xyz/",
       "repoUrl": "https://github.com/block/buzz",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=buzz.xyz&sz=64",
       "stars": 37909,
       "license": "Apache-2.0",
       "categories": [
@@ -1396,9 +1288,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "microsoft-teams",
-        "slack",
-        "chanty"
+        "microsoft-teams"
       ]
     },
     {
@@ -1407,7 +1297,7 @@
       "tagline": "Nextcloud offers on-premises file sync, sharing and collaboration platform with advanced security and privacy features.",
       "url": "https://nextcloud.com/",
       "repoUrl": "https://github.com/nextcloud/server",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=nextcloud.com&sz=64",
       "stars": 37718,
       "license": "AGPL-3.0",
       "categories": [
@@ -1418,8 +1308,7 @@
       ],
       "alternativeTo": [
         "microsoft-teams",
-        "google-drive",
-        "proton-drive"
+        "google-drive"
       ]
     },
     {
@@ -1428,7 +1317,7 @@
       "tagline": "Self-hosted AI coding assistant that enhances productivity with context-aware suggestions and privacy-focused implementation.",
       "url": "https://tabby.tabbyml.com/",
       "repoUrl": "https://github.com/tabbyml/tabby",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=tabby.tabbyml.com&sz=64",
       "stars": 33942,
       "license": "Apache-2.0",
       "categories": [
@@ -1449,7 +1338,7 @@
       "tagline": "Self-hosted AI agent that connects to WhatsApp, Telegram, Slack, and a dozen more messaging apps, running each agent in an isolated Docker container with credential injection via a secure vault.",
       "url": "https://nanoclaw.dev/",
       "repoUrl": "https://github.com/nanocoai/nanoclaw",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=nanoclaw.dev&sz=64",
       "stars": 31210,
       "license": "MIT",
       "categories": [
@@ -1459,8 +1348,7 @@
       ],
       "alternativeTo": [
         "grok-bot",
-        "meta-muse",
-        "openai-dots"
+        "meta-muse"
       ]
     },
     {
@@ -1469,7 +1357,7 @@
       "tagline": "Terminal-based AI coding agent that reads your codebase, edits files and runs commands, with support for Qwen, OpenAI, Anthropic, Gemini and local models.",
       "url": "https://qwenlm.github.io/qwen-code-docs/",
       "repoUrl": "https://github.com/QwenLM/qwen-code",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=qwenlm.github.io&sz=64",
       "stars": 31103,
       "license": "Apache-2.0",
       "categories": [
@@ -1490,7 +1378,7 @@
       "tagline": "Self-hostable bookmark manager that saves links, notes, images, and PDFs, then automatically tags and organizes them using AI for faster retrieval.",
       "url": "https://karakeep.app/",
       "repoUrl": "https://github.com/karakeep-app/karakeep",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=karakeep.app&sz=64",
       "stars": 31024,
       "license": "AGPL-3.0",
       "categories": [
@@ -1500,9 +1388,7 @@
         "AI Agent Platforms"
       ],
       "alternativeTo": [
-        "pocket",
-        "raindrop",
-        "readwise-reader"
+        "pocket"
       ]
     },
     {
@@ -1511,7 +1397,7 @@
       "tagline": "End-to-end encrypted cloud storage for photos and videos, offering privacy, security, and seamless cross-device syncing.",
       "url": "https://ente.io/",
       "repoUrl": "https://github.com/ente/ente",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=ente.io&sz=64",
       "stars": 30772,
       "license": "AGPL-3.0",
       "categories": [
@@ -1521,9 +1407,7 @@
         "Low-Code/No-Code Platforms"
       ],
       "alternativeTo": [
-        "google-drive",
-        "dropbox",
-        "microsoft-onedrive"
+        "google-drive"
       ]
     },
     {
@@ -1532,7 +1416,7 @@
       "tagline": "Host encrypted video conferences directly in your browser, deploy on your own servers, or integrate into applications - all with this powerful open source platform.",
       "url": "https://jitsi.org/",
       "repoUrl": "https://github.com/jitsi/jitsi-meet",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=jitsi.org&sz=64",
       "stars": 30347,
       "license": "Apache-2.0",
       "categories": [
@@ -1542,9 +1426,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "microsoft-teams",
-        "zoom",
-        "google-meet"
+        "microsoft-teams"
       ]
     },
     {
@@ -1553,7 +1435,7 @@
       "tagline": "Build, iterate, and deploy full-stack web apps entirely in Python. Reflex combines an AI app builder, a full-stack framework, and one-click deployment in one platform.",
       "url": "https://reflex.dev/",
       "repoUrl": "https://github.com/reflex-dev/reflex",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=reflex.dev&sz=64",
       "stars": 29064,
       "license": "Apache-2.0",
       "categories": [
@@ -1563,9 +1445,7 @@
         "Low-Code/No-Code Platforms"
       ],
       "alternativeTo": [
-        "lovable",
-        "base44",
-        "v0"
+        "lovable"
       ]
     },
     {
@@ -1574,7 +1454,7 @@
       "tagline": "Redash is an open-source data visualization and analytics platform that helps teams make sense of their data through SQL queries and interactive dashboards.",
       "url": "http://redash.io/",
       "repoUrl": "https://github.com/getredash/redash",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=redash.io&sz=64",
       "stars": 28917,
       "license": "BSD-2-Clause",
       "categories": [
@@ -1584,9 +1464,7 @@
         "Low-Code/No-Code Platforms"
       ],
       "alternativeTo": [
-        "power-bi",
-        "splunk",
-        "tableau"
+        "power-bi"
       ]
     },
     {
@@ -1595,7 +1473,7 @@
       "tagline": "Combines project management, team chat, virtual office, and collaborative docs into a single platform. A self-hostable alternative to Linear, Jira, Slack, and Notion.",
       "url": "https://huly.io/",
       "repoUrl": "https://github.com/hcengineering/platform",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=huly.io&sz=64",
       "stars": 28252,
       "license": "EPL-2.0",
       "categories": [
@@ -1616,7 +1494,7 @@
       "tagline": "A free, open source vector graphics editor built around nondestructive, node-based design. Runs locally in the browser, exports SVG, PNG, and JPG.",
       "url": "https://graphite.art/",
       "repoUrl": "https://github.com/graphiteeditor/graphite",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=graphite.art&sz=64",
       "stars": 28112,
       "license": "Apache-2.0",
       "categories": [
@@ -1636,7 +1514,7 @@
       "tagline": "Terminal-based coding agent powered by Grok 4.5 that plans, builds, tests, and deploys across any codebase with parallel subagents and plugin support.",
       "url": "https://x.ai/cli",
       "repoUrl": "https://github.com/xai-org/grok-build",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=x.ai&sz=64",
       "stars": 28094,
       "license": "Apache-2.0",
       "categories": [
@@ -1647,8 +1525,7 @@
       ],
       "alternativeTo": [
         "claude-code",
-        "codex",
-        "warp"
+        "codex"
       ]
     },
     {
@@ -1657,7 +1534,7 @@
       "tagline": "Desktop and mobile app that runs Claude Code, Codex, OpenCode, Pi and 30+ other coding agents in parallel, with editor, terminals, diffs and pull requests.",
       "url": "https://paseo.sh/",
       "repoUrl": "https://github.com/getpaseo/paseo",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=paseo.sh&sz=64",
       "stars": 26951,
       "license": "Apache-2.0",
       "categories": [
@@ -1678,7 +1555,7 @@
       "tagline": "Zulip is an open-source team chat app that uses threaded conversations to keep communication organized and efficient for teams of all sizes.",
       "url": "https://zulip.com/",
       "repoUrl": "https://github.com/zulip/zulip",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=zulip.com&sz=64",
       "stars": 26376,
       "license": "Apache-2.0",
       "categories": [
@@ -1688,9 +1565,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "microsoft-teams",
-        "slack",
-        "twist"
+        "microsoft-teams"
       ]
     },
     {
@@ -1699,7 +1574,7 @@
       "tagline": "Open source front-end for YouTube that strips out ads, tracking, and algorithmic distractions while letting you subscribe to channels and manage playlists.",
       "url": "https://invidious.io/",
       "repoUrl": "https://github.com/iv-org/invidious",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=invidious.io&sz=64",
       "stars": 26302,
       "license": "AGPL-3.0",
       "categories": [
@@ -1718,7 +1593,7 @@
       "tagline": "Open-source integration platform for seamless workflow automation. Connect apps, automate tasks, and boost productivity effortlessly.",
       "url": "https://activepieces.com/",
       "repoUrl": "https://github.com/activepieces/activepieces",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=activepieces.com&sz=64",
       "stars": 25856,
       "license": "MIT",
       "categories": [
@@ -1728,9 +1603,7 @@
         "AI Agent Platforms"
       ],
       "alternativeTo": [
-        "n8n",
-        "make",
-        "azure-logic-apps"
+        "n8n"
       ]
     },
     {
@@ -1739,7 +1612,7 @@
       "tagline": "Open source music server that streams your personal library via a web player or any Subsonic-compatible mobile app on iOS and Android.",
       "url": "https://www.navidrome.org/",
       "repoUrl": "https://github.com/navidrome/navidrome",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=www.navidrome.org&sz=64",
       "stars": 25150,
       "license": "GPL-3.0",
       "categories": [
@@ -1749,9 +1622,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "youtube",
-        "spotify",
-        "youtube-music"
+        "youtube"
       ]
     },
     {
@@ -1760,7 +1631,7 @@
       "tagline": "Open-source no-code platform for creating tailored business applications quickly, with full customization and easy deployment options.",
       "url": "https://www.nocobase.com/",
       "repoUrl": "https://github.com/nocobase/nocobase",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=www.nocobase.com&sz=64",
       "stars": 25115,
       "license": "",
       "categories": [
@@ -1770,9 +1641,7 @@
         "Low-Code/No-Code Platforms"
       ],
       "alternativeTo": [
-        "airtable",
-        "appian",
-        "power-apps"
+        "airtable"
       ]
     },
     {
@@ -1781,7 +1650,7 @@
       "tagline": "Desktop app for teams to run AI agents across 50+ LLMs, share skills and MCP servers org-wide, and automate browser tasks with your own keys.",
       "url": "https://openworklabs.com/",
       "repoUrl": "https://github.com/different-ai/openwork",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=openworklabs.com&sz=64",
       "stars": 24663,
       "license": "MIT",
       "categories": [
@@ -1791,8 +1660,7 @@
       ],
       "alternativeTo": [
         "grok-bot",
-        "chatgpt-work",
-        "claude-cowork"
+        "chatgpt-work"
       ]
     },
     {
@@ -1801,7 +1669,7 @@
       "tagline": "A secure web browser that blocks ads and trackers, protects privacy, and loads pages faster while saving data and battery life.",
       "url": "https://brave.com/",
       "repoUrl": "https://github.com/brave/brave-browser",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=brave.com&sz=64",
       "stars": 24384,
       "license": "MPL-2.0",
       "categories": [
@@ -1812,8 +1680,7 @@
       ],
       "alternativeTo": [
         "firefox",
-        "arc",
-        "dia"
+        "arc"
       ]
     },
     {
@@ -1822,7 +1689,7 @@
       "tagline": "Privacy-first task manager combining task lists, Kanban, Pomodoro timers, time tracking, and integrations with GitHub, GitLab, and Jira. No account required, works offline.",
       "url": "https://super-productivity.com/",
       "repoUrl": "https://github.com/super-productivity/super-productivity",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=super-productivity.com&sz=64",
       "stars": 24317,
       "license": "MIT",
       "categories": [
@@ -1832,8 +1699,7 @@
       ],
       "alternativeTo": [
         "monday",
-        "clickup",
-        "asana"
+        "clickup"
       ]
     },
     {
@@ -1842,7 +1708,7 @@
       "tagline": "Chromium-based desktop browser with default ad and tracker blocking, no analytics, native !bangs, split view, and full MV2 extension support.",
       "url": "https://helium.computer/",
       "repoUrl": "https://github.com/imputnet/helium",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=helium.computer&sz=64",
       "stars": 23321,
       "license": "GPL-3.0",
       "categories": [
@@ -1853,8 +1719,7 @@
       ],
       "alternativeTo": [
         "firefox",
-        "arc",
-        "dia"
+        "arc"
       ]
     },
     {
@@ -1863,7 +1728,7 @@
       "tagline": "Monitor logs, metrics, and traces with an open-source observability platform. Achieve petabyte scale with 140x lower storage costs and high performance.",
       "url": "https://openobserve.ai/",
       "repoUrl": "https://github.com/openobserve/openobserve",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=openobserve.ai&sz=64",
       "stars": 23277,
       "license": "AGPL-3.0",
       "categories": [
@@ -1873,9 +1738,7 @@
         "Low-Code/No-Code Platforms"
       ],
       "alternativeTo": [
-        "solarwinds",
-        "datadog",
-        "splunk"
+        "solarwinds"
       ]
     },
     {
@@ -1884,7 +1747,7 @@
       "tagline": "A lightweight, natively built editor. Open source and free forever. Develop any project using any language at speeds like never before.",
       "url": "https://codeedit.app/",
       "repoUrl": "https://github.com/codeeditapp/codeedit",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=codeedit.app&sz=64",
       "stars": 23149,
       "license": "MIT",
       "categories": [
@@ -1895,8 +1758,7 @@
       ],
       "alternativeTo": [
         "cursor",
-        "antigravity",
-        "kiro"
+        "antigravity"
       ]
     },
     {
@@ -1905,7 +1767,7 @@
       "tagline": "Create full-stack AI applications using any model or tool. Run entirely on your machine with complete privacy, flexibility, and control over your code.",
       "url": "https://www.dyad.sh/",
       "repoUrl": "https://github.com/dyad-sh/dyad",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=www.dyad.sh&sz=64",
       "stars": 22518,
       "license": "Apache-2.0",
       "categories": [
@@ -1915,9 +1777,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "lovable",
-        "base44",
-        "v0"
+        "lovable"
       ]
     },
     {
@@ -1926,7 +1786,7 @@
       "tagline": "Self-hosted wiki platform for enterprise teams with real-time collaboration, built-in AI, SSO, RBAC permissions, and compliance support for ITAR, FedRAMP, and GDPR.",
       "url": "https://docmost.com/",
       "repoUrl": "https://github.com/docmost/docmost",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=docmost.com&sz=64",
       "stars": 22503,
       "license": "AGPL-3.0",
       "categories": [
@@ -1947,7 +1807,7 @@
       "tagline": "Open-source platform combining powerful database capabilities with a user-friendly spreadsheet interface for efficient data management and collaboration.",
       "url": "https://teable.io/",
       "repoUrl": "https://github.com/teableio/teable",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=teable.io&sz=64",
       "stars": 22051,
       "license": "AGPL-3.0",
       "categories": [
@@ -1958,8 +1818,7 @@
       ],
       "alternativeTo": [
         "airtable",
-        "excel",
-        "google-sheets"
+        "excel"
       ]
     },
     {
@@ -1968,7 +1827,7 @@
       "tagline": "No-code platform for building AI agents and RPA workflows that automate repetitive business tasks across finance, HR, sales, and operations.",
       "url": "https://github.com/automaapp/automa",
       "repoUrl": "https://github.com/automaapp/automa",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
       "stars": 21737,
       "license": "",
       "categories": [
@@ -1978,30 +1837,7 @@
         "AI Agent Platforms"
       ],
       "alternativeTo": [
-        "n8n",
-        "appian",
-        "make"
-      ]
-    },
-    {
-      "slug": "kodi",
-      "name": "Kodi",
-      "tagline": "Plays videos, music, TV shows, photos, and games from a single interface, with live TV, PVR recording, and broad format support across devices.",
-      "url": "https://kodi.tv/",
-      "repoUrl": "https://github.com/xbmc/xbmc",
-      "favicon": "",
-      "stars": 21591,
-      "license": "",
-      "categories": [
-        "media server",
-        "Media Servers",
-        "AI Agent Platforms",
-        "Low-Code/No-Code Platforms"
-      ],
-      "alternativeTo": [
-        "netflix",
-        "amazon-prime",
-        "stremio"
+        "n8n"
       ]
     },
     {
@@ -2010,7 +1846,7 @@
       "tagline": "Open-source Kanban board solution offering visual task management, self-hosting capabilities, and robust security features for teams and individuals.",
       "url": "https://wekan.fi/",
       "repoUrl": "https://github.com/wekan/wekan",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=wekan.fi&sz=64",
       "stars": 21184,
       "license": "MIT",
       "categories": [
@@ -2031,7 +1867,7 @@
       "tagline": "Manages a team of AI agents across your company, with every agent, skill, memory, and connector stored as versioned files in a git repo you own and self-host.",
       "url": "https://kortix.com/",
       "repoUrl": "https://github.com/kortix-ai/CompanyOS",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=kortix.com&sz=64",
       "stars": 20854,
       "license": "Elastic-2.0",
       "categories": [
@@ -2040,9 +1876,7 @@
         "AI Agent Platforms"
       ],
       "alternativeTo": [
-        "grok-bot",
-        "openai-dots",
-        "manus"
+        "grok-bot"
       ]
     },
     {
@@ -2051,7 +1885,7 @@
       "tagline": "A free, open source note-taking app built on plain Markdown files, Git version control, and direct AI model integration. No account required.",
       "url": "https://tolaria.md/",
       "repoUrl": "https://github.com/refactoringhq/tolaria",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=tolaria.md&sz=64",
       "stars": 20662,
       "license": "AGPL-3.0",
       "categories": [
@@ -2062,8 +1896,7 @@
       ],
       "alternativeTo": [
         "obsidian",
-        "onenote",
-        "apple-notes"
+        "onenote"
       ]
     },
     {
@@ -2072,7 +1905,7 @@
       "tagline": "Open-source platform to collect, organize, and preserve webpages with powerful collaboration features",
       "url": "https://linkwarden.app/",
       "repoUrl": "https://github.com/linkwarden/linkwarden",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=linkwarden.app&sz=64",
       "stars": 20607,
       "license": "AGPL-3.0",
       "categories": [
@@ -2082,9 +1915,7 @@
         "Low-Code/No-Code Platforms"
       ],
       "alternativeTo": [
-        "pocket",
-        "raindrop",
-        "readwise-reader"
+        "pocket"
       ]
     },
     {
@@ -2093,7 +1924,7 @@
       "tagline": "Autonomous AI agent framework that operates on its own sandboxed computer, creates tools dynamically, manages memory, and executes multi-step workflows with full transparency.",
       "url": "https://www.agent-zero.ai/",
       "repoUrl": "https://github.com/agent0ai/agent-zero",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=www.agent-zero.ai&sz=64",
       "stars": 20046,
       "license": "MIT",
       "categories": [
@@ -2102,9 +1933,7 @@
         "AI Agent Platforms"
       ],
       "alternativeTo": [
-        "grok-bot",
-        "openai-dots",
-        "manus"
+        "grok-bot"
       ]
     },
     {
@@ -2113,7 +1942,7 @@
       "tagline": "Open-source desktop music player for Windows, macOS, and Linux. Search artists and tracks across multiple sources, build playlists, and listen without ads or tracking.",
       "url": "https://nuclearplayer.com/",
       "repoUrl": "https://github.com/nukeop/nuclear",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=nuclearplayer.com&sz=64",
       "stars": 19059,
       "license": "AGPL-3.0",
       "categories": [
@@ -2123,9 +1952,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "youtube",
-        "spotify",
-        "youtube-music"
+        "youtube"
       ]
     },
     {
@@ -2134,7 +1961,7 @@
       "tagline": "Mac-native Photoshop alternative built around compositing and post-processing workflows, with layers, masks, blend modes, filters, and background removal.",
       "url": "https://robbietilton.com/compositor",
       "repoUrl": "https://github.com/robbietilton/Compositor",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=robbietilton.com&sz=64",
       "stars": 19024,
       "license": "MIT",
       "categories": [
@@ -2144,9 +1971,7 @@
         "Low-Code/No-Code Platforms"
       ],
       "alternativeTo": [
-        "photoshop",
-        "affinity-photo",
-        "pixelmator-pro"
+        "photoshop"
       ]
     },
     {
@@ -2155,7 +1980,7 @@
       "tagline": "Full-featured project management platform with Gantt charts, agile boards, time tracking, and team collaboration. Self-host or use managed cloud hosting.",
       "url": "https://openproject.org/",
       "repoUrl": "https://github.com/opf/openproject",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=openproject.org&sz=64",
       "stars": 17957,
       "license": "GPL-3.0",
       "categories": [
@@ -2176,7 +2001,7 @@
       "tagline": "Leon is an AI-powered virtual assistant that lives on your server, automating tasks and managing your digital life with privacy and customization.",
       "url": "https://getleon.ai/",
       "repoUrl": "https://github.com/leon-ai/leon",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=getleon.ai&sz=64",
       "stars": 17754,
       "license": "MIT",
       "categories": [
@@ -2185,8 +2010,7 @@
         "Low-Code/No-Code Platforms"
       ],
       "alternativeTo": [
-        "chatgpt",
-        "instinct"
+        "chatgpt"
       ]
     },
     {
@@ -2195,7 +2019,7 @@
       "tagline": "Self-hostable NotebookLM alternative that lets teams build searchable knowledge bases from diverse sources, with support for any LLM and no data limits.",
       "url": "https://www.surfsense.com/",
       "repoUrl": "https://github.com/modsetter/surfsense",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=www.surfsense.com&sz=64",
       "stars": 17323,
       "license": "Apache-2.0",
       "categories": [
@@ -2205,9 +2029,7 @@
         "AI Agent Platforms"
       ],
       "alternativeTo": [
-        "perplexity",
-        "notebooklm",
-        "chatpdf"
+        "perplexity"
       ]
     },
     {
@@ -2216,7 +2038,7 @@
       "tagline": "Ceph provides unified object, block, and file storage from a single cluster built on commodity hardware.",
       "url": "https://ceph.io/",
       "repoUrl": "https://github.com/ceph/ceph",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=ceph.io&sz=64",
       "stars": 17288,
       "license": "",
       "categories": [
@@ -2226,9 +2048,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "amazon-s3",
-        "azure-blob-storage",
-        "cloudflare-r2"
+        "amazon-s3"
       ]
     },
     {
@@ -2237,7 +2057,7 @@
       "tagline": "Desktop app for macOS and Linux that orchestrates multiple AI coding agents simultaneously, each in its own isolated Git worktree, so you can work on many tasks at once.",
       "url": "https://paradev.com/",
       "repoUrl": "https://github.com/ParadevAI/Paradev",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=paradev.com&sz=64",
       "stars": 17113,
       "license": "MIT",
       "categories": [
@@ -2247,9 +2067,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "codex",
-        "conductor",
-        "kiro"
+        "codex"
       ]
     },
     {
@@ -2258,7 +2076,7 @@
       "tagline": "Transform document collaboration with real-time editing, version control, and secure sharing features that enhance team productivity and communication.",
       "url": "https://docs.la-suite.eu/",
       "repoUrl": "https://github.com/suitenumerique/docs",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=docs.la-suite.eu&sz=64",
       "stars": 17021,
       "license": "MIT",
       "categories": [
@@ -2279,7 +2097,7 @@
       "tagline": "Self-hostable desktop app that runs a coordinated team of AI agents to browse the web, manage files, execute terminal commands, and complete complex workflows.",
       "url": "https://www.eigent.ai/",
       "repoUrl": "https://github.com/eigent-ai/eigent",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=www.eigent.ai&sz=64",
       "stars": 15965,
       "license": "Apache-2.0",
       "categories": [
@@ -2289,8 +2107,7 @@
       ],
       "alternativeTo": [
         "grok-bot",
-        "chatgpt-work",
-        "openai-dots"
+        "chatgpt-work"
       ]
     },
     {
@@ -2299,7 +2116,7 @@
       "tagline": "Free, open-source video editor supporting 4K resolution, hundreds of formats, and professional features like Blackmagic Design integration across Windows, Mac, and Linux.",
       "url": "https://www.shotcut.org/",
       "repoUrl": "https://github.com/mltframework/shotcut",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=www.shotcut.org&sz=64",
       "stars": 15860,
       "license": "GPL-3.0",
       "categories": [
@@ -2320,7 +2137,7 @@
       "tagline": "AITable.ai offers a visual database platform that simplifies workflow automation and connects to over 6,000 apps through integrations like Zapier and Make.",
       "url": "https://github.com/apitable/apitable",
       "repoUrl": "https://github.com/apitable/apitable",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
       "stars": 15690,
       "license": "AGPL-3.0",
       "categories": [
@@ -2330,9 +2147,7 @@
         "Low-Code/No-Code Platforms"
       ],
       "alternativeTo": [
-        "airtable",
-        "glide",
-        "coda"
+        "airtable"
       ]
     },
     {
@@ -2341,7 +2156,7 @@
       "tagline": "Open source file sync and sharing platform with custom properties, AI automation, collaborative editing, and enterprise-grade security for teams.",
       "url": "https://seafile.com/",
       "repoUrl": "https://github.com/haiwen/seafile",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=seafile.com&sz=64",
       "stars": 15515,
       "license": "",
       "categories": [
@@ -2351,9 +2166,7 @@
         "AI Agent Platforms"
       ],
       "alternativeTo": [
-        "google-drive",
-        "proton-drive",
-        "dropbox"
+        "google-drive"
       ]
     },
     {
@@ -2362,7 +2175,7 @@
       "tagline": "Create your own video hosting platform with PeerTube - a free, open-source alternative to YouTube. Join 600,000+ videos across 1,000+ interconnected platforms without ads or tracking.",
       "url": "https://joinpeertube.org/",
       "repoUrl": "https://github.com/chocobozzz/peertube",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=joinpeertube.org&sz=64",
       "stars": 15444,
       "license": "AGPL-3.0",
       "categories": [
@@ -2381,7 +2194,7 @@
       "tagline": "Manages multiple AI coding agents in parallel, tracking branches, CI results, and review comments so you can merge work without babysitting each session.",
       "url": "https://orchestrator.inc/",
       "repoUrl": "https://github.com/OrchestratorInc/agent-orchestrator",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=orchestrator.inc&sz=64",
       "stars": 15425,
       "license": "Apache-2.0",
       "categories": [
@@ -2401,7 +2214,7 @@
       "tagline": "End-to-end encrypted note-taking app with zero-knowledge architecture, cross-device sync, web clipper, and a self-hostable sync server.",
       "url": "https://notesnook.com/",
       "repoUrl": "https://github.com/streetwriters/notesnook",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=notesnook.com&sz=64",
       "stars": 14997,
       "license": "GPL-3.0",
       "categories": [
@@ -2422,7 +2235,7 @@
       "tagline": "Filestash is an open-source file manager that integrates with multiple storage backends, authentication systems, and offers customization options.",
       "url": "https://www.filestash.app/",
       "repoUrl": "https://github.com/mickael-kerjean/filestash",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=www.filestash.app&sz=64",
       "stars": 14951,
       "license": "AGPL-3.0",
       "categories": [
@@ -2432,9 +2245,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "google-drive",
-        "dropbox",
-        "microsoft-onedrive"
+        "google-drive"
       ]
     },
     {
@@ -2443,7 +2254,7 @@
       "tagline": "Self-hosted automation tool that connects your apps and services, enabling powerful integrations and efficient data flow across your ecosystem.",
       "url": "https://automatisch.io/",
       "repoUrl": "",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=automatisch.io&sz=64",
       "stars": 14040,
       "license": "",
       "categories": [
@@ -2453,9 +2264,7 @@
         "Low-Code/No-Code Platforms"
       ],
       "alternativeTo": [
-        "n8n",
-        "make",
-        "azure-logic-apps"
+        "n8n"
       ]
     },
     {
@@ -2464,7 +2273,7 @@
       "tagline": "Desktop app that lets multiple AI agents collaborate as a team, using your existing ChatGPT, Claude, Gemini, or Grok plans, with workspaces and conversations stored locally.",
       "url": "https://openbot.run/",
       "repoUrl": "https://github.com/nightly-labs/openbot",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=openbot.run&sz=64",
       "stars": 14005,
       "license": "Other",
       "categories": [
@@ -2474,8 +2283,7 @@
       ],
       "alternativeTo": [
         "grok-bot",
-        "chatgpt-work",
-        "openai-dots"
+        "chatgpt-work"
       ]
     },
     {
@@ -2484,7 +2292,7 @@
       "tagline": "Open-source platform for encrypted communication, file sharing, and collaboration based on the Matrix protocol.",
       "url": "https://element.io/",
       "repoUrl": "https://github.com/element-hq/element-web",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=element.io&sz=64",
       "stars": 13689,
       "license": "AGPL-3.0",
       "categories": [
@@ -2495,8 +2303,7 @@
       ],
       "alternativeTo": [
         "microsoft-teams",
-        "discord",
-        "slack"
+        "discord"
       ]
     },
     {
@@ -2505,7 +2312,7 @@
       "tagline": "Free, open-source macOS dictation app that transcribes speech locally, polishes output with an on-device AI model, and adapts tone to whichever app you're typing into.",
       "url": "https://altic.dev/fluid",
       "repoUrl": "https://github.com/altic-dev/FluidVoice",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=altic.dev&sz=64",
       "stars": 13438,
       "license": "GPL-3.0",
       "categories": [
@@ -2515,9 +2322,7 @@
         "Low-Code/No-Code Platforms"
       ],
       "alternativeTo": [
-        "wisprflow",
-        "aqua-voice",
-        "typeless"
+        "wisprflow"
       ]
     },
     {
@@ -2526,7 +2331,7 @@
       "tagline": "Self-hosted web article archiving tool that extracts content for comfortable reading. Import from Pocket, Instapaper. Open source with API access.",
       "url": "https://wallabag.org/",
       "repoUrl": "https://github.com/wallabag/wallabag",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=wallabag.org&sz=64",
       "stars": 13085,
       "license": "MIT",
       "categories": [
@@ -2536,9 +2341,7 @@
         "Low-Code/No-Code Platforms"
       ],
       "alternativeTo": [
-        "pocket",
-        "raindrop",
-        "readwise-reader"
+        "pocket"
       ]
     },
     {
@@ -2547,7 +2350,7 @@
       "tagline": "Self-hosted Kanban board for agile teams. Unlimited boards, real-time sync, GDPR-compliant, and available as a free Community Edition or paid Pro.",
       "url": "https://planka.app/",
       "repoUrl": "https://github.com/plankanban/planka",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=planka.app&sz=64",
       "stars": 12736,
       "license": "",
       "categories": [
@@ -2568,7 +2371,7 @@
       "tagline": "Open-source software designed to streamline tasks, boost productivity, and enhance collaboration for teams of all types, including those with ADHD and neurodiversity.",
       "url": "https://leantime.io/",
       "repoUrl": "https://github.com/leantime/leantime",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=leantime.io&sz=64",
       "stars": 12192,
       "license": "AGPL-3.0",
       "categories": [
@@ -2589,7 +2392,7 @@
       "tagline": "A versatile data management platform combining spreadsheet simplicity with relational database capabilities for efficient data organization and analysis.",
       "url": "https://www.getgrist.com/",
       "repoUrl": "https://github.com/gristlabs/grist-core",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=www.getgrist.com&sz=64",
       "stars": 12164,
       "license": "Apache-2.0",
       "categories": [
@@ -2600,8 +2403,7 @@
       ],
       "alternativeTo": [
         "airtable",
-        "excel",
-        "google-sheets"
+        "excel"
       ]
     },
     {
@@ -2610,7 +2412,7 @@
       "tagline": "Minimal, fast bookmark manager with automatic metadata fetching, archiving, multi-user support, and browser extensions. Easy Docker setup with SQLite.",
       "url": "https://linkding.link/",
       "repoUrl": "https://github.com/sissbruecker/linkding",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=linkding.link&sz=64",
       "stars": 11493,
       "license": "MIT",
       "categories": [
@@ -2620,9 +2422,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "pocket",
-        "raindrop",
-        "readwise-reader"
+        "pocket"
       ]
     },
     {
@@ -2631,7 +2431,7 @@
       "tagline": "The next generation of open-source AI-powered card notes designed to help you quickly capture and organize inspiration so that ideas never run out.",
       "url": "https://blinko.space/",
       "repoUrl": "https://github.com/blinkospace/blinko",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=blinko.space&sz=64",
       "stars": 11277,
       "license": "GPL-3.0",
       "categories": [
@@ -2642,8 +2442,7 @@
       ],
       "alternativeTo": [
         "notion",
-        "obsidian",
-        "evernote"
+        "obsidian"
       ]
     },
     {
@@ -2652,7 +2451,7 @@
       "tagline": "Free, open-source instant messaging and VoIP platform with full Markdown support, voice/video calls, moderation tools, and self-hosting options for communities.",
       "url": "https://fluxer.app/",
       "repoUrl": "https://github.com/fluxerapp/fluxer",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=fluxer.app&sz=64",
       "stars": 11253,
       "license": "AGPL-3.0",
       "categories": [
@@ -2662,9 +2461,7 @@
         "Low-Code/No-Code Platforms"
       ],
       "alternativeTo": [
-        "discord",
-        "slack",
-        "chanty"
+        "discord"
       ]
     },
     {
@@ -2673,7 +2470,7 @@
       "tagline": "Free and open source painting program built by artists for artists. Features professional brushes, layers, animation tools, and drawing assistants for all skill levels.",
       "url": "https://krita.org/en/",
       "repoUrl": "https://github.com/kde/krita",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=krita.org&sz=64",
       "stars": 10862,
       "license": "GPL-3.0",
       "categories": [
@@ -2683,8 +2480,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "photoshop",
-        "pixelmator-pro"
+        "photoshop"
       ]
     },
     {
@@ -2693,7 +2489,7 @@
       "tagline": "A Figma-compatible design editor with built-in AI chat, headless CLI, real-time P2P collaboration, and a Vue SDK for building custom editors. No account needed.",
       "url": "https://openpencil.dev/",
       "repoUrl": "https://github.com/open-pencil/open-pencil",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=openpencil.dev&sz=64",
       "stars": 10298,
       "license": "MIT",
       "categories": [
@@ -2714,7 +2510,7 @@
       "tagline": "Self-hosted project management platform with visual task management, data privacy, and complete control over customization - built by developers for developers.",
       "url": "https://kaneo.app/",
       "repoUrl": "https://github.com/usekaneo/kaneo",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=kaneo.app&sz=64",
       "stars": 9965,
       "license": "MIT",
       "categories": [
@@ -2735,7 +2531,7 @@
       "tagline": "Create professional diagrams online or offline with security-first approach. No registration needed. Works with Google Drive, SharePoint, Atlassian, and more.",
       "url": "https://www.drawio.com/",
       "repoUrl": "https://github.com/jgraph/drawio",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=www.drawio.com&sz=64",
       "stars": 9725,
       "license": "Apache-2.0",
       "categories": [
@@ -2745,9 +2541,7 @@
         "Low-Code/No-Code Platforms"
       ],
       "alternativeTo": [
-        "miro",
-        "microsoft-visio",
-        "lucidchart"
+        "miro"
       ]
     },
     {
@@ -2756,7 +2550,7 @@
       "tagline": "Open-source answer engine that dynamically generates UI components while providing AI-powered responses, combining conversational AI with interactive interfaces.",
       "url": "https://morphic.sh/",
       "repoUrl": "https://github.com/miurla/morphic",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=morphic.sh&sz=64",
       "stars": 9388,
       "license": "Apache-2.0",
       "categories": [
@@ -2777,7 +2571,7 @@
       "tagline": "A local-first, encrypted workspace for notes, tasks, databases, and chats. Your data stays on your device, syncs peer-to-peer, and never passes through a central server.",
       "url": "https://anytype.io/",
       "repoUrl": "https://github.com/anyproto/anytype-ts",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=anytype.io&sz=64",
       "stars": 9178,
       "license": "",
       "categories": [
@@ -2788,8 +2582,7 @@
       ],
       "alternativeTo": [
         "notion",
-        "obsidian",
-        "apple-notes"
+        "obsidian"
       ]
     },
     {
@@ -2798,7 +2591,7 @@
       "tagline": "Track issues, ideas, and projects with a modern kanban board that's fast and straightforward. Free for 1000 cards, then $20/month for unlimited use.",
       "url": "https://www.fizzy.do/",
       "repoUrl": "https://github.com/basecamp/fizzy",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=www.fizzy.do&sz=64",
       "stars": 8326,
       "license": "",
       "categories": [
@@ -2819,7 +2612,7 @@
       "tagline": "Desktop 2D graphics editor combining pixel art tools, vector drawing, frame-by-frame animation, and a node graph workflow for procedural, non-destructive editing.",
       "url": "https://pixieditor.net/",
       "repoUrl": "https://github.com/pixieditor/pixieditor",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=pixieditor.net&sz=64",
       "stars": 8186,
       "license": "LGPL-3.0",
       "categories": [
@@ -2829,9 +2622,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "photoshop",
-        "affinity-photo",
-        "aseprite"
+        "photoshop"
       ]
     },
     {
@@ -2840,7 +2631,7 @@
       "tagline": "Open-source collaboration suite offering encrypted document editing, file sharing, and team workspaces with complete privacy protection.",
       "url": "https://cryptpad.org/",
       "repoUrl": "https://github.com/cryptpad/cryptpad",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=cryptpad.org&sz=64",
       "stars": 8117,
       "license": "AGPL-3.0",
       "categories": [
@@ -2861,7 +2652,7 @@
       "tagline": "AI coding harness that runs inside your terminal, mixes LLMs per task, and uses multi-agent architecture to handle large codebases without bloating context.",
       "url": "https://forgecode.dev/",
       "repoUrl": "https://github.com/tailcallhq/forgecode",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=forgecode.dev&sz=64",
       "stars": 7640,
       "license": "Apache-2.0",
       "categories": [
@@ -2882,7 +2673,7 @@
       "tagline": "Open-source online editor for documents, spreadsheets, presentations, and PDFs. Features real-time collaboration, AI integration, and accessibility tools.",
       "url": "https://github.com/onlyoffice/documentserver",
       "repoUrl": "https://github.com/onlyoffice/documentserver",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
       "stars": 7191,
       "license": "AGPL-3.0",
       "categories": [
@@ -2892,9 +2683,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "microsoft-365",
-        "google-workspace",
-        "superhuman-docs"
+        "microsoft-365"
       ]
     },
     {
@@ -2903,7 +2692,7 @@
       "tagline": "Create data-driven websites and reports using SQL and Markdown, with automatic visualizations and interactive elements.",
       "url": "https://evidence.dev/",
       "repoUrl": "https://github.com/evidence-dev/evidence",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=evidence.dev&sz=64",
       "stars": 7166,
       "license": "MIT",
       "categories": [
@@ -2913,9 +2702,7 @@
         "Low-Code/No-Code Platforms"
       ],
       "alternativeTo": [
-        "power-bi",
-        "airplane",
-        "tableau"
+        "power-bi"
       ]
     },
     {
@@ -2924,7 +2711,7 @@
       "tagline": "A free, open-source video editor for Linux, Mac, and Windows with animation, effects, multi-track editing, and 3D title rendering.",
       "url": "https://www.openshot.org/",
       "repoUrl": "https://github.com/OpenShot/openshot-qt",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=www.openshot.org&sz=64",
       "stars": 6876,
       "license": "GPL-3.0",
       "categories": [
@@ -2945,7 +2732,7 @@
       "tagline": "A low-code platform for creating robust backends, complete with a spreadsheet UI for easy data management and custom functions.",
       "url": "https://rowy.io/",
       "repoUrl": "https://github.com/buildship-ai/rowy",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=rowy.io&sz=64",
       "stars": 6843,
       "license": "Apache-2.0",
       "categories": [
@@ -2955,9 +2742,7 @@
         "Low-Code/No-Code Platforms"
       ],
       "alternativeTo": [
-        "airtable",
-        "glide",
-        "retool"
+        "airtable"
       ]
     },
     {
@@ -2966,7 +2751,7 @@
       "tagline": "Team chat app with inline threads, mention-based sharing, a unified inbox for chat and email, and an AI agent that works across your full workspace.",
       "url": "https://macro.com/channels/",
       "repoUrl": "https://github.com/macro-inc/macro",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=macro.com&sz=64",
       "stars": 6749,
       "license": "AGPL-3.0",
       "categories": [
@@ -2977,8 +2762,7 @@
       ],
       "alternativeTo": [
         "microsoft-teams",
-        "discord",
-        "slack"
+        "discord"
       ]
     },
     {
@@ -2987,7 +2771,7 @@
       "tagline": "Collaborative markdown documents with real-time CRDT editing, AI agent cursors, mention linking, and built-in properties tied to your tasks, channels, and email.",
       "url": "https://macro.com/documents/",
       "repoUrl": "https://github.com/macro-inc/macro",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=macro.com&sz=64",
       "stars": 6749,
       "license": "AGPL-3.0",
       "categories": [
@@ -3008,7 +2792,7 @@
       "tagline": "Task manager built for engineering teams, combining status tracking, priority management, GitHub integration, and AI agents that can close tasks automatically.",
       "url": "https://macro.com/tasks/",
       "repoUrl": "https://github.com/macro-inc/macro",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=macro.com&sz=64",
       "stars": 6749,
       "license": "AGPL-3.0",
       "categories": [
@@ -3019,8 +2803,7 @@
       ],
       "alternativeTo": [
         "linear",
-        "clickup",
-        "asana"
+        "clickup"
       ]
     },
     {
@@ -3029,7 +2812,7 @@
       "tagline": "Cross-platform note-taking app with end-to-end encryption, offline access, and powerful organization features for privacy-conscious users.",
       "url": "https://standardnotes.com/",
       "repoUrl": "https://github.com/standardnotes/app",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=standardnotes.com&sz=64",
       "stars": 6746,
       "license": "AGPL-3.0",
       "categories": [
@@ -3040,8 +2823,7 @@
       ],
       "alternativeTo": [
         "obsidian",
-        "onenote",
-        "apple-notes"
+        "onenote"
       ]
     },
     {
@@ -3050,7 +2832,7 @@
       "tagline": "A self-hosted, browser-based note-taking system that turns plain Markdown pages into a queryable, scriptable knowledge base you control.",
       "url": "https://silverbullet.md/",
       "repoUrl": "https://github.com/silverbulletmd/silverbullet",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=silverbullet.md&sz=64",
       "stars": 6710,
       "license": "MIT",
       "categories": [
@@ -3061,8 +2843,7 @@
       ],
       "alternativeTo": [
         "notion",
-        "obsidian",
-        "logseq"
+        "obsidian"
       ]
     },
     {
@@ -3071,7 +2852,7 @@
       "tagline": "Monitors networks, servers, cloud services, IoT, and OT environments with no per-device licensing fees, available self-hosted or as a managed SaaS platform.",
       "url": "https://www.zabbix.com/",
       "repoUrl": "https://github.com/zabbix/zabbix",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=www.zabbix.com&sz=64",
       "stars": 6648,
       "license": "AGPL-3.0",
       "categories": [
@@ -3081,9 +2862,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "solarwinds",
-        "datadog",
-        "auvik"
+        "solarwinds"
       ]
     },
     {
@@ -3092,7 +2871,7 @@
       "tagline": "Free, open-source image editor with professional tools for photo manipulation, digital art creation, and graphic design. Cross-platform support.",
       "url": "https://www.gimp.org/",
       "repoUrl": "https://github.com/gnome/gimp",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=www.gimp.org&sz=64",
       "stars": 6641,
       "license": "",
       "categories": [
@@ -3102,9 +2881,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "photoshop",
-        "affinity-photo",
-        "pixelmator-pro"
+        "photoshop"
       ]
     },
     {
@@ -3113,7 +2890,7 @@
       "tagline": "Personal agent that chases invoices, preps client calls and cancels trials on real websites. Runs on your own computer with the AI provider you pick.",
       "url": "https://nod.n8n.io/",
       "repoUrl": "https://github.com/n8n-io/nod",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=nod.n8n.io&sz=64",
       "stars": 6508,
       "license": "Apache-2.0",
       "categories": [
@@ -3123,8 +2900,7 @@
       ],
       "alternativeTo": [
         "grok-bot",
-        "meta-muse",
-        "openai-dots"
+        "meta-muse"
       ]
     },
     {
@@ -3133,7 +2909,7 @@
       "tagline": "Self-hostable cloud file management and collaboration platform with an integrated office suite, zero-trust security, and GDPR compliance for teams and organizations.",
       "url": "https://opencloud.eu/",
       "repoUrl": "https://github.com/opencloud-eu/opencloud",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=opencloud.eu&sz=64",
       "stars": 6454,
       "license": "Apache-2.0",
       "categories": [
@@ -3143,9 +2919,7 @@
         "Low-Code/No-Code Platforms"
       ],
       "alternativeTo": [
-        "google-drive",
-        "proton-drive",
-        "dropbox"
+        "google-drive"
       ]
     },
     {
@@ -3154,7 +2928,7 @@
       "tagline": "Open-source platform for building databases, internal apps, and automated workflows without writing code. Available on cloud or self-hosted.",
       "url": "https://baserow.io/",
       "repoUrl": "https://github.com/baserow/baserow",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=baserow.io&sz=64",
       "stars": 6426,
       "license": "MIT",
       "categories": [
@@ -3165,8 +2939,7 @@
       ],
       "alternativeTo": [
         "airtable",
-        "excel",
-        "google-sheets"
+        "excel"
       ]
     },
     {
@@ -3175,7 +2948,7 @@
       "tagline": "Firefox-based browser with built-in ad blocking, oblivious DNS, zero telemetry, tree-style tabs, and no AI features sending your data anywhere.",
       "url": "https://www.waterfox.com/",
       "repoUrl": "https://github.com/BrowserWorks/waterfox",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=www.waterfox.com&sz=64",
       "stars": 6412,
       "license": "",
       "categories": [
@@ -3186,8 +2959,7 @@
       ],
       "alternativeTo": [
         "firefox",
-        "arc",
-        "dia"
+        "arc"
       ]
     },
     {
@@ -3196,7 +2968,7 @@
       "tagline": "Local-first IDE that runs multiple AI coding agents in parallel, supports plugins built in a single prompt, and lets any script or bot spawn work threads.",
       "url": "https://getbb.app/",
       "repoUrl": "https://github.com/get-bb/bb",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=getbb.app&sz=64",
       "stars": 6382,
       "license": "MIT",
       "categories": [
@@ -3206,9 +2978,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "qoder",
-        "conductor",
-        "kiro"
+        "qoder"
       ]
     },
     {
@@ -3217,7 +2987,7 @@
       "tagline": "Desktop app that runs 25+ coding agents simultaneously, each isolated in its own Git worktree, so you can orchestrate code changes without switching tools.",
       "url": "https://emdash.sh/",
       "repoUrl": "https://github.com/generalaction/emdash",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=emdash.sh&sz=64",
       "stars": 6339,
       "license": "Apache-2.0",
       "categories": [
@@ -3227,9 +2997,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "codex",
-        "conductor",
-        "kiro"
+        "codex"
       ]
     },
     {
@@ -3238,7 +3006,7 @@
       "tagline": "Self-serve analytics platform that transforms dbt models into interactive dashboards, enabling data-driven decisions across organizations.",
       "url": "https://lightdash.com/",
       "repoUrl": "https://github.com/lightdash/lightdash",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=lightdash.com&sz=64",
       "stars": 6275,
       "license": "MIT",
       "categories": [
@@ -3248,9 +3016,7 @@
         "AI Agent Platforms"
       ],
       "alternativeTo": [
-        "power-bi",
-        "tableau",
-        "looker"
+        "power-bi"
       ]
     },
     {
@@ -3259,7 +3025,7 @@
       "tagline": "A powerful, open-source task management platform for teams and individuals, offering customizable workflows and seamless integration.",
       "url": "https://vikunja.io/",
       "repoUrl": "https://github.com/go-vikunja/vikunja",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=vikunja.io&sz=64",
       "stars": 6254,
       "license": "AGPL-3.0",
       "categories": [
@@ -3280,7 +3046,7 @@
       "tagline": "Cross-platform non-linear video editor offering professional features for free. Edit videos on Linux, Windows, macOS, and BSD with advanced tools and effects.",
       "url": "https://kdenlive.org/",
       "repoUrl": "https://github.com/kde/kdenlive",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=kdenlive.org&sz=64",
       "stars": 6253,
       "license": "GPL-3.0",
       "categories": [
@@ -3301,7 +3067,7 @@
       "tagline": "Free kanban project management with unlimited boards, lists, and cards. Import Trello boards, collaborate with teams, and self-host for complete control.",
       "url": "https://kan.bn/",
       "repoUrl": "https://github.com/kanbn/kan",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=kan.bn&sz=64",
       "stars": 6111,
       "license": "AGPL-3.0",
       "categories": [
@@ -3322,7 +3088,7 @@
       "tagline": "Self-hosted project management web app built on Ruby on Rails with issue tracking, time logging, SCM integration, and multi-project support across any database.",
       "url": "https://www.redmine.org/",
       "repoUrl": "https://github.com/redmine/redmine",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=www.redmine.org&sz=64",
       "stars": 6104,
       "license": "GPL-2.0",
       "categories": [
@@ -3343,7 +3109,7 @@
       "tagline": "Discovers your network via SNMP, LLDP, and ARP, then builds and maintains L2/L3 topology diagrams, host inventories, and service dependency maps automatically.",
       "url": "https://scanopy.net/",
       "repoUrl": "https://github.com/scanopy/scanopy",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=scanopy.net&sz=64",
       "stars": 6040,
       "license": "AGPL-3.0",
       "categories": [
@@ -3353,9 +3119,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "solarwinds",
-        "auvik",
-        "paessler-prtg"
+        "solarwinds"
       ]
     },
     {
@@ -3364,7 +3128,7 @@
       "tagline": "Create customizable virtual workspaces for remote teams to interact naturally, host events, and collaborate through spontaneous conversations and scheduled meetings.",
       "url": "https://workadventu.re/",
       "repoUrl": "",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=workadventu.re&sz=64",
       "stars": 5966,
       "license": "",
       "categories": [
@@ -3374,9 +3138,7 @@
         "Low-Code/No-Code Platforms"
       ],
       "alternativeTo": [
-        "microsoft-teams",
-        "zoom",
-        "google-meet"
+        "microsoft-teams"
       ]
     },
     {
@@ -3385,7 +3147,7 @@
       "tagline": "A document management platform that helps you archive, organize, and search files with email ingestion, tagging capabilities, and powerful search functionality.",
       "url": "https://papra.app/",
       "repoUrl": "https://github.com/papra-hq/papra",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=papra.app&sz=64",
       "stars": 5792,
       "license": "AGPL-3.0",
       "categories": [
@@ -3396,8 +3158,7 @@
       ],
       "alternativeTo": [
         "google-drive",
-        "microsoft-365",
-        "dropbox"
+        "microsoft-365"
       ]
     },
     {
@@ -3406,7 +3167,7 @@
       "tagline": "Local-first collaboration platform combining real-time chat, rich text pages, databases, and file management in a single self-hostable workspace.",
       "url": "https://colanode.com/",
       "repoUrl": "https://github.com/colanode/colanode",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=colanode.com&sz=64",
       "stars": 5243,
       "license": "Apache-2.0",
       "categories": [
@@ -3427,7 +3188,7 @@
       "tagline": "A self-hosted tool that provides an intuitive, spreadsheet-style interface for viewing, editing, and querying PostgreSQL databases without technical expertise.",
       "url": "https://mathesar.org/",
       "repoUrl": "https://github.com/mathesar-foundation/mathesar",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=mathesar.org&sz=64",
       "stars": 5194,
       "license": "GPL-3.0",
       "categories": [
@@ -3437,9 +3198,7 @@
         "Low-Code/No-Code Platforms"
       ],
       "alternativeTo": [
-        "airtable",
-        "google-sheets",
-        "airplane"
+        "airtable"
       ]
     },
     {
@@ -3448,7 +3207,7 @@
       "tagline": "Self-contained distributed object storage with S3 API compatibility. Runs on minimal hardware, replicates data across 3 zones for maximum resilience.",
       "url": "https://garagehq.deuxfleurs.fr/",
       "repoUrl": "https://github.com/deuxfleurs-org/garage",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=garagehq.deuxfleurs.fr&sz=64",
       "stars": 4975,
       "license": "AGPL-3.0",
       "categories": [
@@ -3458,9 +3217,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "amazon-s3",
-        "azure-blob-storage",
-        "google-cloud-storage"
+        "amazon-s3"
       ]
     },
     {
@@ -3469,7 +3226,7 @@
       "tagline": "Install your own group chat system with @mentions, DMs, and mobile support. One-time purchase, no monthly fees. Includes full source code for customization.",
       "url": "https://once.com/campfire",
       "repoUrl": "https://github.com/basecamp/once-campfire",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=once.com&sz=64",
       "stars": 4867,
       "license": "MIT",
       "categories": [
@@ -3479,9 +3236,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "microsoft-teams",
-        "slack",
-        "twist"
+        "microsoft-teams"
       ]
     },
     {
@@ -3490,7 +3245,7 @@
       "tagline": "Complete free office suite compatible with Microsoft formats (.doc, .docx, .xls, .xlsx, .ppt, .pptx). Open source alternative with regular updates.",
       "url": "https://www.libreoffice.org/",
       "repoUrl": "https://github.com/libreoffice/core",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=www.libreoffice.org&sz=64",
       "stars": 4732,
       "license": "GPL-3.0",
       "categories": [
@@ -3501,8 +3256,7 @@
       ],
       "alternativeTo": [
         "microsoft-word",
-        "microsoft-365",
-        "microsoft-office"
+        "microsoft-365"
       ]
     },
     {
@@ -3511,7 +3265,7 @@
       "tagline": "IronCalc is an open-source, Rust-powered spreadsheet engine with .xlsx support, 300+ functions, and bindings for JavaScript and Python.",
       "url": "https://www.ironcalc.com/",
       "repoUrl": "https://github.com/ironcalc/ironcalc",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=www.ironcalc.com&sz=64",
       "stars": 4302,
       "license": "Apache-2.0",
       "categories": [
@@ -3521,8 +3275,7 @@
         "Low-Code/No-Code Platforms"
       ],
       "alternativeTo": [
-        "excel",
-        "google-sheets"
+        "excel"
       ]
     },
     {
@@ -3531,7 +3284,7 @@
       "tagline": "A powerful, open-source platform for building interactive dashboards and charts from multiple data sources without coding.",
       "url": "https://chartbrew.com/",
       "repoUrl": "https://github.com/chartbrew/chartbrew",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=chartbrew.com&sz=64",
       "stars": 4100,
       "license": "MIT",
       "categories": [
@@ -3541,9 +3294,7 @@
         "AI Agent Platforms"
       ],
       "alternativeTo": [
-        "power-bi",
-        "tableau",
-        "looker"
+        "power-bi"
       ]
     },
     {
@@ -3552,7 +3303,7 @@
       "tagline": "Cross-platform vector graphics editor with flexible drawing tools, Bezier curves, powerful text handling, and broad file format support for illustrators and designers.",
       "url": "https://inkscape.org/",
       "repoUrl": "",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=inkscape.org&sz=64",
       "stars": 4030,
       "license": "Other",
       "categories": [
@@ -3573,7 +3324,7 @@
       "tagline": "Cinny offers a simple, elegant, and secure interface for Matrix-based conversations, protected by end-to-end encryption.",
       "url": "https://cinny.in/",
       "repoUrl": "https://github.com/cinnyapp/cinny",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=cinny.in&sz=64",
       "stars": 4008,
       "license": "AGPL-3.0",
       "categories": [
@@ -3584,8 +3335,7 @@
       ],
       "alternativeTo": [
         "microsoft-teams",
-        "discord",
-        "slack"
+        "discord"
       ]
     },
     {
@@ -3594,7 +3344,7 @@
       "tagline": "SlateDB is an embedded storage engine that leverages object storage for durability, scalability, and simplified replication without the need for disk management.",
       "url": "https://slatedb.io/",
       "repoUrl": "https://github.com/slatedb/slatedb",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=slatedb.io&sz=64",
       "stars": 3711,
       "license": "Apache-2.0",
       "categories": [
@@ -3604,9 +3354,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "amazon-s3",
-        "supabase",
-        "azure-blob-storage"
+        "amazon-s3"
       ]
     },
     {
@@ -3615,7 +3363,7 @@
       "tagline": "Ryot is a versatile platform for effortlessly tracking media, fitness, and more, replacing manual methods like spreadsheets.",
       "url": "https://ryot.io/",
       "repoUrl": "https://github.com/ignisda/ryot",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=ryot.io&sz=64",
       "stars": 3683,
       "license": "GPL-3.0",
       "categories": [
@@ -3625,8 +3373,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "notion",
-        "google-keep"
+        "notion"
       ]
     },
     {
@@ -3635,7 +3382,7 @@
       "tagline": "Self-hostable group chat with servers, channels, voice, and moderation tools. No ads, no data mining, built under EU privacy law.",
       "url": "https://stoat.chat/",
       "repoUrl": "https://github.com/stoatchat/stoatchat",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=stoat.chat&sz=64",
       "stars": 3506,
       "license": "",
       "categories": [
@@ -3645,9 +3392,7 @@
         "Low-Code/No-Code Platforms"
       ],
       "alternativeTo": [
-        "discord",
-        "slack",
-        "telegram"
+        "discord"
       ]
     },
     {
@@ -3656,7 +3401,7 @@
       "tagline": "Powerful online document editor with Microsoft Office compatibility. Integrate into your infrastructure or use trusted hosting partners for secure team collaboration.",
       "url": "https://www.collaboraonline.com/",
       "repoUrl": "https://github.com/collaboraonline/online",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=www.collaboraonline.com&sz=64",
       "stars": 3412,
       "license": "",
       "categories": [
@@ -3677,7 +3422,7 @@
       "tagline": "Worklenz is a comprehensive project management platform that helps agencies organize tasks, track resources, and boost productivity.",
       "url": "https://www.worklenz.com/",
       "repoUrl": "https://github.com/worklenz/worklenz",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=www.worklenz.com&sz=64",
       "stars": 3320,
       "license": "AGPL-3.0",
       "categories": [
@@ -3698,7 +3443,7 @@
       "tagline": "Open-source code editor for macOS, Windows, and Linux that puts coding agents, terminal, Git, and GitHub in a single window.",
       "url": "https://athas.dev/",
       "repoUrl": "https://github.com/athasdev/athas",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=athas.dev&sz=64",
       "stars": 3308,
       "license": "AGPL-3.0",
       "categories": [
@@ -3718,7 +3463,7 @@
       "tagline": "Storj offers a distributed cloud storage platform with enhanced security, global performance, and significant cost savings compared to traditional providers.",
       "url": "https://storj.io/",
       "repoUrl": "https://github.com/storj/storj",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=storj.io&sz=64",
       "stars": 3286,
       "license": "AGPL-3.0",
       "categories": [
@@ -3728,9 +3473,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "amazon-s3",
-        "azure-blob-storage",
-        "cloudflare-r2"
+        "amazon-s3"
       ]
     },
     {
@@ -3739,7 +3482,7 @@
       "tagline": "Build and manage custom databases with ease, create type-safe APIs, and develop applications quickly",
       "url": "https://undb.io/",
       "repoUrl": "https://github.com/undb-io/undb",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=undb.io&sz=64",
       "stars": 2974,
       "license": "AGPL-3.0",
       "categories": [
@@ -3749,9 +3492,7 @@
         "AI Agent Platforms"
       ],
       "alternativeTo": [
-        "airtable",
-        "supabase",
-        "firebase"
+        "airtable"
       ]
     },
     {
@@ -3760,7 +3501,7 @@
       "tagline": "Self-hosted issue tracker with boards, timelines, initiatives and dashboards, where AI agents take assigned issues like teammates. AGPL-3.0, no per-seat fees.",
       "url": "https://itsaplan.dev/",
       "repoUrl": "https://github.com/croffasia/itsaplan",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=itsaplan.dev&sz=64",
       "stars": 2858,
       "license": "AGPL-3.0",
       "categories": [
@@ -3781,7 +3522,7 @@
       "tagline": "Quant-UX is an open-source tool for creating interactive prototypes, conducting user tests, and analyzing results to improve UX design.",
       "url": "https://quant-ux.com/",
       "repoUrl": "https://github.com/KlausSchaefers/quant-ux",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=quant-ux.com&sz=64",
       "stars": 2772,
       "license": "GPL-3.0",
       "categories": [
@@ -3802,7 +3543,7 @@
       "tagline": "Design and build web applications on an open canvas with AI-powered tools, Figma integration, pixel drawing, and a modular SDK built for extensibility.",
       "url": "https://grida.co/",
       "repoUrl": "https://github.com/gridaco/grida",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=grida.co&sz=64",
       "stars": 2737,
       "license": "Apache-2.0",
       "categories": [
@@ -3813,8 +3554,7 @@
       ],
       "alternativeTo": [
         "pen-dev",
-        "figma",
-        "paper"
+        "figma"
       ]
     },
     {
@@ -3823,7 +3563,7 @@
       "tagline": "Monitor your entire IT infrastructure with 2,000+ plugins, automated discovery, and scalable architecture. Open source and enterprise solutions available.",
       "url": "https://checkmk.com/",
       "repoUrl": "https://github.com/checkmk/checkmk",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=checkmk.com&sz=64",
       "stars": 2678,
       "license": "GPL-2.0",
       "categories": [
@@ -3833,9 +3573,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "solarwinds",
-        "datadog",
-        "splunk"
+        "solarwinds"
       ]
     },
     {
@@ -3844,7 +3582,7 @@
       "tagline": "Quiet is a peer-to-peer messaging app that syncs messages directly between devices over Tor, with no central server, no phone number required, and no metadata leaks.",
       "url": "https://tryquiet.org/",
       "repoUrl": "https://github.com/tryquiet/quiet",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=tryquiet.org&sz=64",
       "stars": 2668,
       "license": "GPL-3.0",
       "categories": [
@@ -3854,9 +3592,7 @@
         "Low-Code/No-Code Platforms"
       ],
       "alternativeTo": [
-        "discord",
-        "slack",
-        "telegram"
+        "discord"
       ]
     },
     {
@@ -3865,7 +3601,7 @@
       "tagline": "Run Claude Code, Codex, Cursor, and 40+ AI agents as persistent bots across iPhone, Mac, Windows, and Linux with group chats, approvals, and end-to-end encryption.",
       "url": "https://www.codync.dev/",
       "repoUrl": "https://github.com/leepokai/Codync",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=www.codync.dev&sz=64",
       "stars": 2599,
       "license": "Apache-2.0",
       "categories": [
@@ -3874,8 +3610,7 @@
         "Low-Code/No-Code Platforms"
       ],
       "alternativeTo": [
-        "grok-bot",
-        "turnstone"
+        "grok-bot"
       ]
     },
     {
@@ -3884,7 +3619,7 @@
       "tagline": "A comprehensive collaboration platform offering end-to-end encrypted messaging, file sharing, and video calls with enterprise-grade security and compliance features.",
       "url": "https://wire.com/",
       "repoUrl": "https://github.com/wireapp/wire",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=wire.com&sz=64",
       "stars": 2557,
       "license": "GPL-3.0",
       "categories": [
@@ -3895,8 +3630,7 @@
       ],
       "alternativeTo": [
         "microsoft-teams",
-        "discord",
-        "slack"
+        "discord"
       ]
     },
     {
@@ -3905,7 +3639,7 @@
       "tagline": "Desktop coding workspace that connects to AI subscriptions you already have, with parallel agents, worktrees, one-click PRs, and multi-project management.",
       "url": "https://www.trysynara.com/",
       "repoUrl": "https://github.com/Emanuele-web04/synara",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=www.trysynara.com&sz=64",
       "stars": 2409,
       "license": "MIT",
       "categories": [
@@ -3916,8 +3650,7 @@
       ],
       "alternativeTo": [
         "claude-code",
-        "codex",
-        "conductor"
+        "codex"
       ]
     },
     {
@@ -3926,7 +3659,7 @@
       "tagline": "A mobile app for interacting with private, local large language models that work offline and are optimized for Apple silicon.",
       "url": "https://fullmoon.app/",
       "repoUrl": "https://github.com/mainframecomputer/fullmoon-ios",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=fullmoon.app&sz=64",
       "stars": 2266,
       "license": "MIT",
       "categories": [
@@ -3947,7 +3680,7 @@
       "tagline": "Monitor networks, servers, and cloud environments with flexible open-source solution. Custom checks, fast alerts, and complete infrastructure control.",
       "url": "https://icinga.com/",
       "repoUrl": "https://github.com/icinga/icinga2",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=icinga.com&sz=64",
       "stars": 2250,
       "license": "GPL-3.0",
       "categories": [
@@ -3957,9 +3690,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "solarwinds",
-        "datadog",
-        "auvik"
+        "solarwinds"
       ]
     },
     {
@@ -3968,7 +3699,7 @@
       "tagline": "Self-hostable file platform for enterprises needing data sovereignty, real-time document collaboration, and compliance with GDPR, HIPAA, and other regulations.",
       "url": "https://owncloud.com/",
       "repoUrl": "https://github.com/owncloud/ocis",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=owncloud.com&sz=64",
       "stars": 2210,
       "license": "Apache-2.0",
       "categories": [
@@ -3978,9 +3709,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "google-drive",
-        "proton-drive",
-        "dropbox"
+        "google-drive"
       ]
     },
     {
@@ -3989,7 +3718,7 @@
       "tagline": "Kanri is a free, open-source personal Kanban app that works offline, offering a modern and simple experience while respecting your privacy.",
       "url": "https://www.kanriapp.com/",
       "repoUrl": "https://github.com/kanriapp/kanri",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=www.kanriapp.com&sz=64",
       "stars": 2097,
       "license": "GPL-3.0",
       "categories": [
@@ -4010,7 +3739,7 @@
       "tagline": "Free open source IT monitoring solution for servers, networks, and applications. Trusted by 1M+ users worldwide with powerful alerting and enterprise-grade features.",
       "url": "https://www.nagios.org/",
       "repoUrl": "https://github.com/nagiosenterprises/nagioscore",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=www.nagios.org&sz=64",
       "stars": 2070,
       "license": "GPL-2.0",
       "categories": [
@@ -4020,9 +3749,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "solarwinds",
-        "opsgenie",
-        "datadog"
+        "solarwinds"
       ]
     },
     {
@@ -4031,7 +3758,7 @@
       "tagline": "Build your own community space for gaming, chatting, and hanging out with friends worldwide. Customize your environment for the perfect social experience.",
       "url": "https://mezon.ai/",
       "repoUrl": "https://github.com/mezonai/mezon",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=mezon.ai&sz=64",
       "stars": 2047,
       "license": "MIT",
       "categories": [
@@ -4042,8 +3769,7 @@
       ],
       "alternativeTo": [
         "microsoft-teams",
-        "discord",
-        "slack"
+        "discord"
       ]
     },
     {
@@ -4052,7 +3778,7 @@
       "tagline": "Secure, open-source platform for file storage, sharing, and collaboration. Host your data on your own infrastructure with full control and transparency.",
       "url": "https://sync-in.com/",
       "repoUrl": "https://github.com/sync-in/server",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=sync-in.com&sz=64",
       "stars": 1990,
       "license": "AGPL-3.0",
       "categories": [
@@ -4062,9 +3788,7 @@
         "AI Agent Platforms"
       ],
       "alternativeTo": [
-        "google-drive",
-        "proton-drive",
-        "dropbox"
+        "google-drive"
       ]
     },
     {
@@ -4073,7 +3797,7 @@
       "tagline": "Open-source AI coding agent for the terminal that works with 25+ model providers, keeps sessions on your disk, and ships as a single Go binary with no telemetry.",
       "url": "https://zero.gitlawb.com/",
       "repoUrl": "https://github.com/Twigpine/zero",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=zero.gitlawb.com&sz=64",
       "stars": 1788,
       "license": "MIT",
       "categories": [
@@ -4094,7 +3818,7 @@
       "tagline": "Open-source chat application that lets you interact with multiple AI models in one interface, offering flexible conversations and diverse capabilities.",
       "url": "https://zola.chat/",
       "repoUrl": "https://github.com/ibelick/zola",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=zola.chat&sz=64",
       "stars": 1541,
       "license": "Apache-2.0",
       "categories": [
@@ -4115,7 +3839,7 @@
       "tagline": "Run multiple AI coding agents in isolated Git worktrees, with cross-repo context, GitHub/Linear integrations, and support for Claude, Codex, Cursor, and more.",
       "url": "https://jean.build/",
       "repoUrl": "https://github.com/coollabsio/jean",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=jean.build&sz=64",
       "stars": 1451,
       "license": "Apache-2.0",
       "categories": [
@@ -4136,7 +3860,7 @@
       "tagline": "A Firefox-based browser that strips telemetry, blocks trackers, disables DRM, and ships with a content blocker out of the box.",
       "url": "https://librewolf.net/",
       "repoUrl": "",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=librewolf.net&sz=64",
       "stars": 1391,
       "license": "",
       "categories": [
@@ -4147,8 +3871,7 @@
       ],
       "alternativeTo": [
         "firefox",
-        "arc",
-        "dia"
+        "arc"
       ]
     },
     {
@@ -4157,7 +3880,7 @@
       "tagline": "A privacy-focused, offline-first note-taking app that stores everything on your device, with Markdown, note linking, file attachments, LaTeX math, and bring-your-own sync.",
       "url": "http://beavernotes.com/",
       "repoUrl": "https://github.com/beaver-notes/beaver-notes",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=beavernotes.com&sz=64",
       "stars": 1390,
       "license": "MIT",
       "categories": [
@@ -4178,7 +3901,7 @@
       "tagline": "A private, open-source bookmark manager for power users and large libraries, with a powerful, clutter-free UI.",
       "url": "https://faved.to/",
       "repoUrl": "https://github.com/denho/faved",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=faved.to&sz=64",
       "stars": 1371,
       "license": "MIT",
       "categories": [
@@ -4188,9 +3911,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "pocket",
-        "raindrop",
-        "readwise-reader"
+        "pocket"
       ]
     },
     {
@@ -4199,7 +3920,7 @@
       "tagline": "XWiki is a flexible, feature-rich wiki software that helps organizations structure and share knowledge efficiently.",
       "url": "https://xwiki.com/",
       "repoUrl": "https://github.com/xwiki/xwiki-platform",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=xwiki.com&sz=64",
       "stars": 1344,
       "license": "LGPL-2.1",
       "categories": [
@@ -4220,7 +3941,7 @@
       "tagline": "Build interactive analytics dashboards with SQL and embed them directly into your product. Open-source platform with full data control and DuckDB flexibility.",
       "url": "https://taleshape.com/",
       "repoUrl": "https://github.com/taleshape-com/shaper",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=taleshape.com&sz=64",
       "stars": 1284,
       "license": "MPL-2.0",
       "categories": [
@@ -4230,9 +3951,7 @@
         "Low-Code/No-Code Platforms"
       ],
       "alternativeTo": [
-        "power-bi",
-        "tableau",
-        "looker"
+        "power-bi"
       ]
     },
     {
@@ -4241,7 +3960,7 @@
       "tagline": "Personal content hub for saving articles, videos, and images. Features highlighting, transcripts, e-book export, and smart organization tools.",
       "url": "https://readeck.org/",
       "repoUrl": "",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=readeck.org&sz=64",
       "stars": 1216,
       "license": "",
       "categories": [
@@ -4251,9 +3970,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "pocket",
-        "raindrop",
-        "readwise-reader"
+        "pocket"
       ]
     },
     {
@@ -4262,7 +3979,7 @@
       "tagline": "Minimal note-taking app storing Markdown notes in local SQLite database. Features instant search, flexible tagging, keyboard shortcuts, and offline access.",
       "url": "https://www.sheshbabu.com/zen/",
       "repoUrl": "https://github.com/sheshbabu/zen",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=www.sheshbabu.com&sz=64",
       "stars": 1201,
       "license": "AGPL-3.0",
       "categories": [
@@ -4272,9 +3989,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "onenote",
-        "apple-notes",
-        "google-keep"
+        "onenote"
       ]
     },
     {
@@ -4283,7 +3998,7 @@
       "tagline": "A modern browser combining minimalist design with smart features like profiles, spaces, and command palette. Full Chrome extension support and privacy-focused browsing.",
       "url": "https://flow-browser.com/",
       "repoUrl": "https://github.com/multiboxlabs/flow-browser",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=flow-browser.com&sz=64",
       "stars": 1104,
       "license": "GPL-3.0",
       "categories": [
@@ -4294,8 +4009,7 @@
       ],
       "alternativeTo": [
         "firefox",
-        "arc",
-        "dia"
+        "arc"
       ]
     },
     {
@@ -4304,7 +4018,7 @@
       "tagline": "Connect multiple data sources, build complex queries, create insightful visualizations, and organize powerful dashboards to make informed business decisions.",
       "url": "https://frappe.io/insights",
       "repoUrl": "https://github.com/frappe/insights",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=frappe.io&sz=64",
       "stars": 1053,
       "license": "AGPL-3.0",
       "categories": [
@@ -4314,9 +4028,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "power-bi",
-        "tableau",
-        "looker"
+        "power-bi"
       ]
     },
     {
@@ -4325,7 +4037,7 @@
       "tagline": "Organize projects, tasks, and resources in customizable workspaces. Boost productivity with a unified interface for all your work.",
       "url": "https://freeter.io/",
       "repoUrl": "https://github.com/freeterapp/freeter",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=freeter.io&sz=64",
       "stars": 1033,
       "license": "GPL-3.0",
       "categories": [
@@ -4336,8 +4048,7 @@
       ],
       "alternativeTo": [
         "monday",
-        "clickup",
-        "asana"
+        "clickup"
       ]
     },
     {
@@ -4346,7 +4057,7 @@
       "tagline": "Open source encrypted data storage solution offering secure file sharing, collaboration tools, and on-premises deployment for professional teams.",
       "url": "https://twake-drive.com/",
       "repoUrl": "https://github.com/linagora/twake-drive",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=twake-drive.com&sz=64",
       "stars": 1008,
       "license": "AGPL-3.0",
       "categories": [
@@ -4356,9 +4067,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "google-drive",
-        "proton-drive",
-        "dropbox"
+        "google-drive"
       ]
     },
     {
@@ -4367,7 +4076,7 @@
       "tagline": "Self-hostable agile project management tool with Kanban and Scrum boards, sprint planning, issue tracking, and reporting for teams of any size.",
       "url": "https://taiga.io/",
       "repoUrl": "https://github.com/taigaio/taiga-back",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=taiga.io&sz=64",
       "stars": 859,
       "license": "MPL-2.0",
       "categories": [
@@ -4387,7 +4096,7 @@
       "tagline": "Team chat for developers with threads, full-text search, keyboard-first navigation, GitHub and Linear previews, desktop apps, and message sync with Slack and Discord.",
       "url": "https://hazel.sh/",
       "repoUrl": "https://github.com/MapleTechLabs/hazel",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=hazel.sh&sz=64",
       "stars": 753,
       "license": "FSL-1.1-ALv2",
       "categories": [
@@ -4398,8 +4107,7 @@
       ],
       "alternativeTo": [
         "microsoft-teams",
-        "discord",
-        "slack"
+        "discord"
       ]
     },
     {
@@ -4408,7 +4116,7 @@
       "tagline": "Desktop voice typing app for Windows, macOS and Linux. Speak in 99 languages, bring your own speech and AI providers, and optionally format text for each app.",
       "url": "https://opentypeless.com/",
       "repoUrl": "https://github.com/tover0314-w/opentypeless",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=opentypeless.com&sz=64",
       "stars": 717,
       "license": "MIT",
       "categories": [
@@ -4418,9 +4126,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "wisprflow",
-        "typeless",
-        "superwhisper"
+        "wisprflow"
       ]
     },
     {
@@ -4429,7 +4135,7 @@
       "tagline": "Organize projects with intuitive Kanban boards, powered by Supabase backend and Stripe payment processing for complete project management workflow.",
       "url": "https://kanba.co/",
       "repoUrl": "https://github.com/Kanba-co/kanba",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=kanba.co&sz=64",
       "stars": 666,
       "license": "MIT",
       "categories": [
@@ -4450,7 +4156,7 @@
       "tagline": "Operately is an open source platform that centralizes projects, goals, and processes, helping startups run efficiently without a COO.",
       "url": "https://operately.com/",
       "repoUrl": "https://github.com/operately/operately",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=operately.com&sz=64",
       "stars": 630,
       "license": "Apache-2.0",
       "categories": [
@@ -4471,7 +4177,7 @@
       "tagline": "Create manuals, documentation, and websites with this markdown-based content management system, with options for ebook conversion.",
       "url": "https://typemill.net/",
       "repoUrl": "https://github.com/typemill/typemill",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=typemill.net&sz=64",
       "stars": 625,
       "license": "MIT",
       "categories": [
@@ -4481,8 +4187,7 @@
         "Low-Code/No-Code Platforms"
       ],
       "alternativeTo": [
-        "confluence",
-        "wordpress"
+        "confluence"
       ]
     },
     {
@@ -4491,7 +4196,7 @@
       "tagline": "Ever Teams offers an all-in-one solution for work management, time tracking, and team collaboration with integrations for popular tools.",
       "url": "https://ever.team/",
       "repoUrl": "https://github.com/ever-co/ever-teams",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=ever.team&sz=64",
       "stars": 611,
       "license": "AGPL-3.0",
       "categories": [
@@ -4512,7 +4217,7 @@
       "tagline": "Self-hostable, Apache 2.0-licensed object storage with S3 compatibility, a built-in web console, and horizontal scaling from single node to sharded cluster.",
       "url": "https://alarik.io/",
       "repoUrl": "https://github.com/achtungsoftware/alarik",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=alarik.io&sz=64",
       "stars": 587,
       "license": "Apache-2.0",
       "categories": [
@@ -4522,9 +4227,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "amazon-s3",
-        "azure-blob-storage",
-        "cloudflare-r2"
+        "amazon-s3"
       ]
     },
     {
@@ -4533,7 +4236,7 @@
       "tagline": "Self-hosted, open-source project management tool with boards, milestones, portals, time tracking, and test management on your own infrastructure.",
       "url": "https://windshift.sh/",
       "repoUrl": "https://github.com/Windshiftapp/core",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=windshift.sh&sz=64",
       "stars": 505,
       "license": "AGPL-3.0",
       "categories": [
@@ -4554,7 +4257,7 @@
       "tagline": "Open-source, decentralized short-video platform that gives creators control. No ads, no lock-in, built on ActivityPub for true community ownership.",
       "url": "https://joinloops.org/",
       "repoUrl": "https://github.com/joinloops/loops-server",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=joinloops.org&sz=64",
       "stars": 474,
       "license": "AGPL-3.0",
       "categories": [
@@ -4564,9 +4267,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "youtube",
-        "instagram",
-        "facebook"
+        "youtube"
       ]
     },
     {
@@ -4575,7 +4276,7 @@
       "tagline": "Write, organize, and collaborate in real-time with complete privacy and security. This app is an open-source, online/offline compatible, and AI-free alternative to Google Docs.",
       "url": "https://docs.fileverse.io/",
       "repoUrl": "https://github.com/fileverse/fileverse-ddocs",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=docs.fileverse.io&sz=64",
       "stars": 473,
       "license": "AGPL-3.0",
       "categories": [
@@ -4585,9 +4286,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "microsoft-word",
-        "google-docs",
-        "superhuman-docs"
+        "microsoft-word"
       ]
     },
     {
@@ -4596,7 +4295,7 @@
       "tagline": "Midori Browser is a lightweight, fast, and secure browser that protects users' privacy, available for Windows, Linux, and Android.",
       "url": "https://astian.org/midori-browser",
       "repoUrl": "",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=astian.org&sz=64",
       "stars": 441,
       "license": "MPL-2.0",
       "categories": [
@@ -4607,8 +4306,7 @@
       ],
       "alternativeTo": [
         "firefox",
-        "arc",
-        "dia"
+        "arc"
       ]
     },
     {
@@ -4617,7 +4315,7 @@
       "tagline": "Open-source communication platform with multi-window chat, economy systems, and privacy-first approach. Built by communities for superior performance.",
       "url": "https://valour.gg/",
       "repoUrl": "https://github.com/valour-software/valour",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=valour.gg&sz=64",
       "stars": 405,
       "license": "AGPL-3.0",
       "categories": [
@@ -4627,9 +4325,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "discord",
-        "slack",
-        "guilded"
+        "discord"
       ]
     },
     {
@@ -4638,7 +4334,7 @@
       "tagline": "Firefiles turns S3 buckets and other cloud backends into a unified file manager with browser-based previews, multi-drive support, and a clean light/dark interface.",
       "url": "https://www.firefiles.app/",
       "repoUrl": "https://github.com/faisalsayed10/firefiles",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=www.firefiles.app&sz=64",
       "stars": 370,
       "license": "AGPL-3.0",
       "categories": [
@@ -4648,9 +4344,7 @@
         "AI Agent Platforms"
       ],
       "alternativeTo": [
-        "google-drive",
-        "dropbox",
-        "microsoft-onedrive"
+        "google-drive"
       ]
     },
     {
@@ -4659,7 +4353,7 @@
       "tagline": "Open-source bookmark manager with timeline view, one-click saving, categorization, and sharing features. Free plan available with pro upgrades.",
       "url": "https://bmrk.cc/",
       "repoUrl": "https://github.com/gokulkrishh/bmrk.cc",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=bmrk.cc&sz=64",
       "stars": 328,
       "license": "AGPL-3.0",
       "categories": [
@@ -4669,9 +4363,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "pocket",
-        "raindrop",
-        "readwise-reader"
+        "pocket"
       ]
     },
     {
@@ -4680,7 +4372,7 @@
       "tagline": "A customizable, offline-first note editor that lets you format text, create lists, add images, and export to HTML - all while maintaining your privacy.",
       "url": "https://darkwrite.app/",
       "repoUrl": "https://github.com/astudentinearth/darkwrite",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=darkwrite.app&sz=64",
       "stars": 327,
       "license": "MPL-2.0",
       "categories": [
@@ -4701,7 +4393,7 @@
       "tagline": "A versatile project management platform that combines task organization, team collaboration, and workflow automation in one intuitive interface.",
       "url": "https://orgnise.in/",
       "repoUrl": "https://github.com/orgnise/webapp",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=orgnise.in&sz=64",
       "stars": 245,
       "license": "AGPL-3.0",
       "categories": [
@@ -4722,7 +4414,7 @@
       "tagline": "OpenNotas is a multi-platform, end-to-end encrypted note-taking app that offers simplicity, synchronization, and offline functionality.",
       "url": "https://opennotas.io/",
       "repoUrl": "https://github.com/tonghoai/opennotas",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=opennotas.io&sz=64",
       "stars": 183,
       "license": "",
       "categories": [
@@ -4733,8 +4425,7 @@
       ],
       "alternativeTo": [
         "obsidian",
-        "onenote",
-        "apple-notes"
+        "onenote"
       ]
     },
     {
@@ -4743,7 +4434,7 @@
       "tagline": "Free Matrix-based messenger with end-to-end encryption, multi-platform bridges, and on-premise deployment. Connect across 30+ networks securely.",
       "url": "https://twake-chat.com/",
       "repoUrl": "https://github.com/linagora/twake-on-matrix",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=twake-chat.com&sz=64",
       "stars": 174,
       "license": "AGPL-3.0",
       "categories": [
@@ -4753,9 +4444,7 @@
         "Low-Code/No-Code Platforms"
       ],
       "alternativeTo": [
-        "microsoft-teams",
-        "slack",
-        "skype"
+        "microsoft-teams"
       ]
     },
     {
@@ -4764,7 +4453,7 @@
       "tagline": "Open source chat server with end-to-end encryption, clustering support, and comprehensive messaging features for building real-time communication apps",
       "url": "https://samacloud.io/",
       "repoUrl": "https://github.com/sama-communications/sama-server",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=samacloud.io&sz=64",
       "stars": 161,
       "license": "GPL-3.0",
       "categories": [
@@ -4775,8 +4464,7 @@
       ],
       "alternativeTo": [
         "microsoft-teams",
-        "discord",
-        "slack"
+        "discord"
       ]
     },
     {
@@ -4785,7 +4473,7 @@
       "tagline": "A privacy-focused bookmark manager that encrypts your saved links, allowing you to access them anytime, anywhere, on any device with complete control.",
       "url": "https://brace.to/",
       "repoUrl": "https://github.com/stxapps/brace-client",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=brace.to&sz=64",
       "stars": 109,
       "license": "MIT",
       "categories": [
@@ -4795,9 +4483,7 @@
         "Low-Code/No-Code Platforms"
       ],
       "alternativeTo": [
-        "pocket",
-        "raindrop",
-        "readwise-reader"
+        "pocket"
       ]
     },
     {
@@ -4806,7 +4492,7 @@
       "tagline": "Private macOS app for saving web pages, text, links, and images locally with full-text search, OCR, and a CLI, no account or cloud required.",
       "url": "https://capd.jxd.dev/",
       "repoUrl": "https://github.com/jamiedavenport/capd",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=capd.jxd.dev&sz=64",
       "stars": 92,
       "license": "MIT",
       "categories": [
@@ -4816,9 +4502,7 @@
         "AI Personal Assistants"
       ],
       "alternativeTo": [
-        "pocket",
-        "raindrop",
-        "pinboard"
+        "pocket"
       ]
     },
     {
@@ -4827,7 +4511,7 @@
       "tagline": "Cloud-based bookmark manager that lets you save, categorize, and access your web favorites from any device with smart organization features",
       "url": "https://cloudmark.site/",
       "repoUrl": "https://github.com/wesleyel/cloudmark",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=cloudmark.site&sz=64",
       "stars": 84,
       "license": "AGPL-3.0",
       "categories": [
@@ -4837,9 +4521,7 @@
         "Low-Code/No-Code Platforms"
       ],
       "alternativeTo": [
-        "pocket",
-        "evernote",
-        "raindrop"
+        "pocket"
       ]
     },
     {
@@ -4848,7 +4530,7 @@
       "tagline": "Project management app with task lists, calendar, files, docs and full-text search. Self-host it on your own infrastructure with team roles and permissions.",
       "url": "https://managee.xyz/",
       "repoUrl": "https://github.com/techulus/manage",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=managee.xyz&sz=64",
       "stars": 71,
       "license": "AGPL-3.0",
       "categories": [
@@ -4869,7 +4551,7 @@
       "tagline": "Justnote is a secure note-taking app that lets you easily create and sync notes across devices while maintaining full control of your data.",
       "url": "https://justnote.cc/",
       "repoUrl": "https://github.com/stxapps/justnote-client",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=justnote.cc&sz=64",
       "stars": 68,
       "license": "GPL-2.0",
       "categories": [
@@ -4890,7 +4572,7 @@
       "tagline": "Write, organize, and run AI agents in a private workspace that stores everything locally, syncs peer-to-peer, and works offline on Windows, macOS, and Linux.",
       "url": "https://www.koru.do/",
       "repoUrl": "https://github.com/koruworks/mono",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=www.koru.do&sz=64",
       "stars": 64,
       "license": "MPL-2.0",
       "categories": [
@@ -4911,7 +4593,7 @@
       "tagline": "Source-available project management platform with dual views - internal team workspace and public portal for user feedback, voting, and progress tracking.",
       "url": "https://sayr.io/",
       "repoUrl": "https://github.com/dorasto/sayr",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=sayr.io&sz=64",
       "stars": 31,
       "license": "",
       "categories": [
@@ -4932,7 +4614,7 @@
       "tagline": "Open source minimalist task management tool with AI companion that filters noise, automates coordination, and guides teams through complexity with calm focus.",
       "url": "https://www.mimrai.com/",
       "repoUrl": "https://github.com/mimrai-org/mimrai",
-      "favicon": "",
+      "favicon": "https://www.google.com/s2/favicons?domain=www.mimrai.com&sz=64",
       "stars": 25,
       "license": "AGPL-3.0",
       "categories": [
