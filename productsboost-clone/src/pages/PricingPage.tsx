@@ -29,7 +29,7 @@ const COMPARISON_ROWS = [
 const PRICING_FAQS = [
   {
     q: 'How do daily tool launches work?',
-    a: 'We find and add 1 new AI tool across every balanced category every single day. Submit your product any day — free submissions enter our daily queue, while Boost ($4.99) publishes with instant priority.',
+    a: 'We find and add 30 new AI tools across balanced categories every single day. Submit your product any day — free submissions enter our daily queue, while Boost ($4.99) publishes with instant priority.',
   },
   {
     q: 'Does Boost buy or inflate upvotes?',

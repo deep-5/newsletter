@@ -48,7 +48,7 @@ export const LaunchHeroCard: React.FC<LaunchHeroCardProps> = ({
               STARTUP PROMOTION &amp; LAUNCHES
             </span>
             <span className="text-[11px] font-medium text-white/65">
-              1 new tool in every category daily
+              +30 startups &amp; AI tools featured daily
             </span>
           </div>
 
@@ -57,7 +57,7 @@ export const LaunchHeroCard: React.FC<LaunchHeroCardProps> = ({
               Launch and promote your startup
             </h1>
             <p className="mt-1.5 text-[13px] text-white/75 leading-relaxed">
-              Get your AI or SaaS startup in front of founders, builders, and early adopters — with balanced daily drops across all {totalCategories} categories.
+              Get your AI or SaaS startup in front of founders, builders, and early adopters — plus 30 newly reviewed tools published daily across balanced categories ({totalCategories} categories live).
             </p>
           </div>
         </div>

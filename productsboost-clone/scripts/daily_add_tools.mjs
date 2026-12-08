@@ -113,17 +113,16 @@ export function selectDiverseBatch(candidates, count, launchedAt) {
 }
 
 /**
- * Water-filling per-category selector:
- * - If `onlyNewCategories` is true, picks 1 tool from each category not yet present in `activeTools`.
- * - Otherwise, finds the highest per-category live count (`maxCount`) and adds 1 tool to every
- *   queued category below `maxCount` until all categories match; once equalized, adds 1 tool
- *   from every category that still has queued tools.
+ * Balanced 1-per-category selector capped at `maxPerDay` (default 30/day):
+ * Always prioritizes categories with the lowest live tool count first (`0`-tool new
+ * categories first, then `1`-tool, `2`-tool, ...) picking 1 tool per category until
+ * `maxPerDay` tools are selected for that day.
  */
 export function selectBalancedCategoryBatch(
   activeTools,
   candidates,
   launchedAt,
-  { onlyNewCategories = false } = {}
+  { maxPerDay = 30 } = {}
 ) {
   const liveCounts = new Map();
   for (const item of activeTools) {
@@ -138,38 +137,33 @@ export function selectBalancedCategoryBatch(
     buckets.get(cat).push(item);
   }
 
-  let chosenCats = [];
-  if (onlyNewCategories) {
-    for (const [cat, list] of buckets.entries()) {
-      if ((liveCounts.get(cat) || 0) === 0 && list.length > 0) {
-        chosenCats.push(cat);
-      }
-    }
-  } else {
-    let maxCount = 0;
-    for (const count of liveCounts.values()) {
-      if (count > maxCount) maxCount = count;
-    }
-    const belowMax = [];
-    const anyAvailable = [];
-    for (const [cat, list] of buckets.entries()) {
-      if (!list || list.length === 0) continue;
-      anyAvailable.push(cat);
-      if ((liveCounts.get(cat) || 0) < maxCount) {
-        belowMax.push(cat);
-      }
-    }
-    chosenCats = belowMax.length > 0 ? belowMax : anyAvailable;
-  }
-
   const selected = [];
   const selectedIds = new Set();
-  for (const cat of chosenCats) {
-    const list = buckets.get(cat);
-    if (list && list.length > 0) {
-      const nextItem = list.shift();
-      selected.push({ ...nextItem, launchedAt });
-      selectedIds.add(nextItem.id);
+
+  while (selected.length < maxPerDay) {
+    const availableCats = Array.from(buckets.entries())
+      .filter(([, list]) => list.length > 0)
+      .map(([cat, list]) => ({
+        cat,
+        live: liveCounts.get(cat) || 0,
+        remaining: list.length,
+      }))
+      .sort((a, b) => {
+        if (a.live !== b.live) return a.live - b.live;
+        return b.remaining - a.remaining;
+      });
+
+    if (availableCats.length === 0) break;
+
+    for (const entry of availableCats) {
+      if (selected.length >= maxPerDay) break;
+      const list = buckets.get(entry.cat);
+      if (list && list.length > 0) {
+        const nextItem = list.shift();
+        selected.push({ ...nextItem, launchedAt });
+        selectedIds.add(nextItem.id);
+        liveCounts.set(entry.cat, (liveCounts.get(entry.cat) || 0) + 1);
+      }
     }
   }
 
@@ -301,7 +295,9 @@ async function main() {
       }
     }
 
-    const batch = selectBalancedCategoryBatch(activeTools, uniqueCandidates, todayStr);
+    const batch = selectBalancedCategoryBatch(activeTools, uniqueCandidates, todayStr, {
+      maxPerDay: dailyCount,
+    });
     selected = batch.selected;
     remainingQueue = batch.remaining;
     const promotedSeen = makeSeenSets([...activeTools, ...selected]);

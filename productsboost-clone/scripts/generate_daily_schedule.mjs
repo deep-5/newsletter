@@ -61,25 +61,20 @@ for (const item of [...existingDrops, ...existingQueue]) {
 
 const todayIST = getTodayDateIST();
 
-// Step 1 (Today): Add 1 tool ONLY from each NEW category (0 live tools so far)
-const { selected: newCatToday, remaining: afterToday } = selectBalancedCategoryBatch(
-  baseLive,
-  pool,
-  todayIST,
-  { onlyNewCategories: true }
-);
+// Keep today's existing 130 tools (100 prior + 30 launched today) and schedule +30/day starting tomorrow
+// prioritizing new/lowest-count categories (1 per category per day).
+const nextLive = [...baseLive];
 
-const nextLive = [...newCatToday, ...baseLive];
-
-// Step 2 (Tomorrow onward): Water-fill lower categories up to max, then +1/category across all categories
-let rem = afterToday;
+let rem = pool;
 let virtualLive = [...nextLive];
 let dayOffset = 1;
 const scheduledDrops = [];
 
 while (rem.length > 0) {
   const releaseDate = addDays(todayIST, dayOffset);
-  const { selected, remaining } = selectBalancedCategoryBatch(virtualLive, rem, releaseDate);
+  const { selected, remaining } = selectBalancedCategoryBatch(virtualLive, rem, releaseDate, {
+    maxPerDay: 30,
+  });
   if (selected.length === 0) break;
   scheduledDrops.push(...selected);
   virtualLive.push(...selected);
@@ -96,9 +91,8 @@ console.log(
   JSON.stringify(
     {
       todayIST,
-      liveBefore: baseLive.length,
-      addedNewCategoriesToday: newCatToday.length,
       liveTotalToday: nextLive.length,
+      launchedTodayCount: nextLive.filter((t) => t.launchedAt === todayIST).length,
       liveUniqueCategories: new Set(nextLive.map((t) => t.category)).size,
       futureDropsTotal: scheduledDrops.length,
       futureDaysScheduled: dayOffset - 1,
