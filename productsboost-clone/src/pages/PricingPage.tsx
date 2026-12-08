@@ -12,6 +12,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { RoutePath } from '../types';
+import { AdPlacementShowcase } from '../components/AdPlacementShowcase';
 
 interface PricingPageProps {
   onNavigate: (route: RoutePath) => void;
@@ -280,6 +281,8 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onNavigate }) => {
             </button>
           </div>
         </div>
+
+        <AdPlacementShowcase />
       </div>
 
       {/* Comparison Table */}

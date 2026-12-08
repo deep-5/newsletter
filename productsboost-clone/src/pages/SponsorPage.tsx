@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { BookedAd, RoutePath } from '../types';
 import { AiraBoostLogo } from '../components/Icons';
+import { AdPlacementShowcase } from '../components/AdPlacementShowcase';
 
 interface SponsorPageProps {
   onNavigate: (route: RoutePath) => void;
@@ -274,6 +275,17 @@ export const SponsorPage: React.FC<SponsorPageProps> = ({
                   </button>
                 </div>
               </div>
+
+              {/* Interactive Placement Map Preview so advertisers immediately see where ads run */}
+              <AdPlacementShowcase
+                selectedSpot={spot}
+                onSelectSpot={setSpot}
+                brandName={brandName}
+                headline={headline}
+                ctaText={ctaText}
+                targetUrl={targetUrl}
+                bannerUrl={bannerUrl}
+              />
             </div>
           )}
 
@@ -372,9 +384,10 @@ export const SponsorPage: React.FC<SponsorPageProps> = ({
             </div>
           )}
 
-          {/* STEP 4: Creative + Live Preview */}
+          {/* STEP 4: Creative + Live Multi-Placement Preview */}
           {step === 4 && (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div className="space-y-4">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
               <div className="lg:col-span-7 rounded-2xl border border-line bg-surface p-5 space-y-4">
                 <div className="text-[14px] font-bold text-ink">Customize your ad creative</div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -517,6 +530,17 @@ export const SponsorPage: React.FC<SponsorPageProps> = ({
                   </span>
                 </div>
               </div>
+              </div>
+
+              <AdPlacementShowcase
+                selectedSpot={spot}
+                onSelectSpot={setSpot}
+                brandName={brandName}
+                headline={headline}
+                ctaText={ctaText}
+                targetUrl={targetUrl}
+                bannerUrl={bannerUrl}
+              />
             </div>
           )}
         </>
