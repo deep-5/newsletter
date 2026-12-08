@@ -411,7 +411,7 @@ export const AlternativesPage: React.FC<AlternativesPageProps> = ({
                       Open Source {target.name} Alternatives
                     </h1>
                     <p className="text-[12.5px] text-muted mt-0.5">
-                      A curated collection of {matchingTools.length > 0 ? matchingTools.length : target.count} open-source alternatives to {target.name}.
+                      A curated collection of {matchingTools.length} open-source alternatives to {target.name}.
                     </p>
                   </div>
                 </div>
@@ -425,9 +425,7 @@ export const AlternativesPage: React.FC<AlternativesPageProps> = ({
                 <div className="flex items-center justify-between gap-2 pt-2 border-t border-line">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D2F801] px-2.5 py-0.5 text-[10.5px] font-bold text-[#161616]">
                     <Shuffle className="w-3 h-3" />
-                    {matchingTools.length > 0
-                      ? `${matchingTools.length} verified repositories`
-                      : `${target.count || 0} listed on OpenAlternative`}
+                    {matchingTools.length} verified repositories
                   </span>
                   {matchingTools.length > 1 && (
                     <select
@@ -446,44 +444,7 @@ export const AlternativesPage: React.FC<AlternativesPageProps> = ({
 
             {/* Ranked Open-Source Tool Cards */}
             <div className="space-y-3.5">
-              {matchingTools.length === 0 ? (
-                <div className="rounded-2xl dot-border bg-surface p-6 space-y-4">
-                  <div className="space-y-1.5">
-                    <div className="text-[15px] font-bold text-ink">
-                      {target.count > 0
-                        ? `${target.count} alternatives listed on OpenAlternative for ${target.name}`
-                        : `Explore open-source alternatives for ${target.name}`}
-                    </div>
-                    <p className="text-[12.5px] text-muted leading-relaxed">
-                      Individual repository mappings for {target.name} are indexed directly on OpenAlternative, or you can search across all {tools.length.toLocaleString()} local open-source repositories.
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setQuery(target.name);
-                        setActiveTab('tools');
-                        onNavigate('/alternatives');
-                      }}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#0367FC] hover:bg-[#0255d4] px-3.5 py-2 text-[12px] font-semibold text-white transition-colors"
-                    >
-                      <Search className="w-3.5 h-3.5" />
-                      Search across {tools.length.toLocaleString()} Open Source Tools
-                    </button>
-                    <a
-                      href={`https://openalternative.co/alternatives/${target.slug}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-sunk/60 hover:bg-sunk px-3.5 py-2 text-[12px] font-semibold text-ink transition-colors"
-                    >
-                      View on OpenAlternative
-                      <ArrowUpRight className="w-3.5 h-3.5 text-muted" />
-                    </a>
-                  </div>
-                </div>
-              ) : (
-                matchingTools.map((tool, index) => {
+              {matchingTools.map((tool, index) => {
                 const rank = index + 1;
                 return (
                   <React.Fragment key={tool.slug}>
@@ -614,8 +575,7 @@ export const AlternativesPage: React.FC<AlternativesPageProps> = ({
                     )}
                   </React.Fragment>
                 );
-                })
-              )}
+              })}
             </div>
           </div>
 
@@ -627,7 +587,7 @@ export const AlternativesPage: React.FC<AlternativesPageProps> = ({
                 <div className="min-w-0">
                   <div className="text-[13.5px] font-bold text-ink truncate">{target.name}</div>
                   <div className="text-[11px] text-muted">
-                    {matchingTools.length > 0 ? matchingTools.length : target.count} open-source picks
+                    {matchingTools.length} open-source picks
                   </div>
                 </div>
               </div>
@@ -936,8 +896,7 @@ export const AlternativesPage: React.FC<AlternativesPageProps> = ({
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
             {displayedProprietary.map((item) => {
-              const mappedCount = toolsByPropSlug.get(item.slug)?.length ?? 0;
-              const liveCount = mappedCount > 0 ? mappedCount : item.count;
+              const liveCount = toolsByPropSlug.get(item.slug)?.length ?? item.matchedCount;
               return (
                 <button
                   key={item.slug}
