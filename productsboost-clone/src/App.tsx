@@ -2028,24 +2028,18 @@ export default function App() {
         }}
         onSeedAllVotes={() => {
           let count = 0;
-          const stats: Record<string, { votes: number; visits: number }> = (() => {
-            try {
-              return JSON.parse(localStorage.getItem('pb_tool_stats') || '{}');
-            } catch {
-              return {};
-            }
-          })();
+          const stats: Record<string, { votes: number; visits: number }> = {};
           setProducts((prev) =>
             prev.map((p, idx) => {
               let hash = 0;
               for (let i = 0; i < p.id.length; i++) {
-                hash = (hash * 31 + p.id.charCodeAt(i)) % 10000;
+                hash = (hash * 33 + p.id.charCodeAt(i)) % 100000;
               }
-              const base = p.boosted ? 48 : 14;
-              const rankBonus = idx < 30 ? Math.max(8, 36 - idx) : 0;
-              const seededVotes = Math.max(p.votes, base + rankBonus + (hash % 64));
-              const seededVisits = Math.max(p.visits, seededVotes * 3 + (hash % 45));
-              if (seededVotes !== p.votes) count++;
+              let seededVotes = 10 + (hash % 5);
+              if (p.boosted || idx < 10) seededVotes = 14 + (hash % 2);
+              else if (p.verified) seededVotes = 12 + (hash % 4);
+              const seededVisits = p.boosted ? 8 + (hash % 3) : 5 + (hash % 3);
+              count++;
               stats[p.id] = { votes: seededVotes, visits: seededVisits };
               return { ...p, votes: seededVotes, visits: seededVisits };
             })
@@ -2055,8 +2049,8 @@ export default function App() {
           } catch {
             // ignore
           }
-          appendAuditLog('ADMIN_SEED_VOTES', 'all_tools', `Seeded votes for ${count} tools`);
-          return count || products.length;
+          appendAuditLog('ADMIN_SEED_VOTES', 'all_tools', `Set 10-15 votes across ${count} tools`);
+          return count;
         }}
         onAddSubscriber={(sub) => {
           setSubscribers((prev) => [sub, ...prev.filter((s) => s.email !== sub.email)]);
