@@ -12,6 +12,7 @@ import {
   PlusSquare,
   FolderKanban,
   X,
+  Sparkles,
   type LucideIcon,
 } from 'lucide-react';
 import { RoutePath } from '../types';
@@ -31,6 +32,7 @@ const EXPLORE_ITEMS: { label: string; route: RoutePath; icon: LucideIcon }[] = [
   { label: 'Compare tools', route: '/compare', icon: GitCompare },
   { label: 'Categories', route: '/categories', icon: LayoutGrid },
   { label: 'Alternatives', route: '/alternatives', icon: ArrowLeftRight },
+  { label: 'Claude Skills', route: '/skills', icon: Sparkles },
   { label: 'Pricing', route: '/pricing', icon: CreditCard },
   { label: 'Advertise', route: '/sponsor', icon: Radio },
   { label: 'About AIRABoost', route: '/about', icon: Info },

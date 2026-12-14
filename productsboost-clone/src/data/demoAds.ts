@@ -13,6 +13,7 @@ export const DEMO_SAMPLE_ADS: BookedAd[] = [
     startDate: '2026-12-07',
     durationDays: 7,
     ownerEmail: 'deepkumarnandvana8134@gmail.com',
+    status: 'approved',
   },
   {
     id: 'uiux-sidebar-spot-1',
@@ -25,6 +26,7 @@ export const DEMO_SAMPLE_ADS: BookedAd[] = [
     startDate: '2026-12-07',
     durationDays: 7,
     ownerEmail: 'deepkumarnandvana8134@gmail.com',
+    status: 'approved',
   },
   {
     id: 'demo-sidebar-2',
@@ -37,5 +39,19 @@ export const DEMO_SAMPLE_ADS: BookedAd[] = [
     startDate: '2026-12-06',
     durationDays: 7,
     ownerEmail: 'growth@perplexity.ai',
+    status: 'approved',
+  },
+  {
+    id: 'uiux-subpage-spot',
+    spot: 'subpage',
+    brandName: UIUX_COMMUNITY_AD.brandName,
+    headline: UIUX_COMMUNITY_AD.description,
+    url: UIUX_COMMUNITY_AD.url,
+    ctaText: UIUX_COMMUNITY_AD.ctaText,
+    weekLabel: 'Sub-Pages · 7 Days',
+    startDate: '2026-12-07',
+    durationDays: 7,
+    ownerEmail: 'deepkumarnandvana8134@gmail.com',
+    status: 'approved',
   },
 ];

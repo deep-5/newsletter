@@ -108,21 +108,25 @@ CREATE TABLE IF NOT EXISTS public.submitted_tools (
 );
 CREATE TABLE IF NOT EXISTS public.booked_ads (
   id TEXT PRIMARY KEY,
-  spot TEXT NOT NULL,
+  spot TEXT NOT NULL CHECK (spot IN ('featured', 'sidebar', 'floating', 'subpage')),
   brand_name TEXT NOT NULL,
   headline TEXT NOT NULL,
   url TEXT NOT NULL,
   cta_text TEXT NOT NULL DEFAULT 'Try now',
   week_label TEXT NOT NULL DEFAULT '7 Days',
+  start_date TEXT,
+  duration_days INTEGER NOT NULL DEFAULT 7,
   banner_url TEXT,
   owner_email TEXT,
+  status TEXT NOT NULL DEFAULT 'approved' CHECK (status IN ('pending', 'approved', 'rejected')),
+  rejection_reason TEXT,
   created_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc'::text, now())
 );
 CREATE TABLE IF NOT EXISTS public.payments (
   id TEXT PRIMARY KEY,
   order_number TEXT UNIQUE NOT NULL,
   user_email TEXT NOT NULL,
-  plan TEXT NOT NULL,
+  plan TEXT NOT NULL CHECK (plan IN ('boost', 'featured_ad', 'sidebar_ad', 'floating_ad', 'subpage_ad')),
   item_label TEXT NOT NULL,
   amount_usd NUMERIC(10, 2) NOT NULL DEFAULT 0,
   status TEXT NOT NULL DEFAULT 'pending',
@@ -189,12 +193,15 @@ interface AdminPageProps {
   onBulkDeleteTools: (ids: string[]) => void;
   onReleaseNextBatch: () => { date: string; count: number } | null;
   onAddAd: (ad: BookedAd) => void;
+  onUpdateAd?: (id: string, patch: Partial<BookedAd>) => void;
   onLoadDemoAds?: () => void;
   onRemoveAd: (id: string) => void;
   onUpdateUser: (id: string, patch: Partial<RegisteredUser>) => void;
   onDeleteUser: (id: string) => void;
   onAddPayment: (payment: PaymentRecord) => void;
   onUpdatePaymentStatus: (id: string, status: PaymentRecord['status']) => void;
+  onDeletePayment?: (id: string) => void;
+  onSeedAllVotes?: () => number;
   onAddSubscriber: (sub: NewsletterSubscriber) => void;
   onRemoveSubscriber: (id: string) => void;
   onUpdateSiteSettings: (patch: Partial<SiteSettings>) => void;
@@ -240,12 +247,15 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   onBulkDeleteTools,
   onReleaseNextBatch,
   onAddAd,
+  onUpdateAd,
   onLoadDemoAds,
   onRemoveAd,
   onUpdateUser,
   onDeleteUser,
   onAddPayment,
   onUpdatePaymentStatus,
+  onDeletePayment,
+  onSeedAllVotes,
   onAddSubscriber,
   onRemoveSubscriber,
   onUpdateSiteSettings,
@@ -324,6 +334,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   const [adHeadline, setAdHeadline] = useState('');
   const [adUrl, setAdUrl] = useState('');
   const [adCta, setAdCta] = useState('Try now');
+  const [adStatusFilter, setAdStatusFilter] = useState<'all' | 'approved' | 'pending' | 'rejected'>('all');
 
   // Subscribers Manager State
   const [subSearch, setSubSearch] = useState('');
@@ -432,6 +443,15 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   const pendingSubmissionsCount = useMemo(
     () => products.filter((p) => p.moderationStatus === 'pending').length,
     [products]
+  );
+
+  const pendingAds = useMemo(
+    () => bookedAds.filter((a) => a.status === 'pending'),
+    [bookedAds]
+  );
+  const activeApprovedAds = useMemo(
+    () => bookedAds.filter((a) => a.status !== 'pending' && a.status !== 'rejected'),
+    [bookedAds]
   );
 
   const filteredSubmissions = useMemo(() => {
@@ -607,6 +627,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({
       category: editingTool.category,
       pricing: editingTool.pricing,
       url: editingTool.url,
+      votes: Math.max(0, Number(editingTool.votes || 0)),
+      visits: Math.max(0, Number(editingTool.visits || 0)),
       boosted: editingTool.boosted,
       verified: editingTool.verified,
     });
@@ -628,6 +650,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({
       startDate: getTodayDateIST(),
       durationDays: adSpot === 'floating' ? 30 : 7,
       ownerEmail: OWNER_ADMIN_EMAIL,
+      status: 'approved',
+      createdAt: new Date().toISOString(),
     };
     onAddAd(ad);
     setAdBrand('');
@@ -846,7 +870,13 @@ export const AdminPage: React.FC<AdminPageProps> = ({
       items: [
         { id: 'users', label: 'Users & Accounts', badge: `${registeredUsers.length}`, icon: Users },
         { id: 'payments', label: 'Payments & Revenue', badge: `$${paidRevenueUsd.toFixed(0)}`, icon: CreditCard },
-        { id: 'ads', label: 'Ads & Sponsors', badge: `${bookedAds.length}`, icon: Megaphone },
+        {
+          id: 'ads',
+          label: 'Ads & Sponsors',
+          badge: pendingAds.length > 0 ? `${activeApprovedAds.length} · ${pendingAds.length} pending` : `${activeApprovedAds.length}`,
+          highlight: pendingAds.length > 0,
+          icon: Megaphone,
+        },
         { id: 'subscribers', label: 'Subscribers', badge: `${subscribers.length}`, icon: Mail },
       ],
     },
@@ -1156,10 +1186,10 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                 <div className="rounded-2xl border border-line bg-surface p-4 shadow-2xs">
                   <div className="text-[11.5px] text-muted font-medium">Pending Approvals</div>
                   <div className="text-[26px] font-extrabold text-ink mt-1 tabular-nums">
-                    {pendingSubmissionsCount}
+                    {pendingSubmissionsCount + pendingAds.length}
                   </div>
                   <div className="text-[11px] text-muted mt-0.5">
-                    {customSubmissions.length} total maker submissions
+                    {pendingSubmissionsCount} tools · {pendingAds.length} ads waiting
                   </div>
                 </div>
                 <div className="rounded-2xl border border-line bg-surface p-4 shadow-2xs">
@@ -1464,6 +1494,18 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                     Showing {Math.min(visibleTools, filteredTools.length)} of {filteredTools.length} tools
                   </span>
                   <div className="flex items-center gap-3">
+                    {onSeedAllVotes && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const updated = onSeedAllVotes();
+                          flashNotice(`Seeded realistic votes across ${updated} tools!`);
+                        }}
+                        className="rounded-lg bg-[#D2F801] text-[#161616] px-2.5 py-1 text-[11px] font-bold hover:brightness-95"
+                      >
+                        Seed Votes (All Tools)
+                      </button>
+                    )}
                     <button
                       type="button"
                       onClick={() => {
@@ -2132,6 +2174,19 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                             Refund
                           </button>
                         )}
+                        {onDeletePayment && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              onDeletePayment(p.id);
+                              flashNotice(`Deleted order ${p.orderNumber}.`);
+                            }}
+                            aria-label={`Delete order ${p.orderNumber}`}
+                            className="h-8 w-8 rounded-lg border border-line text-red-500 hover:bg-red-500/10 inline-flex items-center justify-center"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        )}
                       </div>
                     </div>
                   ))
@@ -2142,66 +2197,113 @@ export const AdminPage: React.FC<AdminPageProps> = ({
 
           {/* ==================== ADS & SPONSORS TAB ==================== */}
           {tab === 'ads' && (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-              <form
-                onSubmit={handleCreateAd}
-                className="lg:col-span-5 rounded-2xl border border-line bg-surface p-5 space-y-3.5 h-fit"
-              >
-                <div className="text-[15px] font-bold text-ink">Publish Sponsored Ad</div>
-                <div>
-                  <label className="block text-[11.5px] font-medium text-muted mb-1">Placement</label>
-                  <select
-                    value={adSpot}
-                    onChange={(e) => setAdSpot(e.target.value as AdSpotType)}
-                    className="w-full h-10 rounded-xl border border-line bg-surface px-3 text-[13px] text-ink"
-                  >
-                    <option value="sidebar">Right Sidebar Card (${siteSettings.sidebarAdPriceUsd} / 7 days)</option>
-                    <option value="featured">Feed Spotlight Banner (${siteSettings.featuredAdPriceUsd} / 7 days)</option>
-                    <option value="floating">Floating 15s Corner Ad (${siteSettings.floatingAdPriceUsd} / 1 Month)</option>
-                    <option value="subpage">Sub-Pages Inline Banner (${siteSettings.subpageAdPriceUsd} / 7 days)</option>
-                  </select>
-                </div>
-                <input
-                  type="text"
-                  required
-                  value={adBrand}
-                  onChange={(e) => setAdBrand(e.target.value)}
-                  placeholder="Sponsor Brand Name"
-                  className="w-full h-10 rounded-xl border border-line bg-surface px-3 text-[13px] text-ink"
-                />
-                <input
-                  type="text"
-                  value={adHeadline}
-                  onChange={(e) => setAdHeadline(e.target.value)}
-                  placeholder="Short ad headline"
-                  className="w-full h-10 rounded-xl border border-line bg-surface px-3 text-[13px] text-ink"
-                />
-                <input
-                  type="text"
-                  value={adUrl}
-                  onChange={(e) => setAdUrl(e.target.value)}
-                  placeholder="https://sponsor-url.com"
-                  className="w-full h-10 rounded-xl border border-line bg-surface px-3 text-[13px] text-ink"
-                />
-                <input
-                  type="text"
-                  value={adCta}
-                  onChange={(e) => setAdCta(e.target.value)}
-                  placeholder="CTA text (e.g. Try free)"
-                  className="w-full h-10 rounded-xl border border-line bg-surface px-3 text-[13px] text-ink"
-                />
-                <button
-                  type="submit"
-                  className="w-full h-10 rounded-xl bg-[#0367FC] text-white text-[13px] font-semibold hover:bg-[#0255d4]"
-                >
-                  Publish Ad Slot
-                </button>
-              </form>
-
-              <div className="lg:col-span-7 rounded-2xl border border-line bg-surface p-5 space-y-3">
+            <div className="space-y-5">
+              {/* 1. Pending Ad Approvals Queue */}
+              <div className="rounded-2xl border border-line bg-surface p-5 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="text-[15px] font-bold text-ink">
-                    Active Sponsor Slots ({bookedAds.length})
+                  <div>
+                    <h2 className="text-[15px] font-bold text-ink flex items-center gap-2">
+                      <span>Pending Ad Approvals</span>
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-[10.5px] font-bold ${
+                          pendingAds.length > 0
+                            ? 'bg-amber-400 text-[#161616]'
+                            : 'bg-sunk border border-line text-muted'
+                        }`}
+                      >
+                        {pendingAds.length} waiting
+                      </span>
+                    </h2>
+                    <p className="text-[12px] text-muted mt-0.5">
+                      Sponsor bookings submitted via /sponsor wait here until you approve &amp; publish them live.
+                    </p>
+                  </div>
+                </div>
+
+                {pendingAds.length === 0 ? (
+                  <div className="rounded-xl border border-dashed border-line p-4 text-[12.5px] text-muted">
+                    No pending ad approvals right now. Any new sponsor booking from <code>/sponsor</code> appears here automatically.
+                  </div>
+                ) : (
+                  <div className="divide-y divide-line rounded-xl border border-amber-500/35 bg-amber-500/5">
+                    {pendingAds.map((ad) => {
+                      const whereLabel: Record<AdSpotType, string> = {
+                        sidebar: 'Right Sidebar Card (Homepage, Categories, Alternatives & Tool pages)',
+                        featured: 'Feed Spotlight Banner (Homepage directly under Rank #3)',
+                        floating: 'Floating 15s Corner Ad (Sticky bottom-right across Home, Alternatives, Categories, Stacks)',
+                        subpage: 'Sub-Pages Inline Banner (/alternatives, /categories, /stacks & /p/:slug)',
+                      };
+                      return (
+                        <div key={ad.id} className="p-4 flex flex-wrap items-center justify-between gap-3">
+                          <div className="min-w-0 space-y-1">
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <span className="text-[14px] font-bold text-ink">{ad.brandName}</span>
+                              <span className="rounded bg-amber-400 px-1.5 py-0.5 text-[10px] font-bold uppercase text-[#161616]">
+                                PENDING APPROVAL
+                              </span>
+                              <span className="rounded bg-[#0367FC]/15 text-[#0367FC] dark:text-[#66a3ff] px-2 py-0.5 text-[10px] font-bold uppercase">
+                                {ad.spot} · {ad.weekLabel}
+                              </span>
+                            </div>
+                            <div className="text-[12px] text-ink-soft">{ad.headline}</div>
+                            <div className="text-[11.5px] text-muted">
+                              <strong>Where it will run:</strong> {whereLabel[ad.spot]}
+                            </div>
+                            <div className="text-[11px] text-faint">
+                              URL: {ad.url} · Owner: {ad.ownerEmail || 'sponsor'}
+                            </div>
+                          </div>
+                          <div className="flex flex-wrap items-center gap-2 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                onUpdateAd?.(ad.id, { status: 'approved', startDate: getTodayDateIST() });
+                                flashNotice(`Approved & published "${ad.brandName}" (${ad.spot})!`);
+                              }}
+                              className="h-8.5 px-3 rounded-lg bg-emerald-600 text-white text-[11.5px] font-semibold inline-flex items-center gap-1 hover:bg-emerald-700"
+                            >
+                              <Check className="w-3.5 h-3.5" />
+                              <span>Approve &amp; Publish</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                onUpdateAd?.(ad.id, { status: 'rejected' });
+                                flashNotice(`Rejected ad "${ad.brandName}".`);
+                              }}
+                              className="h-8.5 px-3 rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300 text-[11.5px] font-semibold inline-flex items-center gap-1"
+                            >
+                              <XCircle className="w-3.5 h-3.5" />
+                              <span>Reject</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                onRemoveAd(ad.id);
+                                flashNotice(`Deleted ad "${ad.brandName}".`);
+                              }}
+                              className="h-8.5 px-3 rounded-lg border border-line text-[11.5px] font-semibold text-red-500 hover:bg-red-500/10"
+                            >
+                              Delete
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              {/* 2. Live Ad Placement Map: Which Ad is Running Where */}
+              <div className="rounded-2xl border border-line bg-surface p-5 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h2 className="text-[15px] font-bold text-ink">
+                      Live Placement Map — Which Ad is Running Where
+                    </h2>
+                    <p className="text-[12px] text-muted mt-0.5">
+                      Real-time status of all 4 ad locations across AIRABoost ({activeApprovedAds.length} live).
+                    </p>
                   </div>
                   {onLoadDemoAds && (
                     <button
@@ -2216,37 +2318,263 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                     </button>
                   )}
                 </div>
-                <div className="divide-y divide-line">
-                  {bookedAds.map((ad) => {
-                    const progress = getAdDayProgress(ad);
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                  {([
+                    {
+                      spot: 'sidebar' as AdSpotType,
+                      title: '1. Right Sidebar Card (4 Slots)',
+                      where: 'Pages: Homepage (/), Categories, Alternatives & every Tool page',
+                      capacity: 4,
+                    },
+                    {
+                      spot: 'featured' as AdSpotType,
+                      title: '2. Feed Spotlight Banner (1 Exclusive Slot)',
+                      where: 'Pages: Homepage Daily Feed directly under Rank #3',
+                      capacity: 1,
+                    },
+                    {
+                      spot: 'floating' as AdSpotType,
+                      title: '3. Floating 15s Corner Ad (Bottom-Right)',
+                      where: 'Pages: Sticky corner widget on Home, Alternatives, Categories & Stacks',
+                      capacity: 4,
+                    },
+                    {
+                      spot: 'subpage' as AdSpotType,
+                      title: '4. Sub-Pages Inline Banner',
+                      where: 'Pages: /alternatives, /categories, /stacks & /p/:slug tool pages',
+                      capacity: 2,
+                    },
+                  ]).map((loc) => {
+                    const running = activeApprovedAds.filter((a) => a.spot === loc.spot);
+                    const openCount = Math.max(0, loc.capacity - running.length);
                     return (
-                    <div key={ad.id} className="py-3 flex items-center justify-between gap-3">
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <span className="text-[13.5px] font-bold text-ink">{ad.brandName}</span>
-                          <span className="rounded bg-[#D2F801] px-1.5 py-0.5 text-[9.5px] font-bold uppercase text-[#161616]">
-                            {ad.spot}
-                          </span>
-                          <span className="rounded bg-sunk border border-line px-1.5 py-0.5 text-[9.5px] font-bold text-ink tabular-nums">
-                            {progress.shortLabel}
+                      <div key={loc.spot} className="rounded-xl border border-line bg-sunk/40 p-4 space-y-2.5">
+                        <div className="flex items-start justify-between gap-2">
+                          <div>
+                            <div className="text-[13.5px] font-bold text-ink">{loc.title}</div>
+                            <div className="text-[11px] text-muted mt-0.5">{loc.where}</div>
+                          </div>
+                          <span
+                            className={`rounded-full px-2 py-0.5 text-[10px] font-bold shrink-0 ${
+                              running.length > 0
+                                ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300'
+                                : 'bg-surface border border-line text-muted'
+                            }`}
+                          >
+                            {running.length}/{loc.capacity} active · {openCount} open
                           </span>
                         </div>
-                        <div className="text-[12px] text-muted truncate">{ad.headline}</div>
-                        <div className="text-[11px] text-faint truncate">{ad.url}</div>
+
+                        {running.length === 0 ? (
+                          <div className="rounded-lg border border-dashed border-line bg-surface px-3 py-2 text-[11.5px] text-muted">
+                            {loc.spot === 'floating'
+                              ? 'No paid floating sponsor active — automatically rotating verified directory tools every 15s.'
+                              : 'Slot is currently OPEN ("Your ad here" placeholder shown on site).'}
+                          </div>
+                        ) : (
+                          <div className="space-y-2">
+                            {running.map((ad, idx) => {
+                              const prog = getAdDayProgress(ad);
+                              return (
+                                <div
+                                  key={ad.id}
+                                  className="rounded-lg border border-line bg-surface px-3 py-2 flex items-center justify-between gap-2"
+                                >
+                                  <div className="min-w-0">
+                                    <div className="flex items-center gap-1.5 flex-wrap">
+                                      <span className="rounded bg-[#0367FC] text-white px-1.5 py-0.5 text-[9.5px] font-bold">
+                                        Slot {idx + 1}
+                                      </span>
+                                      <span className="text-[12.5px] font-bold text-ink truncate">
+                                        {ad.brandName}
+                                      </span>
+                                      <span className="rounded bg-[#D2F801] px-1.5 py-0.5 text-[9.5px] font-bold text-[#161616] tabular-nums">
+                                        {prog.shortLabel}
+                                      </span>
+                                    </div>
+                                    <div className="text-[11px] text-muted truncate mt-0.5">{ad.url}</div>
+                                  </div>
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      onRemoveAd(ad.id);
+                                      flashNotice(`Removed "${ad.brandName}" from ${loc.title}.`);
+                                    }}
+                                    className="h-7 px-2.5 rounded-md border border-line text-[11px] font-semibold text-red-500 hover:bg-red-500/10 shrink-0"
+                                  >
+                                    Delete
+                                  </button>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        )}
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          onRemoveAd(ad.id);
-                          flashNotice(`Removed ad "${ad.brandName}".`);
-                        }}
-                        className="h-8 px-3 rounded-lg border border-line text-[11.5px] font-semibold text-red-500 hover:bg-red-500/10 shrink-0"
-                      >
-                        Remove
-                      </button>
-                    </div>
                     );
                   })}
+                </div>
+              </div>
+
+              {/* 3. Publish Ad Form + Full Ads Ledger */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <form
+                  onSubmit={handleCreateAd}
+                  className="lg:col-span-5 rounded-2xl border border-line bg-surface p-5 space-y-3.5 h-fit"
+                >
+                  <div className="text-[15px] font-bold text-ink">Publish Sponsored Ad Directly</div>
+                  <div>
+                    <label className="block text-[11.5px] font-medium text-muted mb-1">Placement</label>
+                    <select
+                      value={adSpot}
+                      onChange={(e) => setAdSpot(e.target.value as AdSpotType)}
+                      className="w-full h-10 rounded-xl border border-line bg-surface px-3 text-[13px] text-ink"
+                    >
+                      <option value="sidebar">Right Sidebar Card (${siteSettings.sidebarAdPriceUsd} / 7 days)</option>
+                      <option value="featured">Feed Spotlight Banner (${siteSettings.featuredAdPriceUsd} / 7 days)</option>
+                      <option value="floating">Floating 15s Corner Ad (${siteSettings.floatingAdPriceUsd} / 1 Month)</option>
+                      <option value="subpage">Sub-Pages Inline Banner (${siteSettings.subpageAdPriceUsd} / 7 days)</option>
+                    </select>
+                  </div>
+                  <input
+                    type="text"
+                    required
+                    value={adBrand}
+                    onChange={(e) => setAdBrand(e.target.value)}
+                    placeholder="Sponsor Brand Name"
+                    className="w-full h-10 rounded-xl border border-line bg-surface px-3 text-[13px] text-ink"
+                  />
+                  <input
+                    type="text"
+                    value={adHeadline}
+                    onChange={(e) => setAdHeadline(e.target.value)}
+                    placeholder="Short ad headline"
+                    className="w-full h-10 rounded-xl border border-line bg-surface px-3 text-[13px] text-ink"
+                  />
+                  <input
+                    type="text"
+                    value={adUrl}
+                    onChange={(e) => setAdUrl(e.target.value)}
+                    placeholder="https://sponsor-url.com"
+                    className="w-full h-10 rounded-xl border border-line bg-surface px-3 text-[13px] text-ink"
+                  />
+                  <input
+                    type="text"
+                    value={adCta}
+                    onChange={(e) => setAdCta(e.target.value)}
+                    placeholder="CTA text (e.g. Try free)"
+                    className="w-full h-10 rounded-xl border border-line bg-surface px-3 text-[13px] text-ink"
+                  />
+                  <button
+                    type="submit"
+                    className="w-full h-10 rounded-xl bg-[#0367FC] text-white text-[13px] font-semibold hover:bg-[#0255d4]"
+                  >
+                    Publish Ad Slot Now
+                  </button>
+                </form>
+
+                <div className="lg:col-span-7 rounded-2xl border border-line bg-surface p-5 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="text-[15px] font-bold text-ink">
+                      All Booked Ads ({bookedAds.length})
+                    </div>
+                    <div className="flex rounded-xl border border-line bg-sunk/60 p-0.5 text-[11px]">
+                      {(['all', 'approved', 'pending', 'rejected'] as const).map((st) => (
+                        <button
+                          key={st}
+                          type="button"
+                          onClick={() => setAdStatusFilter(st)}
+                          className={`px-2.5 py-1 rounded-lg capitalize font-semibold ${
+                            adStatusFilter === st ? 'bg-[#0367FC] text-white' : 'text-muted hover:text-ink'
+                          }`}
+                        >
+                          {st}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="divide-y divide-line">
+                    {bookedAds
+                      .filter((ad) => {
+                        const st = ad.status || 'approved';
+                        return adStatusFilter === 'all' ? true : st === adStatusFilter;
+                      })
+                      .map((ad) => {
+                        const progress = getAdDayProgress(ad);
+                        const st = ad.status || 'approved';
+                        return (
+                          <div key={ad.id} className="py-3 flex flex-wrap items-center justify-between gap-3">
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-center gap-2 flex-wrap">
+                                <span className="text-[13.5px] font-bold text-ink">{ad.brandName}</span>
+                                <span className="rounded bg-[#D2F801] px-1.5 py-0.5 text-[9.5px] font-bold uppercase text-[#161616]">
+                                  {ad.spot}
+                                </span>
+                                <span
+                                  className={`rounded-full px-2 py-0.5 text-[9.5px] font-bold uppercase ${
+                                    st === 'approved'
+                                      ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300'
+                                      : st === 'pending'
+                                        ? 'bg-amber-400 text-[#161616]'
+                                        : 'bg-red-500/15 text-red-600 dark:text-red-300'
+                                  }`}
+                                >
+                                  {st}
+                                </span>
+                                <span className="rounded bg-sunk border border-line px-1.5 py-0.5 text-[9.5px] font-bold text-ink tabular-nums">
+                                  {progress.shortLabel}
+                                </span>
+                              </div>
+                              <div className="text-[12px] text-muted truncate">{ad.headline}</div>
+                              <div className="text-[11px] text-faint truncate">
+                                {ad.url} {ad.ownerEmail ? `· ${ad.ownerEmail}` : ''}
+                              </div>
+                            </div>
+                            <div className="flex items-center gap-1.5 shrink-0">
+                              {st !== 'approved' && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    onUpdateAd?.(ad.id, { status: 'approved', startDate: getTodayDateIST() });
+                                    flashNotice(`Approved "${ad.brandName}".`);
+                                  }}
+                                  className="h-8 px-2.5 rounded-lg bg-emerald-600 text-white text-[11px] font-semibold"
+                                >
+                                  Approve
+                                </button>
+                              )}
+                              {st === 'approved' && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    onUpdateAd?.(ad.id, { status: 'rejected' });
+                                    flashNotice(`Paused "${ad.brandName}".`);
+                                  }}
+                                  className="h-8 px-2.5 rounded-lg border border-amber-500/40 text-amber-600 dark:text-amber-300 text-[11px] font-semibold"
+                                >
+                                  Pause
+                                </button>
+                              )}
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  onRemoveAd(ad.id);
+                                  flashNotice(`Deleted ad "${ad.brandName}".`);
+                                }}
+                                className="h-8 px-2.5 rounded-lg border border-line text-[11.5px] font-semibold text-red-500 hover:bg-red-500/10"
+                              >
+                                Delete
+                              </button>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    {bookedAds.length === 0 && (
+                      <div className="py-6 text-center text-[12.5px] text-muted">
+                        No ads active right now. Publish a new ad or click &ldquo;Load Default Ads&rdquo;.
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
@@ -2728,6 +3056,32 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                 <option value="Free">Free</option>
                 <option value="Paid">Paid</option>
               </select>
+            </div>
+            <div className="grid grid-cols-2 gap-2.5">
+              <div>
+                <label className="block text-[11px] font-medium text-muted mb-1">Votes</label>
+                <input
+                  type="number"
+                  min={0}
+                  value={editingTool.votes}
+                  onChange={(e) =>
+                    setEditingTool({ ...editingTool, votes: Math.max(0, parseInt(e.target.value || '0', 10) || 0) })
+                  }
+                  className="w-full h-10 rounded-xl border border-line bg-surface px-3 text-[12.5px] text-ink"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-medium text-muted mb-1">Outbound Visits</label>
+                <input
+                  type="number"
+                  min={0}
+                  value={editingTool.visits}
+                  onChange={(e) =>
+                    setEditingTool({ ...editingTool, visits: Math.max(0, parseInt(e.target.value || '0', 10) || 0) })
+                  }
+                  className="w-full h-10 rounded-xl border border-line bg-surface px-3 text-[12.5px] text-ink"
+                />
+              </div>
             </div>
             <div className="flex justify-end gap-2 pt-2">
               <button

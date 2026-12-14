@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowUpRight, MessageCircle, Sparkles } from 'lucide-react';
+import { BookedAd } from '../types';
 import { getAdDayProgress } from '../utils/adSchedule';
 
 export const UIUX_COMMUNITY_AD = {
@@ -16,20 +17,34 @@ export const UIUX_COMMUNITY_AD = {
 interface CommunityAdBannerProps {
   variant?: 'row' | 'card' | 'compact';
   badge?: string;
+  activeAd?: BookedAd | null;
 }
 
 /**
- * Shared promotional banner for the UI/UX Design WhatsApp Community
+ * Shared promotional banner for active sub-page / community sponsors
  * rendered across featured feed, detail pages, stacks, and category placements.
  */
 export const CommunityAdBanner: React.FC<CommunityAdBannerProps> = ({
   variant = 'row',
   badge = 'COMMUNITY SPOTLIGHT',
+  activeAd,
 }) => {
+  if (activeAd === null) {
+    return null;
+  }
+
+  const brandName = activeAd?.brandName || UIUX_COMMUNITY_AD.brandName;
+  const description = activeAd?.headline || UIUX_COMMUNITY_AD.description;
+  const ctaText = activeAd?.ctaText || UIUX_COMMUNITY_AD.ctaText;
+  const rawUrl = activeAd?.url || UIUX_COMMUNITY_AD.url;
+  const url = rawUrl.startsWith('http') ? rawUrl : `https://${rawUrl}`;
+
   const dayProgress = getAdDayProgress({
-    spot: 'subpage',
-    startDate: UIUX_COMMUNITY_AD.startDate,
-    durationDays: UIUX_COMMUNITY_AD.durationDays,
+    id: activeAd?.id,
+    spot: activeAd?.spot || 'subpage',
+    weekLabel: activeAd?.weekLabel,
+    startDate: activeAd?.startDate || UIUX_COMMUNITY_AD.startDate,
+    durationDays: activeAd?.durationDays || UIUX_COMMUNITY_AD.durationDays,
   });
 
   if (variant === 'compact') {
@@ -42,7 +57,7 @@ export const CommunityAdBanner: React.FC<CommunityAdBannerProps> = ({
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-[13.5px] font-bold text-ink">
-                {UIUX_COMMUNITY_AD.brandName}
+                {brandName}
               </span>
               <span className="rounded bg-[#D2F801] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#161616]">
                 {badge}
@@ -52,17 +67,17 @@ export const CommunityAdBanner: React.FC<CommunityAdBannerProps> = ({
               </span>
             </div>
             <p className="text-[12px] text-ink-soft mt-0.5 leading-snug">
-              {UIUX_COMMUNITY_AD.description}
+              {description}
             </p>
           </div>
         </div>
         <a
-          href={UIUX_COMMUNITY_AD.url}
+          href={url}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#0367FC] hover:bg-[#0255d4] text-white px-3.5 py-2 text-[12px] font-semibold transition-colors shrink-0 shadow-2xs"
         >
-          <span>{UIUX_COMMUNITY_AD.ctaText}</span>
+          <span>{ctaText}</span>
           <ArrowUpRight className="w-3.5 h-3.5" />
         </a>
       </div>
@@ -91,20 +106,20 @@ export const CommunityAdBanner: React.FC<CommunityAdBannerProps> = ({
               </span>
             </div>
             <h3 className="text-[16px] sm:text-[18px] font-bold leading-snug text-white">
-              {UIUX_COMMUNITY_AD.brandName}
+              {brandName}
             </h3>
             <p className="text-[12.5px] text-white/80 leading-relaxed max-w-xl">
-              {UIUX_COMMUNITY_AD.description}
+              {description}
             </p>
           </div>
           <a
-            href={UIUX_COMMUNITY_AD.url}
+            href={url}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#D2F801] text-[#161616] hover:opacity-90 px-4 py-2.5 text-[12.5px] font-bold transition-opacity shrink-0 shadow-xs"
           >
             <MessageCircle className="w-4 h-4" />
-            <span>{UIUX_COMMUNITY_AD.ctaText}</span>
+            <span>{ctaText}</span>
             <ArrowUpRight className="w-4 h-4" />
           </a>
         </div>
@@ -121,7 +136,7 @@ export const CommunityAdBanner: React.FC<CommunityAdBannerProps> = ({
         <div className="min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <span className="text-[14.5px] font-bold text-ink">
-              {UIUX_COMMUNITY_AD.brandName}
+              {brandName}
             </span>
             <span className="rounded bg-[#D2F801] px-1.5 py-0.5 text-[9.5px] font-mono font-bold uppercase tracking-wider text-[#161616]">
               {badge}
@@ -131,18 +146,18 @@ export const CommunityAdBanner: React.FC<CommunityAdBannerProps> = ({
             </span>
           </div>
           <p className="text-[12px] text-ink-soft mt-0.5 leading-snug">
-            {UIUX_COMMUNITY_AD.description}
+            {description}
           </p>
         </div>
       </div>
 
       <a
-        href={UIUX_COMMUNITY_AD.url}
+        href={url}
         target="_blank"
         rel="noopener noreferrer"
         className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#0367FC] hover:bg-[#0255d4] text-white px-4 py-2 text-[12px] font-semibold transition-colors shrink-0 shadow-2xs"
       >
-        <span>{UIUX_COMMUNITY_AD.ctaText}</span>
+        <span>{ctaText}</span>
         <ArrowUpRight className="w-3.5 h-3.5" />
       </a>
     </div>

@@ -178,9 +178,9 @@ export const SponsorPage: React.FC<SponsorPageProps> = ({
           <div className="w-12 h-12 rounded-2xl bg-[#0367FC] text-white mx-auto flex items-center justify-center shadow-xs">
             <CheckCircle2 className="w-6 h-6" />
           </div>
-          <h2 className="text-[19px] font-bold text-ink">Ad spot reserved &amp; live preview added!</h2>
+          <h2 className="text-[19px] font-bold text-ink">Ad booking submitted for approval!</h2>
           <p className="text-[13px] text-muted max-w-md mx-auto">
-            Your <strong className="text-ink">{activeSpotMeta.label}</strong> ({selectedWindow} &middot; {price}) is now active in the live directory preview.
+            Your <strong className="text-ink">{activeSpotMeta.label}</strong> ({selectedWindow} &middot; {price}) has been sent to the Admin Dashboard approval queue and will go live as soon as approved.
           </p>
           <div className="pt-2 flex items-center justify-center gap-3">
             <button
@@ -646,6 +646,8 @@ export const SponsorPage: React.FC<SponsorPageProps> = ({
                         durationDays: spot === 'floating' ? 30 : 7,
                         bannerUrl: bannerUrl.trim() || undefined,
                         ownerEmail: ownerEmail.trim() || userEmail || undefined,
+                        status: 'pending',
+                        createdAt: new Date().toISOString(),
                       });
                       setSubmitted(true);
                     }}

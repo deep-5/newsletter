@@ -9,6 +9,7 @@ export type RoutePath =
   | '/search'
   | '/alternatives'
   | `/alternatives/${string}`
+  | '/skills'
   | '/pricing'
   | '/sponsor'
   | '/submit'
@@ -106,6 +107,9 @@ export interface BookedAd {
   durationDays?: number;
   bannerUrl?: string;
   ownerEmail?: string;
+  status?: ModerationStatus;
+  rejectionReason?: string;
+  createdAt?: string;
 }
 
 export interface RegisteredUser {

@@ -43,14 +43,18 @@ CREATE TABLE IF NOT EXISTS public.submitted_tools (
 -- 3. Sponsored Ads & Featured Placements
 CREATE TABLE IF NOT EXISTS public.booked_ads (
   id TEXT PRIMARY KEY,
-  spot TEXT NOT NULL CHECK (spot IN ('featured', 'sidebar')),
+  spot TEXT NOT NULL CHECK (spot IN ('featured', 'sidebar', 'floating', 'subpage')),
   brand_name TEXT NOT NULL,
   headline TEXT NOT NULL,
   url TEXT NOT NULL,
   cta_text TEXT NOT NULL DEFAULT 'Try now',
   week_label TEXT NOT NULL DEFAULT '7 Days',
+  start_date TEXT,
+  duration_days INTEGER NOT NULL DEFAULT 7,
   banner_url TEXT,
   owner_email TEXT,
+  status TEXT NOT NULL DEFAULT 'approved' CHECK (status IN ('pending', 'approved', 'rejected')),
+  rejection_reason TEXT,
   created_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc'::text, now())
 );
 
@@ -59,7 +63,7 @@ CREATE TABLE IF NOT EXISTS public.payments (
   id TEXT PRIMARY KEY,
   order_number TEXT UNIQUE NOT NULL,
   user_email TEXT NOT NULL,
-  plan TEXT NOT NULL CHECK (plan IN ('boost', 'featured_ad', 'sidebar_ad')),
+  plan TEXT NOT NULL CHECK (plan IN ('boost', 'featured_ad', 'sidebar_ad', 'floating_ad', 'subpage_ad')),
   item_label TEXT NOT NULL,
   amount_usd NUMERIC(10, 2) NOT NULL DEFAULT 0,
   status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('paid', 'pending', 'refunded')),

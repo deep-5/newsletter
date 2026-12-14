@@ -1,11 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Search, X, ArrowRight, Shuffle } from 'lucide-react';
+import { Search, X, ArrowRight, Shuffle, Sparkles } from 'lucide-react';
 import { LaunchProduct, RoutePath } from '../types';
 import { ProductLogoTile } from './Icons';
 import {
   INITIAL_PROPRIETARY_TARGETS,
   ProprietaryTarget,
 } from '../data/openAlternativesData';
+import { CLAUDE_SKILLS_DATA } from '../data/claudeSkillsData';
 
 interface SearchModalProps {
   open: boolean;
@@ -68,6 +69,16 @@ export const SearchModal: React.FC<SearchModalProps> = ({
             a.slug.toLowerCase().includes(q)
         )
         .slice(0, 4)
+    : [];
+
+  const skillResults = q
+    ? CLAUDE_SKILLS_DATA.filter(
+        (s) =>
+          s.name.toLowerCase().includes(q) ||
+          s.repo.toLowerCase().includes(q) ||
+          s.description.toLowerCase().includes(q) ||
+          s.category.toLowerCase().includes(q)
+      ).slice(0, 4)
     : [];
 
   return (
@@ -140,6 +151,40 @@ export const SearchModal: React.FC<SearchModalProps> = ({
             </div>
           )}
 
+          {skillResults.length > 0 && (
+            <div className="pb-1.5 mb-1.5 border-b border-line">
+              <div className="px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-faint">
+                Claude Skills
+              </div>
+              {skillResults.map((sk) => (
+                <button
+                  key={sk.skillUrl}
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onNavigate('/skills');
+                  }}
+                  className="w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl hover:bg-sunk text-left transition-colors"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-8 h-8 rounded-lg border border-line bg-sunk flex items-center justify-center shrink-0">
+                      <Sparkles className="w-3.5 h-3.5 text-[#0367FC]" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-[13px] font-semibold text-ink truncate">
+                        {sk.name} <span className="text-[11px] font-normal text-muted">· {sk.repo}</span>
+                      </div>
+                      <div className="text-[11.5px] text-muted truncate">{sk.description}</div>
+                    </div>
+                  </div>
+                  <span className="text-[10.5px] rounded-md border border-line bg-surface px-2 py-0.5 text-muted shrink-0">
+                    {sk.category}
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
+
           {results.slice(0, 8).map((item) => (
             <button
               key={item.id}
@@ -173,7 +218,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
             </button>
           ))}
 
-          {results.length === 0 && altResults.length === 0 && (
+          {results.length === 0 && altResults.length === 0 && skillResults.length === 0 && (
             <div className="py-10 text-center text-[13px] text-muted">
               No launches or alternatives found for &ldquo;{query}&rdquo;.
             </div>

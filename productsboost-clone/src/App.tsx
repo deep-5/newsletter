@@ -53,6 +53,7 @@ import {
   AiStacksPage,
 } from './pages/CompareAndStacksPages';
 import { AlternativesPage } from './pages/AlternativesPage';
+import { ClaudeSkillsPage } from './pages/ClaudeSkillsPage';
 import {
   SubmitPage,
   DashboardPage,
@@ -68,6 +69,7 @@ const VALID_STATIC_ROUTES: RoutePath[] = [
   '/compare',
   '/search',
   '/alternatives',
+  '/skills',
   '/pricing',
   '/sponsor',
   '/submit',
@@ -125,6 +127,8 @@ export default function App() {
   const [products, setProducts] = useState<LaunchProduct[]>(() => {
     let custom: LaunchProduct[] = [];
     let stats: Record<string, { votes: number; visits: number }> = {};
+    let overrides: Record<string, Partial<LaunchProduct>> = {};
+    let deletedSet = new Set<string>();
     try {
       const savedCustom = localStorage.getItem('pb_custom_launches');
       if (savedCustom) custom = JSON.parse(savedCustom);
@@ -137,10 +141,24 @@ export default function App() {
     } catch {
       stats = {};
     }
-    const merged = [...custom, ...PRODUCTS_DATA];
+    try {
+      const savedOv = localStorage.getItem('pb_admin_overrides');
+      if (savedOv) overrides = JSON.parse(savedOv);
+    } catch {
+      overrides = {};
+    }
+    try {
+      const savedDel = localStorage.getItem('pb_admin_deleted_ids');
+      if (savedDel) deletedSet = new Set(JSON.parse(savedDel));
+    } catch {
+      deletedSet = new Set();
+    }
+    const merged = [...custom, ...PRODUCTS_DATA].filter((p) => !deletedSet.has(p.id));
     return merged.map((p) => {
       const s = stats[p.id];
-      return s ? { ...p, votes: s.votes, visits: s.visits } : p;
+      const ov = overrides[p.id];
+      const withStats = s ? { ...p, votes: s.votes, visits: s.visits } : p;
+      return ov ? { ...withStats, ...ov } : withStats;
     });
   });
   const [votedIds, setVotedIds] = useState<string[]>(() => {
@@ -202,9 +220,9 @@ export default function App() {
   const [bookedAds, setBookedAds] = useState<BookedAd[]>(() => {
     try {
       const saved = localStorage.getItem('pb_ads_v5');
-      if (saved) {
+      if (saved !== null) {
         const parsed = JSON.parse(saved) as BookedAd[];
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        if (Array.isArray(parsed)) return parsed;
       }
       return DEMO_SAMPLE_ADS;
     } catch {
@@ -617,8 +635,13 @@ export default function App() {
       ]);
 
     if (Array.isArray(profilesRows) && profilesRows.length > 0) {
+      const delUsers = (() => {
+        try { return new Set<string>(JSON.parse(localStorage.getItem('pb_admin_deleted_user_ids') || '[]')); } catch { return new Set<string>(); }
+      })();
       setRegisteredUsers(
-        profilesRows.map((r) => ({
+        profilesRows
+          .filter((r) => !delUsers.has(String(r.id || r.email)))
+          .map((r) => ({
           id: String(r.id || r.email),
           name: String(r.name || 'Maker'),
           email: String(r.email || ''),
@@ -633,8 +656,13 @@ export default function App() {
     }
 
     if (Array.isArray(subRows) && subRows.length > 0) {
+      const delSubs = (() => {
+        try { return new Set<string>(JSON.parse(localStorage.getItem('pb_admin_deleted_sub_ids') || '[]')); } catch { return new Set<string>(); }
+      })();
       setSubscribers(
-        subRows.map((r) => ({
+        subRows
+          .filter((r) => !delSubs.has(String(r.id)))
+          .map((r) => ({
           id: String(r.id),
           email: String(r.email),
           source: String(r.source || 'Website'),
@@ -661,8 +689,13 @@ export default function App() {
     }
 
     if (Array.isArray(adRows) && adRows.length > 0) {
+      const delAds = (() => {
+        try { return new Set<string>(JSON.parse(localStorage.getItem('pb_admin_deleted_ad_ids') || '[]')); } catch { return new Set<string>(); }
+      })();
       setBookedAds(
-        adRows.map((r) => ({
+        adRows
+          .filter((r) => !delAds.has(String(r.id)))
+          .map((r) => ({
           id: String(r.id),
           spot: (r.spot as BookedAd['spot']) || 'sidebar',
           brandName: String(r.brand_name || ''),
@@ -670,8 +703,13 @@ export default function App() {
           url: String(r.url || ''),
           ctaText: String(r.cta_text || 'Try now'),
           weekLabel: String(r.week_label || '7 Days'),
+          startDate: r.start_date ? String(r.start_date) : undefined,
+          durationDays: r.duration_days ? Number(r.duration_days) : undefined,
           bannerUrl: r.banner_url ? String(r.banner_url) : undefined,
           ownerEmail: r.owner_email ? String(r.owner_email) : undefined,
+          status: (r.status as BookedAd['status']) || 'approved',
+          rejectionReason: r.rejection_reason ? String(r.rejection_reason) : undefined,
+          createdAt: r.created_at ? String(r.created_at) : undefined,
         }))
       );
     }
@@ -828,7 +866,12 @@ export default function App() {
   };
 
   const handleBookAd = (ad: BookedAd) => {
-    setBookedAds((prev) => [ad, ...prev]);
+    const preparedAd: BookedAd = {
+      ...ad,
+      status: ad.status || 'pending',
+      createdAt: ad.createdAt || new Date().toISOString(),
+    };
+    setBookedAds((prev) => [preparedAd, ...prev]);
     const priceBySpot: Record<BookedAd['spot'], number> = {
       featured: siteSettings.featuredAdPriceUsd,
       floating: siteSettings.floatingAdPriceUsd,
@@ -857,19 +900,22 @@ export default function App() {
     appendAuditLog(
       'AD_BOOKED',
       ad.brandName,
-      `${ad.spot} slot (${ad.weekLabel}) — $${amount}`,
+      `${ad.spot} slot (${ad.weekLabel}) — $${amount} [${preparedAd.status}]`,
       pay.userEmail
     );
     void supabaseUpsertRow('booked_ads', {
-      id: ad.id,
-      spot: ad.spot,
-      brand_name: ad.brandName,
-      headline: ad.headline,
-      url: ad.url,
-      cta_text: ad.ctaText,
-      week_label: ad.weekLabel,
-      banner_url: ad.bannerUrl || null,
+      id: preparedAd.id,
+      spot: preparedAd.spot,
+      brand_name: preparedAd.brandName,
+      headline: preparedAd.headline,
+      url: preparedAd.url,
+      cta_text: preparedAd.ctaText,
+      week_label: preparedAd.weekLabel,
+      start_date: preparedAd.startDate || getTodayDateIST(),
+      duration_days: preparedAd.durationDays || (preparedAd.spot === 'floating' ? 30 : 7),
+      banner_url: preparedAd.bannerUrl || null,
       owner_email: pay.userEmail,
+      status: preparedAd.status,
     });
     void supabaseUpsertRow('payments', {
       id: pay.id,
@@ -1043,6 +1089,11 @@ export default function App() {
     setReviews((prev) => prev.filter((r) => r.id !== id));
   };
 
+  const activePublicAds = useMemo(
+    () => bookedAds.filter((a) => a.status !== 'pending' && a.status !== 'rejected'),
+    [bookedAds]
+  );
+
   const publicProducts = useMemo(
     () =>
       products.filter(
@@ -1169,6 +1220,8 @@ export default function App() {
     }
 
     switch (route) {
+      case '/skills':
+        return <ClaudeSkillsPage />;
       case '/leaderboard':
         return (
           <LeaderboardPage
@@ -1230,7 +1283,7 @@ export default function App() {
           <SponsorPage
             openSidebarSlots={Math.max(
               0,
-              4 - bookedAds.filter((a) => a.spot === 'sidebar').length
+              4 - activePublicAds.filter((a) => a.spot === 'sidebar').length
             )}
             onNavigate={navigate}
             onBookAd={handleBookAd}
@@ -1569,7 +1622,11 @@ export default function App() {
                   return (
                     <div className="space-y-4">
                       {showFeedAd && (
-                        <CommunityAdBanner variant="compact" badge="FEATURED COMMUNITY" />
+                        <CommunityAdBanner
+                          variant="compact"
+                          badge="FEATURED COMMUNITY"
+                          activeAd={activePublicAds.find((a) => a.spot === 'subpage') ?? null}
+                        />
                       )}
                       <ol className="space-y-3">
                         {pagedList.map((product, idx) => {
@@ -1596,7 +1653,7 @@ export default function App() {
                               {showFeedAd && rank === 3 && (
                                 <FeaturedSpotAd
                                   onNavigate={navigate}
-                                  activeAd={bookedAds.find((a) => a.spot === 'featured')}
+                                  activeAd={activePublicAds.find((a) => a.spot === 'featured')}
                                 />
                               )}
                             </React.Fragment>
@@ -1605,7 +1662,7 @@ export default function App() {
                         {showFeedAd && pagedList.length < 3 && (
                           <FeaturedSpotAd
                             onNavigate={navigate}
-                            activeAd={bookedAds.find((a) => a.spot === 'featured')}
+                            activeAd={activePublicAds.find((a) => a.spot === 'featured')}
                           />
                         )}
                       </ol>
@@ -1648,7 +1705,7 @@ export default function App() {
               <RightSidebar
                 onNavigate={navigate}
                 embedded
-                sidebarAds={bookedAds.filter((a) => a.spot === 'sidebar')}
+                sidebarAds={activePublicAds.filter((a) => a.spot === 'sidebar')}
                 onSubscribeNewsletter={handleSubscribeNewsletter}
               />
             </div>
@@ -1720,7 +1777,14 @@ export default function App() {
             // ignore
           }
           setProducts((prev) => {
-            const next = prev.map((p) => (p.id === id ? { ...p, ...patch } : p));
+            const next = prev.map((p) => {
+              if (p.id !== id) return p;
+              const updated = { ...p, ...patch };
+              if (patch.votes !== undefined || patch.visits !== undefined) {
+                saveToolStat(id, updated.votes, updated.visits);
+              }
+              return updated;
+            });
             try {
               const custom = next.filter(
                 (p) => p.id.startsWith('custom-') || p.id.startsWith('admin-')
@@ -1743,6 +1807,8 @@ export default function App() {
             if (patch.category !== undefined) dbPatch.category = patch.category;
             if (patch.pricing !== undefined) dbPatch.pricing = patch.pricing;
             if (patch.url !== undefined) dbPatch.url = patch.url;
+            if (patch.votes !== undefined) dbPatch.votes = patch.votes;
+            if (patch.visits !== undefined) dbPatch.visits = patch.visits;
             if (patch.boosted !== undefined) dbPatch.boosted = patch.boosted;
             if (patch.verified !== undefined) dbPatch.verified = patch.verified;
             if (patch.moderationStatus !== undefined) {
@@ -1762,14 +1828,20 @@ export default function App() {
               del.push(id);
               localStorage.setItem('pb_admin_deleted_ids', JSON.stringify(del));
             }
+            const rawCustom = localStorage.getItem('pb_custom_launches');
+            if (rawCustom) {
+              const parsed = JSON.parse(rawCustom) as LaunchProduct[];
+              localStorage.setItem(
+                'pb_custom_launches',
+                JSON.stringify(parsed.filter((p) => p.id !== id))
+              );
+            }
           } catch {
             // ignore
           }
           setProducts((prev) => prev.filter((p) => p.id !== id));
           appendAuditLog('ADMIN_DELETE_TOOL', id, 'Removed from catalog');
-          if (id.startsWith('custom-') || id.startsWith('admin-')) {
-            void supabaseDeleteRow('submitted_tools', 'id', id);
-          }
+          void supabaseDeleteRow('submitted_tools', 'id', id);
         }}
         onBulkUpdateTools={(ids, patch) => {
           try {
@@ -1793,6 +1865,7 @@ export default function App() {
           );
         }}
         onBulkDeleteTools={(ids) => {
+          const idSet = new Set(ids);
           try {
             const raw = localStorage.getItem('pb_admin_deleted_ids');
             const del: string[] = raw ? JSON.parse(raw) : [];
@@ -1800,12 +1873,22 @@ export default function App() {
               if (!del.includes(id)) del.push(id);
             });
             localStorage.setItem('pb_admin_deleted_ids', JSON.stringify(del));
+            const rawCustom = localStorage.getItem('pb_custom_launches');
+            if (rawCustom) {
+              const parsed = JSON.parse(rawCustom) as LaunchProduct[];
+              localStorage.setItem(
+                'pb_custom_launches',
+                JSON.stringify(parsed.filter((p) => !idSet.has(p.id)))
+              );
+            }
           } catch {
             // ignore
           }
-          const idSet = new Set(ids);
           setProducts((prev) => prev.filter((p) => !idSet.has(p.id)));
           appendAuditLog('ADMIN_BULK_DELETE', `${ids.length} tools`, 'Bulk deleted from catalog');
+          ids.forEach((id) => {
+            void supabaseDeleteRow('submitted_tools', 'id', id);
+          });
         }}
         onReleaseNextBatch={() => {
           const futureDates = Array.from(
@@ -1830,24 +1913,54 @@ export default function App() {
           return { date: nextDate, count };
         }}
         onAddAd={(ad) => {
-          setBookedAds((prev) => [ad, ...prev]);
-          appendAuditLog('ADMIN_ADD_AD', ad.brandName, `${ad.spot} spot added`);
+          const readyAd: BookedAd = { ...ad, status: ad.status || 'approved' };
+          setBookedAds((prev) => [readyAd, ...prev]);
+          appendAuditLog('ADMIN_ADD_AD', readyAd.brandName, `${readyAd.spot} spot added`);
           void supabaseUpsertRow('booked_ads', {
-            id: ad.id,
-            spot: ad.spot,
-            brand_name: ad.brandName,
-            headline: ad.headline,
-            url: ad.url,
-            cta_text: ad.ctaText,
-            week_label: ad.weekLabel,
-            owner_email: ad.ownerEmail || 'deepkumarnandvana8134@gmail.com',
+            id: readyAd.id,
+            spot: readyAd.spot,
+            brand_name: readyAd.brandName,
+            headline: readyAd.headline,
+            url: readyAd.url,
+            cta_text: readyAd.ctaText,
+            week_label: readyAd.weekLabel,
+            start_date: readyAd.startDate || getTodayDateIST(),
+            duration_days: readyAd.durationDays || (readyAd.spot === 'floating' ? 30 : 7),
+            owner_email: readyAd.ownerEmail || 'deepkumarnandvana8134@gmail.com',
+            status: readyAd.status,
           });
         }}
+        onUpdateAd={(id, patch) => {
+          setBookedAds((prev) =>
+            prev.map((ad) => (ad.id === id ? { ...ad, ...patch } : ad))
+          );
+          appendAuditLog('ADMIN_UPDATE_AD', id, JSON.stringify(patch));
+          const dbPatch: Record<string, unknown> = {};
+          if (patch.status !== undefined) dbPatch.status = patch.status;
+          if (patch.startDate !== undefined) dbPatch.start_date = patch.startDate;
+          if (patch.rejectionReason !== undefined) dbPatch.rejection_reason = patch.rejectionReason;
+          void supabaseUpdateRow('booked_ads', 'id', id, dbPatch);
+        }}
         onLoadDemoAds={() => {
+          try {
+            localStorage.removeItem('pb_admin_deleted_ad_ids');
+          } catch {
+            // ignore
+          }
           setBookedAds(DEMO_SAMPLE_ADS);
-          appendAuditLog('ADMIN_LOAD_DEMO_ADS', 'all_5_spots', 'Loaded all 5 demo ads');
+          appendAuditLog('ADMIN_LOAD_DEMO_ADS', 'all_spots', 'Loaded all default ads');
         }}
         onRemoveAd={(id) => {
+          try {
+            const raw = localStorage.getItem('pb_admin_deleted_ad_ids');
+            const del: string[] = raw ? JSON.parse(raw) : [];
+            if (!del.includes(id)) {
+              del.push(id);
+              localStorage.setItem('pb_admin_deleted_ad_ids', JSON.stringify(del));
+            }
+          } catch {
+            // ignore
+          }
           setBookedAds((prev) => prev.filter((ad) => ad.id !== id));
           appendAuditLog('ADMIN_REMOVE_AD', id, 'Removed sponsor slot');
           void supabaseDeleteRow('booked_ads', 'id', id);
@@ -1867,11 +1980,22 @@ export default function App() {
           );
         }}
         onDeleteUser={(id) => {
+          try {
+            const raw = localStorage.getItem('pb_admin_deleted_user_ids');
+            const del: string[] = raw ? JSON.parse(raw) : [];
+            if (!del.includes(id)) {
+              del.push(id);
+              localStorage.setItem('pb_admin_deleted_user_ids', JSON.stringify(del));
+            }
+          } catch {
+            // ignore
+          }
           setRegisteredUsers((prev) => {
             const target = prev.find((u) => u.id === id);
             if (target) appendAuditLog('ADMIN_DELETE_USER', target.email, 'Removed user record');
             return prev.filter((u) => u.id !== id);
           });
+          void supabaseDeleteRow('profiles', 'id', id);
         }}
         onAddPayment={(payment) => {
           setPayments((prev) => [payment, ...prev]);
@@ -1897,6 +2021,43 @@ export default function App() {
             })
           );
         }}
+        onDeletePayment={(id) => {
+          setPayments((prev) => prev.filter((p) => p.id !== id));
+          appendAuditLog('ADMIN_DELETE_PAYMENT', id, 'Deleted payment record');
+          void supabaseDeleteRow('payments', 'id', id);
+        }}
+        onSeedAllVotes={() => {
+          let count = 0;
+          const stats: Record<string, { votes: number; visits: number }> = (() => {
+            try {
+              return JSON.parse(localStorage.getItem('pb_tool_stats') || '{}');
+            } catch {
+              return {};
+            }
+          })();
+          setProducts((prev) =>
+            prev.map((p, idx) => {
+              let hash = 0;
+              for (let i = 0; i < p.id.length; i++) {
+                hash = (hash * 31 + p.id.charCodeAt(i)) % 10000;
+              }
+              const base = p.boosted ? 48 : 14;
+              const rankBonus = idx < 30 ? Math.max(8, 36 - idx) : 0;
+              const seededVotes = Math.max(p.votes, base + rankBonus + (hash % 64));
+              const seededVisits = Math.max(p.visits, seededVotes * 3 + (hash % 45));
+              if (seededVotes !== p.votes) count++;
+              stats[p.id] = { votes: seededVotes, visits: seededVisits };
+              return { ...p, votes: seededVotes, visits: seededVisits };
+            })
+          );
+          try {
+            localStorage.setItem('pb_tool_stats', JSON.stringify(stats));
+          } catch {
+            // ignore
+          }
+          appendAuditLog('ADMIN_SEED_VOTES', 'all_tools', `Seeded votes for ${count} tools`);
+          return count || products.length;
+        }}
         onAddSubscriber={(sub) => {
           setSubscribers((prev) => [sub, ...prev.filter((s) => s.email !== sub.email)]);
           appendAuditLog('ADMIN_ADD_SUBSCRIBER', sub.email, `Source: ${sub.source}`);
@@ -1909,6 +2070,16 @@ export default function App() {
           });
         }}
         onRemoveSubscriber={(id) => {
+          try {
+            const raw = localStorage.getItem('pb_admin_deleted_sub_ids');
+            const del: string[] = raw ? JSON.parse(raw) : [];
+            if (!del.includes(id)) {
+              del.push(id);
+              localStorage.setItem('pb_admin_deleted_sub_ids', JSON.stringify(del));
+            }
+          } catch {
+            // ignore
+          }
           setSubscribers((prev) => {
             const target = prev.find((s) => s.id === id);
             if (target) appendAuditLog('ADMIN_REMOVE_SUBSCRIBER', target.email, 'Unsubscribed / removed');
@@ -1937,6 +2108,9 @@ export default function App() {
           try {
             localStorage.removeItem('pb_admin_overrides');
             localStorage.removeItem('pb_admin_deleted_ids');
+            localStorage.removeItem('pb_admin_deleted_ad_ids');
+            localStorage.removeItem('pb_admin_deleted_sub_ids');
+            localStorage.removeItem('pb_admin_deleted_user_ids');
             localStorage.removeItem('pb_admin_released_until');
           } catch {
             // ignore
@@ -1988,7 +2162,7 @@ export default function App() {
         {/* Column 3: Right Sidebar */}
         <RightSidebar
           onNavigate={navigate}
-          sidebarAds={bookedAds.filter((a) => a.spot === 'sidebar')}
+          sidebarAds={activePublicAds.filter((a) => a.spot === 'sidebar')}
           onSubscribeNewsletter={handleSubscribeNewsletter}
         />
       </div>
@@ -2058,7 +2232,7 @@ export default function App() {
 
       {/* OpenAlternative-Style Floating Bottom-Right Sponsor Ad (15s Rotation) */}
       <FloatingSponsorAd
-        ads={bookedAds}
+        ads={activePublicAds}
         products={publicProducts}
         currentRoute={route}
         onNavigate={navigate}
