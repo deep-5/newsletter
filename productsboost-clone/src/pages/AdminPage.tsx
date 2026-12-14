@@ -2853,6 +2853,16 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                     <Download className="w-3.5 h-3.5" />
                     <span>Download .SQL</span>
                   </button>
+
+                  <a
+                    href="https://supabase.com/dashboard/project/stgrnywgndchcvrxjxuq/sql/new"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="h-9 px-3.5 rounded-xl border border-[#0367FC]/40 bg-[#0367FC]/10 text-[#0367FC] dark:text-[#66a3ff] text-[12px] font-semibold inline-flex items-center gap-1.5 hover:bg-[#0367FC]/20"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>Open Supabase SQL Editor</span>
+                  </a>
                 </div>
               </div>
 

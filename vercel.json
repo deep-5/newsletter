@@ -3,6 +3,6 @@
   "buildCommand": "cd productsboost-clone && npm run build",
   "outputDirectory": "productsboost-clone/dist",
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
 }

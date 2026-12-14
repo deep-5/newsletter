@@ -6,6 +6,7 @@ export interface SupabaseConfig {
 
 const SUPABASE_CFG_KEY = 'pb_supabase_config_v1';
 const SUPABASE_TOKEN_KEY = 'pb_supabase_access_token_v1';
+export const DEFAULT_SUPABASE_URL = 'https://stgrnywgndchcvrxjxuq.supabase.co';
 
 export function getSupabaseConfig(): SupabaseConfig {
   const viteEnv = (import.meta as unknown as { env?: Record<string, string | undefined> }).env;
@@ -29,7 +30,7 @@ export function getSupabaseConfig(): SupabaseConfig {
   } catch {
     // ignore storage errors
   }
-  return { url: '', anonKey: '', source: 'none' };
+  return { url: DEFAULT_SUPABASE_URL, anonKey: '', source: 'none' };
 }
 
 export function isSupabaseConfigured(): boolean {

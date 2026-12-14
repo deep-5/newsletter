@@ -6,7 +6,7 @@ import {
   INITIAL_PROPRIETARY_TARGETS,
   ProprietaryTarget,
 } from '../data/openAlternativesData';
-import { CLAUDE_SKILLS_DATA } from '../data/claudeSkillsData';
+import { CLAUDE_SKILLS_DATA, ClaudeSkillItem } from '../data/claudeSkillsData';
 
 interface SearchModalProps {
   open: boolean;
@@ -27,6 +27,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
   const [altTargets, setAltTargets] = useState<ProprietaryTarget[]>(
     INITIAL_PROPRIETARY_TARGETS
   );
+  const [skillsList, setSkillsList] = useState<ClaudeSkillItem[]>(CLAUDE_SKILLS_DATA);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -42,10 +43,20 @@ export const SearchModal: React.FC<SearchModalProps> = ({
           })
           .catch(() => {});
       }
+      if (skillsList.length <= CLAUDE_SKILLS_DATA.length) {
+        fetch('/data/claude_skills.json')
+          .then((res) => (res.ok ? res.json() : null))
+          .then((data: ClaudeSkillItem[] | null) => {
+            if (Array.isArray(data) && data.length > 0) {
+              setSkillsList(data);
+            }
+          })
+          .catch(() => {});
+      }
     } else {
       setQuery('');
     }
-  }, [open, altTargets.length]);
+  }, [open, altTargets.length, skillsList.length]);
 
   if (!open) return null;
 
@@ -72,7 +83,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
     : [];
 
   const skillResults = q
-    ? CLAUDE_SKILLS_DATA.filter(
+    ? skillsList.filter(
         (s) =>
           s.name.toLowerCase().includes(q) ||
           s.repo.toLowerCase().includes(q) ||

@@ -1,6 +1,8 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Check,
+  ChevronLeft,
+  ChevronRight,
   Copy,
   ExternalLink,
   Search,
@@ -15,6 +17,8 @@ import {
   ClaudeSkillItem,
 } from '../data/claudeSkillsData';
 
+const PAGE_SIZE = 50;
+
 function parseCompactMetric(label: string): number {
   const m = label.match(/([\d.]+)\s*([MK]?)/i);
   if (!m) return 0;
@@ -25,10 +29,21 @@ function parseCompactMetric(label: string): number {
   return num;
 }
 
+function getCategorySlugFromUrl(url: string): string {
+  const m = url.match(/\/skills\/category\/([^/]+)\//);
+  return m ? m[1] : 'all';
+}
+
 export const ClaudeSkillsPage: React.FC = () => {
+  const [allSkills, setAllSkills] = useState<ClaudeSkillItem[]>(CLAUDE_SKILLS_DATA);
+  const [liveResults, setLiveResults] = useState<ClaudeSkillItem[] | null>(null);
+  const [loadingLive, setLoadingLive] = useState(false);
+
   const [query, setQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All skills');
   const [sortBy, setSortBy] = useState<'installs' | 'stars'>('installs');
+  const [page, setPage] = useState(1);
+
   const [favorites, setFavorites] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem('pb_claude_skill_favs');
@@ -39,6 +54,70 @@ export const ClaudeSkillsPage: React.FC = () => {
   });
   const [selectedSkill, setSelectedSkill] = useState<ClaudeSkillItem | null>(null);
   const [copiedCmd, setCopiedCmd] = useState<string | null>(null);
+
+  // Load full verbatim 3,389-skill JSON across all 61 categories
+  useEffect(() => {
+    let active = true;
+    fetch('/data/claude_skills.json', { cache: 'force-cache' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: ClaudeSkillItem[] | null) => {
+        if (active && Array.isArray(data) && data.length > 0) {
+          setAllSkills(data);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Optional live Vercel serverless fetch for full 42,828-skill search & deep pages
+  useEffect(() => {
+    const q = query.trim();
+    const catObj = CLAUDE_SKILL_CATEGORIES.find((c) => c.name === selectedCategory);
+    const catSlug = catObj ? getCategorySlugFromUrl(catObj.url) : 'all';
+    const needsRemotePage = !q && catSlug === 'all' && page > 40;
+    const needsRemoteSearch = q.length >= 2;
+
+    if (!needsRemotePage && !needsRemoteSearch) {
+      setLiveResults(null);
+      return;
+    }
+
+    let cancelled = false;
+    const timer = window.setTimeout(async () => {
+      setLoadingLive(true);
+      try {
+        const params = new URLSearchParams();
+        if (q) params.set('q', q);
+        else {
+          params.set('page', String(page));
+          params.set('sort', sortBy);
+          if (catSlug !== 'all') {
+            params.set('category', catSlug);
+            params.set('categoryName', selectedCategory);
+          }
+        }
+        const res = await fetch(`/api/claude-skills?${params.toString()}`);
+        if (!res.ok) throw new Error('no-proxy');
+        const json = (await res.json()) as { skills?: ClaudeSkillItem[] };
+        if (!cancelled && Array.isArray(json.skills) && json.skills.length > 0) {
+          setLiveResults(json.skills);
+        } else if (!cancelled) {
+          setLiveResults(null);
+        }
+      } catch {
+        if (!cancelled) setLiveResults(null);
+      } finally {
+        if (!cancelled) setLoadingLive(false);
+      }
+    }, 240);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [query, selectedCategory, page, sortBy]);
 
   const toggleFavorite = (skillUrl: string) => {
     setFavorites((prev) => {
@@ -60,9 +139,9 @@ export const ClaudeSkillsPage: React.FC = () => {
     window.setTimeout(() => setCopiedCmd(null), 2000);
   };
 
-  const filteredSkills = useMemo(() => {
+  const filteredLocal = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const list = CLAUDE_SKILLS_DATA.filter((item) => {
+    const list = allSkills.filter((item) => {
       if (selectedCategory !== 'All skills' && item.category !== selectedCategory) {
         return false;
       }
@@ -81,11 +160,33 @@ export const ClaudeSkillsPage: React.FC = () => {
       );
     }
     return [...list].sort((a, b) => a.rank - b.rank);
-  }, [query, selectedCategory, sortBy]);
+  }, [allSkills, query, selectedCategory, sortBy]);
 
   const activeCategoryObj = CLAUDE_SKILL_CATEGORIES.find(
     (c) => c.name === selectedCategory
   );
+
+  const isUsingRemotePage = Boolean(liveResults && !query.trim() && page > 40);
+  const effectiveSourceList = liveResults && query.trim() ? liveResults : filteredLocal;
+  const totalPages = Math.max(
+    1,
+    !query.trim() && selectedCategory === 'All skills' && liveResults
+      ? 857
+      : Math.ceil(effectiveSourceList.length / PAGE_SIZE)
+  );
+  const safePage = Math.min(page, totalPages);
+  const visibleSkills = isUsingRemotePage
+    ? liveResults || []
+    : effectiveSourceList.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
+
+  // Build sliding 5-page pagination window
+  const pageNumbers = useMemo(() => {
+    const start = Math.max(1, Math.min(safePage - 2, totalPages - 4));
+    const end = Math.min(totalPages, start + 4);
+    const nums: number[] = [];
+    for (let i = start; i <= end; i++) nums.push(i);
+    return nums;
+  }, [safePage, totalPages]);
 
   return (
     <div className="px-3 sm:px-5 py-6 space-y-5">
@@ -98,7 +199,7 @@ export const ClaudeSkillsPage: React.FC = () => {
           {CLAUDE_SKILLS_HEADER.subtitle}
         </p>
 
-        {/* Search Input */}
+        {/* Search Input + Sort */}
         <div className="pt-1 flex flex-wrap items-center gap-3">
           <div className="relative flex-1 min-w-[240px] max-w-md">
             <Search className="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -106,7 +207,10 @@ export const ClaudeSkillsPage: React.FC = () => {
               id="catalog-search"
               type="search"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setPage(1);
+              }}
               placeholder="Filter skills by name, repo, or keyword…"
               className="w-full h-10 rounded-xl border border-line bg-surface pl-9 pr-3 text-[13px] text-ink placeholder:text-faint focus:outline-none focus:border-[#0367FC]"
             />
@@ -118,7 +222,10 @@ export const ClaudeSkillsPage: React.FC = () => {
           >
             <button
               type="button"
-              onClick={() => setSortBy('installs')}
+              onClick={() => {
+                setSortBy('installs');
+                setPage(1);
+              }}
               className={`px-3 py-1.5 rounded-lg font-semibold transition-colors ${
                 sortBy === 'installs'
                   ? 'bg-[#0367FC] text-white'
@@ -129,7 +236,10 @@ export const ClaudeSkillsPage: React.FC = () => {
             </button>
             <button
               type="button"
-              onClick={() => setSortBy('stars')}
+              onClick={() => {
+                setSortBy('stars');
+                setPage(1);
+              }}
               className={`px-3 py-1.5 rounded-lg font-semibold transition-colors ${
                 sortBy === 'stars'
                   ? 'bg-[#0367FC] text-white'
@@ -147,7 +257,10 @@ export const ClaudeSkillsPage: React.FC = () => {
         <select
           aria-label="Filter by category"
           value={selectedCategory}
-          onChange={(e) => setSelectedCategory(e.target.value)}
+          onChange={(e) => {
+            setSelectedCategory(e.target.value);
+            setPage(1);
+          }}
           className="w-full h-10 rounded-xl border border-line bg-surface px-3 text-[13px] text-ink"
         >
           {CLAUDE_SKILL_CATEGORIES.map((cat) => (
@@ -174,7 +287,10 @@ export const ClaudeSkillsPage: React.FC = () => {
               <button
                 key={cat.name}
                 type="button"
-                onClick={() => setSelectedCategory(cat.name)}
+                onClick={() => {
+                  setSelectedCategory(cat.name);
+                  setPage(1);
+                }}
                 className={`w-full flex items-baseline justify-between gap-2 px-2.5 py-1.5 rounded-lg text-[12px] transition-colors ${
                   active
                     ? 'bg-[#ebf3ff] dark:bg-[#0c1e3a] font-semibold text-[#0367FC] dark:text-[#66a3ff]'
@@ -191,14 +307,15 @@ export const ClaudeSkillsPage: React.FC = () => {
         </aside>
 
         {/* Main Skills List */}
-        <div className="lg:col-span-9 space-y-3">
+        <div className="lg:col-span-9 space-y-3 min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] text-muted">
             <span>
               {query.trim() || selectedCategory !== 'All skills'
-                ? `${filteredSkills.length} matching · ${activeCategoryObj ? `${activeCategoryObj.count.toLocaleString()} in ${selectedCategory}` : ''} · sorted by ${sortBy}`
+                ? `${effectiveSourceList.length.toLocaleString()} loaded${activeCategoryObj && selectedCategory !== 'All skills' ? ` · ${activeCategoryObj.count.toLocaleString()} in ${selectedCategory}` : ''} · sorted by ${sortBy}`
                 : sortBy === 'stars'
-                  ? '42,828 skills · sorted by stars'
-                  : CLAUDE_SKILLS_HEADER.listHeader}
+                  ? `42,828 skills (${allSkills.length.toLocaleString()} indexed locally) · sorted by stars`
+                  : `${CLAUDE_SKILLS_HEADER.listHeader} (${allSkills.length.toLocaleString()} indexed locally)`}
+              {loadingLive ? ' · loading…' : ''}
             </span>
             {activeCategoryObj && selectedCategory !== 'All skills' && (
               <a
@@ -213,7 +330,7 @@ export const ClaudeSkillsPage: React.FC = () => {
             )}
           </div>
 
-          {filteredSkills.length === 0 ? (
+          {visibleSkills.length === 0 ? (
             <div className="rounded-2xl border border-line bg-surface p-6 text-center space-y-2.5">
               <div className="text-[13.5px] font-semibold text-ink">
                 {selectedCategory}
@@ -231,11 +348,11 @@ export const ClaudeSkillsPage: React.FC = () => {
               )}
             </div>
           ) : (
-            <ul
+            <ol
               aria-label="Claude Skills"
               className="rounded-2xl border border-line bg-surface divide-y divide-line overflow-hidden"
             >
-              {filteredSkills.map((skill) => {
+              {visibleSkills.map((skill) => {
                 const isFav = favorites.includes(skill.skillUrl);
                 return (
                   <li
@@ -243,7 +360,7 @@ export const ClaudeSkillsPage: React.FC = () => {
                     onClick={() => setSelectedSkill(skill)}
                     className="px-3.5 py-3 flex items-center gap-3 hover:bg-sunk/40 cursor-pointer transition-colors"
                   >
-                    <span className="w-7 text-center text-[13px] font-bold tabular-nums text-muted shrink-0">
+                    <span className="w-8 text-center text-[12.5px] font-bold tabular-nums text-muted shrink-0">
                       {skill.rank}
                     </span>
 
@@ -255,11 +372,11 @@ export const ClaudeSkillsPage: React.FC = () => {
                     />
 
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-baseline gap-2 flex-wrap">
-                        <span className="text-[13.5px] font-semibold text-ink">
+                      <div className="flex items-baseline gap-2 min-w-0">
+                        <span className="text-[13.5px] font-semibold text-ink truncate">
                           {skill.name}
                         </span>
-                        <span className="text-[11.5px] text-muted">
+                        <span className="text-[11.5px] text-muted truncate shrink-0 max-w-[160px]">
                           {skill.repo}
                         </span>
                       </div>
@@ -268,21 +385,21 @@ export const ClaudeSkillsPage: React.FC = () => {
                       </p>
                     </div>
 
-                    <span className="hidden xl:block w-32 text-[11.5px] text-muted truncate shrink-0">
+                    <span className="hidden xl:block w-28 text-[11.5px] text-muted truncate shrink-0">
                       {skill.category}
                     </span>
 
-                    <div className="hidden sm:block w-24 text-right shrink-0">
+                    <div className="hidden sm:block w-20 text-right shrink-0">
                       <div className="text-[12.5px] font-bold text-ink tabular-nums">
-                        {skill.installs.replace(' installs', '')}
+                        {skill.installs.replace(' installs', '') || '—'}
                       </div>
                       <div className="text-[10.5px] text-muted">installs</div>
                     </div>
 
-                    <div className="hidden sm:block w-24 text-right shrink-0">
+                    <div className="hidden sm:block w-20 text-right shrink-0">
                       <div className="text-[12.5px] font-bold text-ink tabular-nums inline-flex items-center justify-end gap-1">
                         <span className="text-amber-500">★</span>
-                        <span>{skill.stars.replace(' stars', '')}</span>
+                        <span>{skill.stars.replace(' stars', '') || '—'}</span>
                       </div>
                       <div className="text-[10.5px] text-muted">stars</div>
                     </div>
@@ -305,7 +422,61 @@ export const ClaudeSkillsPage: React.FC = () => {
                   </li>
                 );
               })}
-            </ul>
+            </ol>
+          )}
+
+          {/* Pagination */}
+          {totalPages > 1 && (
+            <nav
+              aria-label="Pagination"
+              className="flex flex-wrap items-center justify-between gap-2 pt-1"
+            >
+              <button
+                type="button"
+                disabled={safePage <= 1}
+                onClick={() => {
+                  setPage((p) => Math.max(1, p - 1));
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="h-9 px-3 rounded-xl border border-line bg-surface text-[12px] font-semibold text-ink inline-flex items-center gap-1 disabled:opacity-40"
+              >
+                <ChevronLeft className="w-3.5 h-3.5" />
+                <span>Previous page</span>
+              </button>
+
+              <div className="flex items-center gap-1">
+                {pageNumbers.map((num) => (
+                  <button
+                    key={num}
+                    type="button"
+                    onClick={() => {
+                      setPage(num);
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className={`w-9 h-9 rounded-xl text-[12px] font-semibold tabular-nums transition-colors ${
+                      num === safePage
+                        ? 'bg-[#0367FC] text-white'
+                        : 'border border-line bg-surface text-ink hover:bg-sunk'
+                    }`}
+                  >
+                    {num}
+                  </button>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                disabled={safePage >= totalPages}
+                onClick={() => {
+                  setPage((p) => Math.min(totalPages, p + 1));
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="h-9 px-3 rounded-xl border border-line bg-surface text-[12px] font-semibold text-ink inline-flex items-center gap-1 disabled:opacity-40"
+              >
+                <span>Next page</span>
+                <ChevronRight className="w-3.5 h-3.5" />
+              </button>
+            </nav>
           )}
         </div>
       </div>
