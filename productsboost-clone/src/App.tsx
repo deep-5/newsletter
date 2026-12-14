@@ -130,6 +130,16 @@ export default function App() {
     let overrides: Record<string, Partial<LaunchProduct>> = {};
     let deletedSet = new Set<string>();
     try {
+      // One-time refresh of stale cached tool stats so updated 0-25 varied votes take effect
+      const seedVer = localStorage.getItem('pb_stats_seed_version');
+      if (seedVer !== 'v4_0_25') {
+        localStorage.removeItem('pb_tool_stats');
+        localStorage.setItem('pb_stats_seed_version', 'v4_0_25');
+      }
+    } catch {
+      // ignore
+    }
+    try {
       const savedCustom = localStorage.getItem('pb_custom_launches');
       if (savedCustom) custom = JSON.parse(savedCustom);
     } catch {
@@ -222,7 +232,22 @@ export default function App() {
       const saved = localStorage.getItem('pb_ads_v5');
       if (saved !== null) {
         const parsed = JSON.parse(saved) as BookedAd[];
-        if (Array.isArray(parsed)) return parsed;
+        if (Array.isArray(parsed)) {
+          // One-time sync so older browser storage also includes new default subpage/floating demo slots unless deleted
+          const migrated = localStorage.getItem('pb_ads_migrated_v2');
+          if (!migrated) {
+            const delSet = new Set<string>(
+              JSON.parse(localStorage.getItem('pb_admin_deleted_ad_ids') || '[]')
+            );
+            const existingIds = new Set(parsed.map((a) => a.id));
+            const extras = DEMO_SAMPLE_ADS.filter(
+              (d) => !existingIds.has(d.id) && !delSet.has(d.id)
+            );
+            localStorage.setItem('pb_ads_migrated_v2', '1');
+            return [...parsed, ...extras];
+          }
+          return parsed;
+        }
       }
       return DEMO_SAMPLE_ADS;
     } catch {
@@ -1144,7 +1169,6 @@ export default function App() {
 
     return [...base].sort((a, b) => {
       if (Boolean(b.boosted) !== Boolean(a.boosted)) return b.boosted ? 1 : -1;
-      if (b.votes !== a.votes) return b.votes - a.votes;
       const dateCmp = (b.launchedAt || '').localeCompare(a.launchedAt || '');
       if (dateCmp !== 0) return dateCmp;
       return 0;

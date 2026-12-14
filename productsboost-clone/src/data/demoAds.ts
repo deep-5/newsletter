@@ -54,4 +54,17 @@ export const DEMO_SAMPLE_ADS: BookedAd[] = [
     ownerEmail: 'deepkumarnandvana8134@gmail.com',
     status: 'approved',
   },
+  {
+    id: 'uiux-floating-spot',
+    spot: 'floating',
+    brandName: UIUX_COMMUNITY_AD.brandName,
+    headline: UIUX_COMMUNITY_AD.description,
+    url: UIUX_COMMUNITY_AD.url,
+    ctaText: UIUX_COMMUNITY_AD.ctaText,
+    weekLabel: '30 Days (1 Month)',
+    startDate: '2026-12-07',
+    durationDays: 30,
+    ownerEmail: 'deepkumarnandvana8134@gmail.com',
+    status: 'approved',
+  },
 ];

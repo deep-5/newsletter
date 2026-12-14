@@ -76,7 +76,7 @@ export const ClaudeSkillsPage: React.FC = () => {
     const q = query.trim();
     const catObj = CLAUDE_SKILL_CATEGORIES.find((c) => c.name === selectedCategory);
     const catSlug = catObj ? getCategorySlugFromUrl(catObj.url) : 'all';
-    const needsRemotePage = !q && catSlug === 'all' && page > 40;
+    const needsRemotePage = !q && (catSlug !== 'all' || page > 40);
     const needsRemoteSearch = q.length >= 2;
 
     if (!needsRemotePage && !needsRemoteSearch) {
@@ -166,16 +166,18 @@ export const ClaudeSkillsPage: React.FC = () => {
     (c) => c.name === selectedCategory
   );
 
-  const isUsingRemotePage = Boolean(liveResults && !query.trim() && page > 40);
-  const effectiveSourceList = liveResults && query.trim() ? liveResults : filteredLocal;
+  const isUsingRemoteList = Boolean(liveResults && (query.trim() || selectedCategory !== 'All skills' || page > 40));
+  const effectiveSourceList = isUsingRemoteList && liveResults ? liveResults : filteredLocal;
+  const categoryExpectedCount =
+    activeCategoryObj && selectedCategory !== 'All skills' ? activeCategoryObj.count : 42828;
   const totalPages = Math.max(
     1,
-    !query.trim() && selectedCategory === 'All skills' && liveResults
-      ? 857
+    !query.trim() && isUsingRemoteList
+      ? Math.ceil(categoryExpectedCount / PAGE_SIZE)
       : Math.ceil(effectiveSourceList.length / PAGE_SIZE)
   );
   const safePage = Math.min(page, totalPages);
-  const visibleSkills = isUsingRemotePage
+  const visibleSkills = isUsingRemoteList && !query.trim()
     ? liveResults || []
     : effectiveSourceList.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
 
@@ -310,24 +312,15 @@ export const ClaudeSkillsPage: React.FC = () => {
         <div className="lg:col-span-9 space-y-3 min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] text-muted">
             <span>
-              {query.trim() || selectedCategory !== 'All skills'
-                ? `${effectiveSourceList.length.toLocaleString()} loaded${activeCategoryObj && selectedCategory !== 'All skills' ? ` · ${activeCategoryObj.count.toLocaleString()} in ${selectedCategory}` : ''} · sorted by ${sortBy}`
-                : sortBy === 'stars'
-                  ? `42,828 skills (${allSkills.length.toLocaleString()} indexed locally) · sorted by stars`
-                  : `${CLAUDE_SKILLS_HEADER.listHeader} (${allSkills.length.toLocaleString()} indexed locally)`}
-              {loadingLive ? ' · loading…' : ''}
+              {query.trim()
+                ? `${effectiveSourceList.length.toLocaleString()} results for “${query.trim()}” · sorted by ${sortBy}`
+                : selectedCategory !== 'All skills' && activeCategoryObj
+                  ? `${activeCategoryObj.count.toLocaleString()} skills · sorted by ${sortBy}`
+                  : sortBy === 'stars'
+                    ? '42,828 skills · sorted by stars'
+                    : CLAUDE_SKILLS_HEADER.listHeader}
+              {loadingLive ? ' · …' : ''}
             </span>
-            {activeCategoryObj && selectedCategory !== 'All skills' && (
-              <a
-                href={activeCategoryObj.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[#0367FC] hover:underline font-medium"
-              >
-                <span>{selectedCategory} on claudeskills.info</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
-            )}
           </div>
 
           {visibleSkills.length === 0 ? (
@@ -352,8 +345,12 @@ export const ClaudeSkillsPage: React.FC = () => {
               aria-label="Claude Skills"
               className="rounded-2xl border border-line bg-surface divide-y divide-line overflow-hidden"
             >
-              {visibleSkills.map((skill) => {
+              {visibleSkills.map((skill, idx) => {
                 const isFav = favorites.includes(skill.skillUrl);
+                const displayRank =
+                  selectedCategory === 'All skills' && sortBy === 'installs' && !query.trim()
+                    ? skill.rank
+                    : (safePage - 1) * PAGE_SIZE + idx + 1;
                 return (
                   <li
                     key={skill.skillUrl}
@@ -361,7 +358,7 @@ export const ClaudeSkillsPage: React.FC = () => {
                     className="px-3.5 py-3 flex items-center gap-3 hover:bg-sunk/40 cursor-pointer transition-colors"
                   >
                     <span className="w-8 text-center text-[12.5px] font-bold tabular-nums text-muted shrink-0">
-                      {skill.rank}
+                      {displayRank}
                     </span>
 
                     <img
