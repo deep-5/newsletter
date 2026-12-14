@@ -2031,14 +2031,19 @@ export default function App() {
           const stats: Record<string, { votes: number; visits: number }> = {};
           setProducts((prev) =>
             prev.map((p, idx) => {
-              let hash = 0;
-              for (let i = 0; i < p.id.length; i++) {
-                hash = (hash * 33 + p.id.charCodeAt(i)) % 100000;
+              let h = 0x811c9dc5;
+              const key = `${p.id}:${idx}`;
+              for (let i = 0; i < key.length; i++) {
+                h ^= key.charCodeAt(i);
+                h = Math.imul(h, 0x01000193) >>> 0;
               }
-              let seededVotes = 10 + (hash % 5);
-              if (p.boosted || idx < 10) seededVotes = 14 + (hash % 2);
-              else if (p.verified) seededVotes = 12 + (hash % 4);
-              const seededVisits = p.boosted ? 8 + (hash % 3) : 5 + (hash % 3);
+              const isPopular = Boolean(p.boosted) || Boolean(p.verified) || idx < 12;
+              const seededVotes = p.boosted
+                ? 14 + (h % 12)
+                : isPopular
+                  ? h % 26
+                  : h % 20;
+              const seededVisits = p.boosted ? 6 + (h % 5) : seededVotes === 0 ? h % 3 : 2 + (h % 6);
               count++;
               stats[p.id] = { votes: seededVotes, visits: seededVisits };
               return { ...p, votes: seededVotes, visits: seededVisits };
@@ -2049,7 +2054,7 @@ export default function App() {
           } catch {
             // ignore
           }
-          appendAuditLog('ADMIN_SEED_VOTES', 'all_tools', `Set 10-15 votes across ${count} tools`);
+          appendAuditLog('ADMIN_SEED_VOTES', 'all_tools', `Set varied 0-19 / 0-25 votes across ${count} tools`);
           return count;
         }}
         onAddSubscriber={(sub) => {

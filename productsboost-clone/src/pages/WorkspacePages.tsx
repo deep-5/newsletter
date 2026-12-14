@@ -35,7 +35,9 @@ export const SubmitPage: React.FC<{
     if (initialUrl) setUrl(initialUrl);
   }, [initialUrl]);
   const [tagline, setTagline] = useState('');
-  const [category, setCategory] = useState('AI');
+  const [category, setCategory] = useState(
+    () => PRODUCT_CATEGORIES.find((c) => c !== 'All') || 'Code Assistant'
+  );
   const [pricing, setPricing] = useState<'Free' | 'Freemium' | 'Paid'>('Freemium');
   const [submitEmail, setSubmitEmail] = useState(userEmail || '');
   const [boosted, setBoosted] = useState(false);

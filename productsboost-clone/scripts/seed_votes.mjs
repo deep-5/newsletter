@@ -5,37 +5,48 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 
-function hashId(str) {
-  let h = 0;
+function fnv1a(str) {
+  let h = 0x811c9dc5;
   for (let i = 0; i < str.length; i++) {
-    h = (h * 33 + str.charCodeAt(i)) % 100000;
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
   }
   return h;
 }
 
+const POPULAR_SLUGS = new Set([
+  'coderabbit', 'cursor', 'vellum', 'perplexity', 'claude', 'chatgpt',
+  'midjourney', 'lovable', 'bolt', 'n8n', 'supabase', 'vercel', 'raycast',
+  'notion', 'linear', 'figma', 'runway', 'elevenlabs', 'kling-ai', 'openart',
+  'sonarqube', 'wordware', 'obsidian', 'davinci-resolve', 'framer'
+]);
+
 function computeStats(item, idx, isDrop = false) {
   const id = String(item.id || item.slug || idx);
-  const h = hashId(id);
+  const slug = String(item.slug || '').toLowerCase();
+  const h = fnv1a(`${id}:${idx}`);
 
-  // Upvotes: 10 to 15 across tools (14-15 for boosted/top, 10-14 for others)
-  let votes = 10 + (h % 5); // 10..14
-  if (item.boosted || (!isDrop && idx < 10)) {
-    votes = 14 + (h % 2); // 14..15
-  } else if (item.verified) {
-    votes = 12 + (h % 4); // 12..15
+  const isPopular = Boolean(item.boosted) || Boolean(item.verified) || POPULAR_SLUGS.has(slug) || (!isDrop && idx < 12);
+
+  // 0 to 19 for regular tools (including natural 0s, 1s, 2s...), up to 25 for popular tools
+  let votes = h % 20; // 0..19
+  if (item.boosted) {
+    votes = 14 + (h % 12); // 14..25
+  } else if (isPopular) {
+    votes = h % 26; // 0..25
   }
 
-  // Outbound visits: 5-8 for live altern_tools/verified, 4-7 for drops -> ~1,900 total across ~310 live tools (<= 2,000)
+  // Keep total outbound visits <= 2,000 across live tools (~1,400-1,600)
+  const h2 = fnv1a(`visits:${id}`);
   const visits = item.boosted
-    ? 8 + (h % 3) // 8..10
-    : isDrop
-      ? 4 + (h % 4) // 4..7
-      : 5 + (h % 4); // 5..8
+    ? 6 + (h2 % 5) // 6..10
+    : votes === 0
+      ? h2 % 3 // 0..2
+      : 2 + (h2 % 6); // 2..7
 
   return { votes, visits };
 }
 
-// 1. Update altern_tools.json
 const alternPath = path.join(rootDir, 'public', 'data', 'altern_tools.json');
 const altern = JSON.parse(fs.readFileSync(alternPath, 'utf8'));
 const seededMap = new Map();
@@ -46,7 +57,6 @@ const updatedAltern = altern.map((item, idx) => {
 });
 fs.writeFileSync(alternPath, JSON.stringify(updatedAltern, null, 2));
 
-// 2. Update daily_drops.json
 const dropsPath = path.join(rootDir, 'public', 'data', 'daily_drops.json');
 const drops = JSON.parse(fs.readFileSync(dropsPath, 'utf8'));
 const updatedDrops = drops.map((item, idx) => {
@@ -55,7 +65,6 @@ const updatedDrops = drops.map((item, idx) => {
 });
 fs.writeFileSync(dropsPath, JSON.stringify(updatedDrops));
 
-// 3. Update src/data/realToolsData.ts
 const realTsPath = path.join(rootDir, 'src', 'data', 'realToolsData.ts');
 const tsRaw = fs.readFileSync(realTsPath, 'utf8');
 const marker = 'export const REAL_TOOLS_DATA: LaunchProduct[] = ';
@@ -75,5 +84,8 @@ const todayLiveDrops = updatedDrops.filter((d) => d.launchedAt <= '2026-12-14');
 const allLive = [...updatedAltern, ...todayLiveDrops];
 const sumVotes = allLive.reduce((s, x) => s + x.votes, 0);
 const sumVisits = allLive.reduce((s, x) => s + x.visits, 0);
-console.log(`Updated ${updatedAltern.length} altern_tools + ${updatedDrops.length} daily_drops.`);
-console.log(`Live tools (${allLive.length}): totalVotes=${sumVotes}, totalVisits=${sumVisits}`);
+const minV = Math.min(...allLive.map((x) => x.votes));
+const maxV = Math.max(...allLive.map((x) => x.votes));
+const zeroCount = allLive.filter((x) => x.votes === 0).length;
+console.log(`Live tools (${allLive.length}): minVote=${minV}, maxVote=${maxV}, zeroVotes=${zeroCount}, totalVotes=${sumVotes}, totalVisits=${sumVisits}`);
+console.log('Sample top 10:', updatedAltern.slice(0, 10).map((x) => `${x.name}:${x.votes}(v:${x.visits})`).join(', '));

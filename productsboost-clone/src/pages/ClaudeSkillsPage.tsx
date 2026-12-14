@@ -195,8 +195,10 @@ export const ClaudeSkillsPage: React.FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] text-muted">
             <span>
               {query.trim() || selectedCategory !== 'All skills'
-                ? `${filteredSkills.length} matching · ${activeCategoryObj ? `${activeCategoryObj.count.toLocaleString()} in ${selectedCategory}` : ''}`
-                : CLAUDE_SKILLS_HEADER.listHeader}
+                ? `${filteredSkills.length} matching · ${activeCategoryObj ? `${activeCategoryObj.count.toLocaleString()} in ${selectedCategory}` : ''} · sorted by ${sortBy}`
+                : sortBy === 'stars'
+                  ? '42,828 skills · sorted by stars'
+                  : CLAUDE_SKILLS_HEADER.listHeader}
             </span>
             {activeCategoryObj && selectedCategory !== 'All skills' && (
               <a

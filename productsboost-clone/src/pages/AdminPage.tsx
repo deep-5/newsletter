@@ -3036,7 +3036,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                 onChange={(e) => setEditingTool({ ...editingTool, category: e.target.value })}
                 className="h-10 rounded-xl border border-line bg-surface px-3 text-[12.5px] text-ink"
               >
-                {categories.filter((c) => c !== 'All').map((c) => (
+                {Array.from(
+                  new Set([
+                    ...categories.filter((c) => c !== 'All'),
+                    ...(editingTool.category ? [editingTool.category] : []),
+                  ])
+                ).map((c) => (
                   <option key={c} value={c}>
                     {c}
                   </option>
