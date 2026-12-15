@@ -96,7 +96,7 @@ export const SubmitPage: React.FC<{
         {[
           { step: '1', title: 'Add product details', desc: 'Name, URL, tagline & category.' },
           { step: '2', title: 'Pick Free or Boost', desc: 'Daily listing or $4.99 priority spot.' },
-          { step: '3', title: 'Go live in daily feed', desc: 'Get discovered & collect upvotes.' },
+          { step: '3', title: 'Go live in daily feed', desc: 'Get discovered by founders & builders.' },
         ].map((s) => (
           <div key={s.step} className="rounded-xl border border-line bg-surface p-3.5">
             <span className="w-5 h-5 rounded-full bg-[#0367FC] text-white text-[10.5px] font-bold inline-flex items-center justify-center">
@@ -278,7 +278,7 @@ export const SubmitPage: React.FC<{
           },
           {
             q: 'How quickly does my submission appear?',
-            a: 'Boosted launches appear instantly in your chosen launch week. Free launches appear as soon as you complete 3 upvotes or place our badge.',
+            a: 'Boosted launches appear instantly with priority placement. Free launches enter our daily review queue and go live in the upcoming daily batch.',
           },
           {
             q: 'What kind of products are allowed?',
@@ -567,7 +567,7 @@ export const LoginPage: React.FC<{
             {mode === 'signup' ? 'Create Maker Account' : 'Sign in to AIRABoost'}
           </h1>
           <p className="text-[12.5px] text-muted">
-            Save AI launches, upvotes, bookmarks, and maker workspace data.
+            Save AI launches, bookmarks, and maker workspace data.
           </p>
         </div>
 

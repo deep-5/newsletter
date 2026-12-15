@@ -23,12 +23,13 @@ import {
   TOTAL_OPENSOURCE_COUNT,
   TOTAL_PROPRIETARY_COUNT,
 } from '../data/openAlternativesData';
-import { RoutePath } from '../types';
+import { BookedAd, RoutePath } from '../types';
 import { CommunityAdBanner } from '../components/CommunityAdBanner';
 
 interface AlternativesPageProps {
   currentRoute: RoutePath;
   onNavigate: (route: RoutePath) => void;
+  ads?: BookedAd[];
 }
 
 const PAGE_SIZE = 24;
@@ -100,6 +101,7 @@ function isAiTool(tool: OpenSourceAltTool): boolean {
 export const AlternativesPage: React.FC<AlternativesPageProps> = ({
   currentRoute,
   onNavigate,
+  ads,
 }) => {
   const [proprietary, setProprietary] = useState<ProprietaryTarget[]>(
     INITIAL_PROPRIETARY_TARGETS
@@ -571,7 +573,7 @@ export const AlternativesPage: React.FC<AlternativesPageProps> = ({
                     </article>
 
                     {rank === 1 && (
-                      <CommunityAdBanner variant="compact" badge="SPONSORED COMMUNITY" />
+                      <CommunityAdBanner variant="compact" badge="SPONSORED COMMUNITY" ads={ads} />
                     )}
                   </React.Fragment>
                 );
@@ -876,7 +878,7 @@ export const AlternativesPage: React.FC<AlternativesPageProps> = ({
       </div>
 
       {/* Inline Community Banner */}
-      <CommunityAdBanner variant="compact" badge="SPONSORED" />
+      <CommunityAdBanner variant="compact" badge="SPONSORED" ads={ads} />
 
       {/* Main Content Grid */}
       {activeTab === 'proprietary' ? (

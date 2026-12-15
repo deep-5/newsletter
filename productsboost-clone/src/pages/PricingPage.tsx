@@ -37,8 +37,8 @@ const PRICING_FAQS = [
     a: 'We find and add 30 new AI tools across balanced categories every single day. Submit your product any day — free submissions enter our daily queue, while Boost ($4.99) publishes with instant priority.',
   },
   {
-    q: 'Does Boost buy or inflate upvotes?',
-    a: 'No. Every product is still ranked purely by community upvotes. Boost highlights your card in Vibrant Blue, grants the verified badge, and positions your launch above standard free entries.',
+    q: 'How does Featured Boost priority work?',
+    a: 'Featured Boost ($4.99 one-time) highlights your card in Vibrant Blue, grants the blue verified checkmark, positions your launch at the top of the directory, and adds a permanent dofollow backlink.',
   },
   {
     q: 'How do the ad placements and durations work?',
@@ -129,7 +129,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({
                 'Listed in the daily AI directory across categories',
                 'Dedicated public product page with official link',
                 'Included in category & Ctrl+K search results',
-                'Community upvotes, bookmarks & visit counter',
+                'Bookmarks, category tags & visit counter',
                 'Similar launches recommendations',
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2">

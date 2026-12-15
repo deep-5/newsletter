@@ -12,32 +12,28 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import { LaunchProduct, RoutePath, ToolReview } from '../types';
-import { ProductLogoTile, VerifiedBadge, VoteArrowIcon } from '../components/Icons';
+import { BookedAd, LaunchProduct, RoutePath, ToolReview } from '../types';
+import { ProductLogoTile, VerifiedBadge } from '../components/Icons';
 import { CommunityAdBanner } from '../components/CommunityAdBanner';
 
 /* ========================= SIDE-BY-SIDE COMPARE (/compare) ========================= */
 export const ToolComparePage: React.FC<{
   products: LaunchProduct[];
   compareIds: string[];
-  votedIds: string[];
   savedIds: string[];
   reviews: ToolReview[];
   onToggleCompare: (id: string) => void;
   onSetCompareIds: (ids: string[]) => void;
-  onToggleVote: (id: string) => void;
   onToggleSave: (id: string) => void;
   onTrackVisit: (id: string) => void;
   onNavigate: (route: RoutePath) => void;
 }> = ({
   products,
   compareIds,
-  votedIds,
   savedIds,
   reviews,
   onToggleCompare,
   onSetCompareIds,
-  onToggleVote,
   onToggleSave,
   onTrackVisit,
   onNavigate,
@@ -272,28 +268,6 @@ export const ToolComparePage: React.FC<{
                 ))}
               </tr>
               <tr>
-                <td className="p-4 font-semibold text-muted">Community Votes</td>
-                {comparedTools.map((t) => {
-                  const hasVoted = votedIds.includes(t.id);
-                  return (
-                    <td key={t.id} className="p-4">
-                      <button
-                        type="button"
-                        onClick={() => onToggleVote(t.id)}
-                        className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[12px] font-bold ${
-                          hasVoted
-                            ? 'border-[#0367FC] bg-[#ebf3ff] dark:bg-[#0c1e3a] text-[#0367FC]'
-                            : 'border-line bg-surface text-ink hover:bg-sunk'
-                        }`}
-                      >
-                        <VoteArrowIcon className="w-3 h-3" active={hasVoted} />
-                        <span>{t.votes} votes</span>
-                      </button>
-                    </td>
-                  );
-                })}
-              </tr>
-              <tr>
                 <td className="p-4 font-semibold text-muted">User Rating</td>
                 {comparedTools.map((t) => (
                   <td key={t.id} className="p-4 font-semibold text-ink">
@@ -429,6 +403,7 @@ export const AiStacksPage: React.FC<{
   products: LaunchProduct[];
   savedIds: string[];
   compareIds: string[];
+  ads?: BookedAd[];
   onToggleSave: (id: string) => void;
   onToggleCompare: (id: string) => void;
   onSetCompareIds: (ids: string[]) => void;
@@ -438,6 +413,7 @@ export const AiStacksPage: React.FC<{
   products,
   savedIds,
   compareIds,
+  ads,
   onToggleSave,
   onToggleCompare,
   onSetCompareIds,
@@ -464,7 +440,7 @@ export const AiStacksPage: React.FC<{
         matched = [...matched, ...extra].slice(0, 4);
       }
       const ranked = [...matched]
-        .sort((a, b) => Number(Boolean(b.boosted)) - Number(Boolean(a.boosted)) || b.votes - a.votes)
+        .sort((a, b) => Number(Boolean(b.boosted)) - Number(Boolean(a.boosted)) || b.visits - a.visits)
         .slice(0, 4);
       return { ...def, tools: ranked };
     });
@@ -496,7 +472,7 @@ export const AiStacksPage: React.FC<{
       </section>
 
       {/* Presented By Community Sponsor */}
-      <CommunityAdBanner variant="card" badge="COMMUNITY SPONSOR" />
+      <CommunityAdBanner variant="card" badge="COMMUNITY SPONSOR" ads={ads} />
 
       {/* Stacks Grid */}
       <div className="grid grid-cols-1 gap-5">

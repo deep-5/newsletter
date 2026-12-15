@@ -18,31 +18,27 @@ import {
   Star,
   Trash2,
 } from 'lucide-react';
-import { LaunchProduct, RoutePath, ToolReview } from '../types';
+import { BookedAd, LaunchProduct, RoutePath, ToolReview } from '../types';
 import {
   PRODUCT_CATEGORIES,
 } from '../data/mockData';
-import { VerifiedBadge, ProductLogoTile, VoteArrowIcon } from '../components/Icons';
+import { VerifiedBadge, ProductLogoTile } from '../components/Icons';
 import { LaunchRowCard } from '../components/LaunchRowCard';
 import { CommunityAdBanner } from '../components/CommunityAdBanner';
 
 /* ========================= 1. HALL OF FAME (/leaderboard) ========================= */
 export const LeaderboardPage: React.FC<{
   products?: LaunchProduct[];
-  votedIds?: string[];
   savedIds?: string[];
   compareIds?: string[];
-  onToggleVote?: (id: string) => void;
   onToggleSave?: (id: string) => void;
   onToggleCompare?: (id: string) => void;
   onTrackVisit?: (id: string) => void;
   onNavigate: (r: RoutePath) => void;
 }> = ({
   products = [],
-  votedIds = [],
   savedIds = [],
   compareIds = [],
-  onToggleVote = () => {},
   onToggleSave,
   onToggleCompare,
   onTrackVisit = () => {},
@@ -51,8 +47,9 @@ export const LeaderboardPage: React.FC<{
   const ranked = React.useMemo(() => {
     return [...products]
       .sort((a, b) => {
-        if (b.votes !== a.votes) return b.votes - a.votes;
         if (Boolean(b.boosted) !== Boolean(a.boosted)) return b.boosted ? 1 : -1;
+        if (Boolean(b.verified) !== Boolean(a.verified)) return b.verified ? 1 : -1;
+        if (b.visits !== a.visits) return b.visits - a.visits;
         return (b.launchedAt || '').localeCompare(a.launchedAt || '');
       })
       .slice(0, 15);
@@ -112,9 +109,6 @@ export const LeaderboardPage: React.FC<{
                 >
                   <Crown className="w-3 h-3" />#{idx + 1} {idx === 0 ? 'Leader' : 'Top Pick'}
                 </span>
-                <span className="rounded-lg bg-surface border border-line px-2 py-0.5 text-[11px] font-bold text-ink tabular-nums">
-                  ^ {item.votes}
-                </span>
               </div>
 
               <div className="flex items-center gap-3">
@@ -148,10 +142,8 @@ export const LeaderboardPage: React.FC<{
                 key={item.id}
                 product={item}
                 rank={idx + 1}
-                hasVoted={votedIds.includes(item.id)}
                 isSaved={savedIds.includes(item.id)}
                 isCompared={compareIds.includes(item.id)}
-                onToggleVote={onToggleVote}
                 onToggleSave={onToggleSave}
                 onToggleCompare={onToggleCompare}
                 onNavigate={onNavigate}
@@ -175,7 +167,8 @@ export const LeaderboardPage: React.FC<{
 export const SearchPage: React.FC<{
   products: LaunchProduct[];
   onNavigate: (r: RoutePath) => void;
-}> = ({ products, onNavigate }) => {
+  ads?: BookedAd[];
+}> = ({ products, onNavigate, ads }) => {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('All');
   const [limit, setLimit] = useState(50);
@@ -308,7 +301,7 @@ export const SearchPage: React.FC<{
         )}
       </div>
 
-      <CommunityAdBanner variant="compact" badge="SPONSORED" />
+      <CommunityAdBanner variant="compact" badge="SPONSORED" ads={ads} />
 
       <div className="space-y-2.5">
         {filtered.slice(0, limit).map((item) => (
@@ -332,11 +325,8 @@ export const SearchPage: React.FC<{
               </div>
             </div>
             <div className="flex items-center gap-2 shrink-0">
-              <span className="hidden sm:inline rounded-md bg-sunk border border-line px-2 py-0.5 text-[10.5px] text-muted">
+              <span className="rounded-md bg-sunk border border-line px-2 py-0.5 text-[10.5px] text-muted">
                 {item.category}
-              </span>
-              <span className="rounded-md bg-sunk border border-line px-2 py-0.5 text-[11px] font-semibold">
-                ^ {item.votes}
               </span>
             </div>
           </div>
@@ -362,14 +352,12 @@ export const SearchPage: React.FC<{
 export const ProductDetailPage: React.FC<{
   product: LaunchProduct;
   allProducts?: LaunchProduct[];
-  votedIds?: string[];
   savedIds?: string[];
   compareIds?: string[];
   reviews?: ToolReview[];
   userEmail?: string | null;
-  hasVoted: boolean;
   isSaved?: boolean;
-  onToggleVote: (id: string) => void;
+  ads?: BookedAd[];
   onToggleSave?: (id: string) => void;
   onToggleCompare?: (id: string) => void;
   onAddReview?: (review: ToolReview) => void;
@@ -379,14 +367,12 @@ export const ProductDetailPage: React.FC<{
 }> = ({
   product,
   allProducts = [],
-  votedIds = [],
   savedIds = [],
   compareIds = [],
   reviews = [],
   userEmail = null,
-  hasVoted,
   isSaved = false,
-  onToggleVote,
+  ads,
   onToggleSave,
   onToggleCompare,
   onAddReview,
@@ -425,21 +411,21 @@ export const ProductDetailPage: React.FC<{
     const others = allProducts.filter((p) => p.id !== product.id);
     const sameCategory = others
       .filter((p) => p.category === product.category)
-      .sort((a, b) => Number(Boolean(b.boosted)) - Number(Boolean(a.boosted)) || b.votes - a.votes);
+      .sort((a, b) => Number(Boolean(b.boosted)) - Number(Boolean(a.boosted)) || b.visits - a.visits);
     if (sameCategory.length >= 5) return sameCategory.slice(0, 5);
 
     const seen = new Set(sameCategory.map((p) => p.id));
     const productTags = new Set(product.tags || []);
     const tagMatches = others
       .filter((p) => !seen.has(p.id) && p.tags?.some((t) => productTags.has(t)))
-      .sort((a, b) => b.votes - a.votes);
+      .sort((a, b) => Number(Boolean(b.boosted)) - Number(Boolean(a.boosted)) || b.visits - a.visits);
     const combined = [...sameCategory, ...tagMatches];
     if (combined.length >= 5) return combined.slice(0, 5);
 
     const combinedIds = new Set(combined.map((p) => p.id));
     const fallback = others
       .filter((p) => !combinedIds.has(p.id))
-      .sort((a, b) => b.votes - a.votes);
+      .sort((a, b) => Number(Boolean(b.boosted)) - Number(Boolean(a.boosted)) || b.visits - a.visits);
     return [...combined, ...fallback].slice(0, 5);
   }, [allProducts, product.id, product.category, product.tags]);
 
@@ -504,21 +490,6 @@ export const ProductDetailPage: React.FC<{
           </div>
 
           <div className="flex items-center gap-2 shrink-0 flex-wrap">
-            <button
-              type="button"
-              onClick={() => onToggleVote(product.id)}
-              className={`vote-btn ${
-                product.boosted
-                  ? `vote-featured ${hasVoted ? 'vote-on' : ''}`
-                  : hasVoted
-                    ? 'vote-on'
-                    : 'vote-off'
-              }`}
-            >
-              <VoteArrowIcon className="w-3.5 h-3.5" active={hasVoted} featured={product.boosted} />
-              <span>{product.votes}</span>
-            </button>
-
             {onToggleCompare && (
               <button
                 type="button"
@@ -989,7 +960,7 @@ export const ProductDetailPage: React.FC<{
 
       {/* Similar Launches + Sponsored Community Recommendation */}
       <section aria-label="Sponsored community" className="pt-1">
-        <CommunityAdBanner variant="row" badge="SPONSORED COMMUNITY" />
+        <CommunityAdBanner variant="row" badge="SPONSORED COMMUNITY" ads={ads} />
       </section>
 
       {similarProducts.length > 0 && (
@@ -1018,10 +989,8 @@ export const ProductDetailPage: React.FC<{
                 key={sim.id}
                 product={sim}
                 rank={idx + 1}
-                hasVoted={votedIds.includes(sim.id)}
                 isSaved={savedIds.includes(sim.id)}
                 isCompared={compareIds.includes(sim.id)}
-                onToggleVote={onToggleVote}
                 onToggleSave={onToggleSave}
                 onToggleCompare={onToggleCompare}
                 onNavigate={onNavigate}

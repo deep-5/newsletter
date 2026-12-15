@@ -20,26 +20,6 @@ export const AiraBoostLogo: React.FC<{
   </div>
 );
 
-/**
- * Clean geometric upvote arrow mark
- */
-export const VoteArrowIcon: React.FC<{ className?: string; active?: boolean; featured?: boolean }> = ({
-  className = 'w-4 h-4',
-  active = false,
-  featured = false,
-}) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
-    <path
-      d="M12 5L4.5 14H9.5V19H14.5V14H19.5L12 5Z"
-      fill={active ? 'currentColor' : 'none'}
-      stroke="currentColor"
-      strokeWidth={featured ? '2' : '1.8'}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
-
 export const VerifiedBadge: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
   <svg viewBox="0 0 24 24" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
     <circle cx="12" cy="12" r="10" fill="#0367FC" />

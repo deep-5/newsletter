@@ -3,7 +3,7 @@ import { WeekInfo } from '../types';
 
 interface StatsTrafficCardProps {
   weekInfo: WeekInfo;
-  totalVotes: number;
+  totalFeatured?: number;
   totalProducts: number;
   totalVisits?: number;
   totalCategories?: number;
@@ -11,7 +11,7 @@ interface StatsTrafficCardProps {
 
 export const StatsTrafficCard: React.FC<StatsTrafficCardProps> = ({
   weekInfo,
-  totalVotes,
+  totalFeatured = 0,
   totalProducts,
   totalVisits = 0,
   totalCategories = 0,
@@ -46,12 +46,12 @@ export const StatsTrafficCard: React.FC<StatsTrafficCardProps> = ({
 
         <div className="p-3.5 sm:p-4 flex flex-col items-center justify-center text-center min-w-0">
           <div className="text-[20px] sm:text-[24px] font-semibold leading-none text-ink tabular-nums">
-            {totalVotes.toLocaleString()}
+            {totalFeatured.toLocaleString()}
           </div>
           <div className="text-[11px] sm:text-[11.5px] font-medium text-ink-soft mt-1.5 leading-tight">
-            Upvotes
+            Featured
           </div>
-          <div className="text-[10px] text-faint mt-0.5">daily directory</div>
+          <div className="text-[10px] text-faint mt-0.5">verified picks</div>
         </div>
 
         <div className="p-3.5 sm:p-4 flex flex-col items-center justify-center text-center min-w-0 border-l sm:border-l-0 border-line">
@@ -182,12 +182,12 @@ export const StatsTrafficCard: React.FC<StatsTrafficCardProps> = ({
 
         <div className="p-2.5 sm:p-4 flex flex-col items-center justify-center text-center min-w-0">
           <div className="text-[18px] sm:text-[24px] font-semibold leading-none text-ink tabular-nums">
-            {totalVotes}
+            {totalFeatured}
           </div>
           <div className="text-[10.5px] sm:text-[11.5px] font-medium text-ink-soft mt-1.5 sm:mt-2 leading-tight">
-            Upvotes
+            Featured
           </div>
-          <div className="text-[9.5px] sm:text-[10.5px] text-faint mt-0.5">selected week</div>
+          <div className="text-[9.5px] sm:text-[10.5px] text-faint mt-0.5">verified picks</div>
         </div>
       </div>
     </section>

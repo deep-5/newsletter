@@ -5,16 +5,13 @@ import {
   FeaturedSparkBadge,
   ProductLogoTile,
   VerifiedBadge,
-  VoteArrowIcon,
 } from './Icons';
 
 interface LaunchRowCardProps {
   product: LaunchProduct;
   rank: number;
-  hasVoted: boolean;
   isSaved?: boolean;
   isCompared?: boolean;
-  onToggleVote: (id: string) => void;
   onToggleSave?: (id: string) => void;
   onToggleCompare?: (id: string) => void;
   onNavigate: (route: RoutePath) => void;
@@ -25,10 +22,8 @@ interface LaunchRowCardProps {
 export const LaunchRowCard: React.FC<LaunchRowCardProps> = ({
   product,
   rank,
-  hasVoted,
   isSaved = false,
   isCompared = false,
-  onToggleVote,
   onToggleSave,
   onToggleCompare,
   onNavigate,
@@ -182,7 +177,7 @@ export const LaunchRowCard: React.FC<LaunchRowCardProps> = ({
         </div>
       </div>
 
-      {/* Right Actions: Compare + Save + External Visit + Upvote */}
+      {/* Right Actions: Compare + Save + External Visit */}
       <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 z-10">
         {onToggleCompare && (
           <button
@@ -207,7 +202,7 @@ export const LaunchRowCard: React.FC<LaunchRowCardProps> = ({
             onClick={() => onToggleSave(product.id)}
             aria-label={isSaved ? `Remove ${product.name} from saved` : `Save ${product.name}`}
             aria-pressed={isSaved}
-            className={`hidden sm:flex w-9 h-10 rounded-[10px] border items-center justify-center transition-colors ${
+            className={`flex w-9 h-10 rounded-[10px] border items-center justify-center transition-colors ${
               isSaved
                 ? 'border-ink bg-sunk text-ink'
                 : 'border-line bg-surface hover:bg-sunk hover:border-line-strong text-muted hover:text-ink'
@@ -223,26 +218,10 @@ export const LaunchRowCard: React.FC<LaunchRowCardProps> = ({
           rel={isBoosted ? 'noopener noreferrer' : 'noopener noreferrer nofollow'}
           onClick={() => onTrackVisit(product.id)}
           aria-label={`Visit ${product.name}`}
-          className="hidden sm:flex w-10 h-10 rounded-[10px] border border-line bg-surface hover:bg-sunk hover:border-line-strong items-center justify-center text-muted hover:text-ink transition-colors"
+          className="flex w-10 h-10 rounded-[10px] border border-line bg-surface hover:bg-sunk hover:border-line-strong items-center justify-center text-muted hover:text-ink transition-colors"
         >
           <ArrowUpRight className="w-4 h-4" />
         </a>
-
-        <button
-          type="button"
-          onClick={() => onToggleVote(product.id)}
-          aria-pressed={hasVoted}
-          className={`vote-btn ${
-            isBoosted
-              ? `vote-featured ${hasVoted ? 'vote-on' : ''}`
-              : hasVoted
-                ? 'vote-on'
-                : 'vote-off'
-          }`}
-        >
-          <VoteArrowIcon className="w-3.5 h-3.5" active={hasVoted} featured={isBoosted} />
-          <span className="leading-none">{product.votes}</span>
-        </button>
       </div>
     </li>
   );

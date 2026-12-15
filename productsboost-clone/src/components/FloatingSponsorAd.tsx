@@ -5,7 +5,7 @@ import { getAdDayProgress } from '../utils/adSchedule';
 
 interface FloatingSponsorAdProps {
   ads: BookedAd[];
-  products: LaunchProduct[];
+  products?: LaunchProduct[];
   currentRoute: RoutePath;
   onNavigate: (route: RoutePath) => void;
   hideOnMobileOverlay?: boolean;
@@ -22,7 +22,6 @@ interface FloatingAdSlide {
 }
 
 const ROTATION_INTERVAL_MS = 15_000;
-const MAX_TOOL_SLIDES = 30;
 
 function extractDomain(rawUrl: string): string {
   try {
@@ -35,11 +34,10 @@ function extractDomain(rawUrl: string): string {
 
 /**
  * OpenAlternative-inspired floating bottom-right Ad card that rotates
- * every 15 seconds across active sponsor ads and verified directory tools.
+ * every 15 seconds across the active sponsor ads starting with UI/UX Design Community.
  */
 export const FloatingSponsorAd: React.FC<FloatingSponsorAdProps> = ({
   ads,
-  products,
   currentRoute,
   onNavigate,
   hideOnMobileOverlay = false,
@@ -52,18 +50,14 @@ export const FloatingSponsorAd: React.FC<FloatingSponsorAdProps> = ({
     const seen = new Set<string>();
     const slides: FloatingAdSlide[] = [];
 
-    // 1) Owner-booked sponsor ads first (dedicated 'floating' bookings highest priority, external before WhatsApp)
-    const spotRank = (spot: BookedAd['spot']) =>
-      spot === 'floating' ? 0 : spot === 'featured' ? 1 : 2;
-    const sponsorPriority = [...ads].sort((a, b) => {
-      const rankDiff = spotRank(a.spot) - spotRank(b.spot);
-      if (rankDiff !== 0) return rankDiff;
-      const aWa = a.url.includes('whatsapp.com') ? 1 : 0;
-      const bWa = b.url.includes('whatsapp.com') ? 1 : 0;
-      return aWa - bWa;
+    // Keep UI/UX Design Community first, then remaining active sponsor ads in exact order
+    const prioritized = [...ads].sort((a, b) => {
+      const aFirst = a.id === 'uiux-design-community' || a.spot === 'featured' ? 0 : 1;
+      const bFirst = b.id === 'uiux-design-community' || b.spot === 'featured' ? 0 : 1;
+      return aFirst - bFirst;
     });
 
-    for (const ad of sponsorPriority) {
+    for (const ad of prioritized) {
       if (!ad.brandName || !ad.url || ad.id === 'default-airaboost-spotlight') continue;
       const key = ad.brandName.trim().toLowerCase();
       if (seen.has(key)) continue;
@@ -76,37 +70,12 @@ export const FloatingSponsorAd: React.FC<FloatingSponsorAdProps> = ({
         url: ad.url,
         ctaText: ad.ctaText || 'Visit site',
         dayBadge: dayProgress.shortLabel,
-        isCommunity: ad.url.includes('whatsapp.com'),
+        isCommunity: ad.url.includes('whatsapp.com') || ad.url.includes('t.me/'),
       });
-    }
-
-    // 2) Verified real tools from the live directory so rotation spans 30+ unique products
-    let addedTools = 0;
-    for (const tool of products) {
-      if (addedTools >= MAX_TOOL_SLIDES) break;
-      if (!tool.name || !tool.url || !tool.url.startsWith('http')) continue;
-      if (!tool.tagline || tool.tagline.length > 130) continue;
-      const key = tool.name.trim().toLowerCase();
-      if (seen.has(key)) continue;
-      seen.add(key);
-      const toolProgress = getAdDayProgress({
-        spot: 'floating',
-        startDate: tool.launchedAt || '2026-12-07',
-        durationDays: 30,
-      });
-      slides.push({
-        id: `tool-${tool.id}`,
-        brandName: tool.name,
-        headline: tool.tagline,
-        url: tool.url,
-        ctaText: 'Visit website',
-        dayBadge: toolProgress.shortLabel,
-      });
-      addedTools++;
     }
 
     return slides;
-  }, [ads, products]);
+  }, [ads]);
 
   const safeIndex = playlist.length > 0 ? activeIndex % playlist.length : 0;
   const activeAd = playlist[safeIndex] || null;

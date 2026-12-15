@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, MessageCircle, Sparkles } from 'lucide-react';
 import { BookedAd } from '../types';
 import { getAdDayProgress } from '../utils/adSchedule';
+import { DEMO_SAMPLE_ADS } from '../data/demoAds';
 
 export const UIUX_COMMUNITY_AD = {
   brandName: 'Join our UI/UX Design Community',
@@ -18,33 +19,52 @@ interface CommunityAdBannerProps {
   variant?: 'row' | 'card' | 'compact';
   badge?: string;
   activeAd?: BookedAd | null;
+  ads?: BookedAd[];
 }
 
 /**
  * Shared promotional banner for active sub-page / community sponsors
  * rendered across featured feed, detail pages, stacks, and category placements.
+ * Always starts with UI/UX Design Community (index 0) and rotates every 15s across active ads.
  */
 export const CommunityAdBanner: React.FC<CommunityAdBannerProps> = ({
   variant = 'row',
   badge = 'COMMUNITY SPOTLIGHT',
   activeAd,
+  ads,
 }) => {
+  const rotationList = ads && ads.length > 0 ? ads : activeAd ? [activeAd] : DEMO_SAMPLE_ADS;
+  const [rotationIdx, setRotationIdx] = useState(0);
+
+  useEffect(() => {
+    setRotationIdx(0);
+  }, [rotationList.length]);
+
+  useEffect(() => {
+    if (activeAd === null || rotationList.length <= 1) return;
+    const timer = window.setInterval(() => {
+      setRotationIdx((prev) => (prev + 1) % rotationList.length);
+    }, 15_000);
+    return () => window.clearInterval(timer);
+  }, [activeAd, rotationList.length]);
+
   if (activeAd === null) {
     return null;
   }
 
-  const brandName = activeAd?.brandName || UIUX_COMMUNITY_AD.brandName;
-  const description = activeAd?.headline || UIUX_COMMUNITY_AD.description;
-  const ctaText = activeAd?.ctaText || UIUX_COMMUNITY_AD.ctaText;
-  const rawUrl = activeAd?.url || UIUX_COMMUNITY_AD.url;
+  const currentAd = activeAd ?? rotationList[rotationIdx % rotationList.length];
+  const brandName = currentAd?.brandName || UIUX_COMMUNITY_AD.brandName;
+  const description = currentAd?.headline || UIUX_COMMUNITY_AD.description;
+  const ctaText = currentAd?.ctaText || UIUX_COMMUNITY_AD.ctaText;
+  const rawUrl = currentAd?.url || UIUX_COMMUNITY_AD.url;
   const url = rawUrl.startsWith('http') ? rawUrl : `https://${rawUrl}`;
 
   const dayProgress = getAdDayProgress({
-    id: activeAd?.id,
-    spot: activeAd?.spot || 'subpage',
-    weekLabel: activeAd?.weekLabel,
-    startDate: activeAd?.startDate || UIUX_COMMUNITY_AD.startDate,
-    durationDays: activeAd?.durationDays || UIUX_COMMUNITY_AD.durationDays,
+    id: currentAd?.id,
+    spot: currentAd?.spot || 'subpage',
+    weekLabel: currentAd?.weekLabel,
+    startDate: currentAd?.startDate || UIUX_COMMUNITY_AD.startDate,
+    durationDays: currentAd?.durationDays || UIUX_COMMUNITY_AD.durationDays,
   });
 
   if (variant === 'compact') {

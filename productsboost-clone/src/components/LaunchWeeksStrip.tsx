@@ -21,7 +21,7 @@ export const LaunchWeeksStrip: React.FC<LaunchWeeksStripProps> = ({
   const tabs: { id: DailyFeedMode; label: string; dot?: boolean }[] = [
     { id: 'all', label: `All (${totalCount})` },
     { id: 'today', label: `Today (+${todayCount})`, dot: true },
-    { id: 'top', label: 'Top voted' },
+    { id: 'top', label: 'Featured' },
     { id: 'freemium', label: 'Free & Freemium' },
   ];
 

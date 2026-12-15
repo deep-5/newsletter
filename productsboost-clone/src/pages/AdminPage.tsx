@@ -201,7 +201,6 @@ interface AdminPageProps {
   onAddPayment: (payment: PaymentRecord) => void;
   onUpdatePaymentStatus: (id: string, status: PaymentRecord['status']) => void;
   onDeletePayment?: (id: string) => void;
-  onSeedAllVotes?: () => number;
   onAddSubscriber: (sub: NewsletterSubscriber) => void;
   onRemoveSubscriber: (id: string) => void;
   onUpdateSiteSettings: (patch: Partial<SiteSettings>) => void;
@@ -255,7 +254,6 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   onAddPayment,
   onUpdatePaymentStatus,
   onDeletePayment,
-  onSeedAllVotes,
   onAddSubscriber,
   onRemoveSubscriber,
   onUpdateSiteSettings,
@@ -478,10 +476,6 @@ export const AdminPage: React.FC<AdminPageProps> = ({
     [payments]
   );
 
-  const totalVotes = useMemo(
-    () => products.reduce((s, p) => s + p.votes, 0),
-    [products]
-  );
   const totalVisits = useMemo(
     () => products.reduce((s, p) => s + p.visits, 0),
     [products]
@@ -506,8 +500,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({
     [products]
   );
 
-  const topVotedTools = useMemo(
-    () => [...products].sort((a, b) => b.votes - a.votes).slice(0, 8),
+  const featuredTools = useMemo(
+    () =>
+      [...products]
+        .filter((p) => p.boosted || p.verified)
+        .sort((a, b) => Number(Boolean(b.boosted)) - Number(Boolean(a.boosted)))
+        .slice(0, 8),
     [products]
   );
 
@@ -627,7 +625,6 @@ export const AdminPage: React.FC<AdminPageProps> = ({
       category: editingTool.category,
       pricing: editingTool.pricing,
       url: editingTool.url,
-      votes: Math.max(0, Number(editingTool.votes || 0)),
       visits: Math.max(0, Number(editingTool.visits || 0)),
       boosted: editingTool.boosted,
       verified: editingTool.verified,
@@ -1207,7 +1204,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                     ${paidRevenueUsd.toFixed(2)}
                   </div>
                   <div className="text-[11px] text-muted mt-0.5">
-                    ${pendingRevenueUsd.toFixed(2)} pending · {totalVotes} votes · {totalVisits} clicks
+                    ${pendingRevenueUsd.toFixed(2)} pending · {boostedCount} featured · {totalVisits} clicks
                   </div>
                 </div>
               </div>
@@ -1494,18 +1491,6 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                     Showing {Math.min(visibleTools, filteredTools.length)} of {filteredTools.length} tools
                   </span>
                   <div className="flex items-center gap-3">
-                    {onSeedAllVotes && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const updated = onSeedAllVotes();
-                          flashNotice(`Seeded realistic votes across ${updated} tools!`);
-                        }}
-                        className="rounded-lg bg-[#D2F801] text-[#161616] px-2.5 py-1 text-[11px] font-bold hover:brightness-95"
-                      >
-                        Seed Votes (All Tools)
-                      </button>
-                    )}
                     <button
                       type="button"
                       onClick={() => {
@@ -1569,7 +1554,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                               )}
                             </div>
                             <div className="text-[11.5px] text-muted truncate">
-                              {tool.category} · {tool.domain} · {tool.launchedAt} · {tool.votes} votes
+                              {tool.category} · {tool.domain} · {tool.launchedAt}
                             </div>
                           </div>
                         </div>
@@ -2346,7 +2331,13 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                       capacity: 2,
                     },
                   ]).map((loc) => {
-                    const running = activeApprovedAds.filter((a) => a.spot === loc.spot);
+                    const spotMatches = activeApprovedAds.filter((a) => a.spot === loc.spot);
+                    const running =
+                      spotMatches.length > 0
+                        ? spotMatches
+                        : loc.spot === 'featured'
+                          ? activeApprovedAds.slice(0, 1)
+                          : activeApprovedAds;
                     const openCount = Math.max(0, loc.capacity - running.length);
                     return (
                       <div key={loc.spot} className="rounded-xl border border-line bg-sunk/40 p-4 space-y-2.5">
@@ -2368,9 +2359,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
 
                         {running.length === 0 ? (
                           <div className="rounded-lg border border-dashed border-line bg-surface px-3 py-2 text-[11.5px] text-muted">
-                            {loc.spot === 'floating'
-                              ? 'No paid floating sponsor active — automatically rotating verified directory tools every 15s.'
-                              : 'Slot is currently OPEN ("Your ad here" placeholder shown on site).'}
+                            Slot is currently OPEN (&quot;Your ad here&quot; placeholder shown on site).
                           </div>
                         ) : (
                           <div className="space-y-2">
@@ -2676,12 +2665,14 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                 </div>
 
                 <div className="rounded-2xl border border-line bg-surface p-4 space-y-3">
-                  <div className="text-[14px] font-bold text-ink">Top Upvoted Tools</div>
+                  <div className="text-[14px] font-bold text-ink">Featured &amp; Verified Tools</div>
                   <div className="space-y-2">
-                    {topVotedTools.map((t) => (
+                    {featuredTools.map((t) => (
                       <div key={t.id} className="flex items-center justify-between text-[12px]">
                         <span className="font-medium text-ink truncate pr-2">{t.name}</span>
-                        <span className="text-muted tabular-nums shrink-0">{t.votes} votes</span>
+                        <span className="text-muted shrink-0">
+                          {t.boosted ? 'Featured' : 'Verified'}
+                        </span>
                       </div>
                     ))}
                   </div>
@@ -3072,31 +3063,17 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                 <option value="Paid">Paid</option>
               </select>
             </div>
-            <div className="grid grid-cols-2 gap-2.5">
-              <div>
-                <label className="block text-[11px] font-medium text-muted mb-1">Votes</label>
-                <input
-                  type="number"
-                  min={0}
-                  value={editingTool.votes}
-                  onChange={(e) =>
-                    setEditingTool({ ...editingTool, votes: Math.max(0, parseInt(e.target.value || '0', 10) || 0) })
-                  }
-                  className="w-full h-10 rounded-xl border border-line bg-surface px-3 text-[12.5px] text-ink"
-                />
-              </div>
-              <div>
-                <label className="block text-[11px] font-medium text-muted mb-1">Outbound Visits</label>
-                <input
-                  type="number"
-                  min={0}
-                  value={editingTool.visits}
-                  onChange={(e) =>
-                    setEditingTool({ ...editingTool, visits: Math.max(0, parseInt(e.target.value || '0', 10) || 0) })
-                  }
-                  className="w-full h-10 rounded-xl border border-line bg-surface px-3 text-[12.5px] text-ink"
-                />
-              </div>
+            <div>
+              <label className="block text-[11px] font-medium text-muted mb-1">Outbound Visits</label>
+              <input
+                type="number"
+                min={0}
+                value={editingTool.visits}
+                onChange={(e) =>
+                  setEditingTool({ ...editingTool, visits: Math.max(0, parseInt(e.target.value || '0', 10) || 0) })
+                }
+                className="w-full h-10 rounded-xl border border-line bg-surface px-3 text-[12.5px] text-ink"
+              />
             </div>
             <div className="flex justify-end gap-2 pt-2">
               <button

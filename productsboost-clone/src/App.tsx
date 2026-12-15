@@ -171,14 +171,6 @@ export default function App() {
       return ov ? { ...withStats, ...ov } : withStats;
     });
   });
-  const [votedIds, setVotedIds] = useState<string[]>(() => {
-    try {
-      const saved = localStorage.getItem('pb_votes');
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
   const [savedIds, setSavedIds] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem('pb_saved_ids');
@@ -223,29 +215,16 @@ export default function App() {
   const [visibleCount, setVisibleCount] = useState(30);
   const [selectedBoardCategory, setSelectedBoardCategory] = useState('All');
   const [pricingFilter, setPricingFilter] = useState<'All' | 'Freemium' | 'Saved'>('All');
-  const [sortMode, setSortMode] = useState<'default' | 'votes' | 'az'>('default');
+  const [sortMode, setSortMode] = useState<'default' | 'az'>('default');
   const [boardQuery, setBoardQuery] = useState('');
   const [statsOpen, setStatsOpen] = useState(false);
   const [prefillSubmitUrl, setPrefillSubmitUrl] = useState('');
   const [bookedAds, setBookedAds] = useState<BookedAd[]>(() => {
     try {
-      const saved = localStorage.getItem('pb_ads_v5');
+      const saved = localStorage.getItem('pb_ads_v6');
       if (saved !== null) {
         const parsed = JSON.parse(saved) as BookedAd[];
         if (Array.isArray(parsed)) {
-          // One-time sync so older browser storage also includes new default subpage/floating demo slots unless deleted
-          const migrated = localStorage.getItem('pb_ads_migrated_v2');
-          if (!migrated) {
-            const delSet = new Set<string>(
-              JSON.parse(localStorage.getItem('pb_admin_deleted_ad_ids') || '[]')
-            );
-            const existingIds = new Set(parsed.map((a) => a.id));
-            const extras = DEMO_SAMPLE_ADS.filter(
-              (d) => !existingIds.has(d.id) && !delSet.has(d.id)
-            );
-            localStorage.setItem('pb_ads_migrated_v2', '1');
-            return [...parsed, ...extras];
-          }
           return parsed;
         }
       }
@@ -382,7 +361,7 @@ export default function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem('pb_ads_v5', JSON.stringify(bookedAds));
+      localStorage.setItem('pb_ads_v6', JSON.stringify(bookedAds));
     } catch {
       // ignore storage error
     }
@@ -551,10 +530,6 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    localStorage.setItem('pb_votes', JSON.stringify(votedIds));
-  }, [votedIds]);
-
-  useEffect(() => {
     try {
       localStorage.setItem('pb_saved_ids', JSON.stringify(savedIds));
     } catch {
@@ -595,21 +570,6 @@ export default function App() {
     } catch {
       // ignore storage failure
     }
-  };
-
-  const handleToggleVote = (id: string) => {
-    const alreadyVoted = votedIds.includes(id);
-    setVotedIds((prev) =>
-      alreadyVoted ? prev.filter((item) => item !== id) : [...prev, id]
-    );
-    setProducts((prev) =>
-      prev.map((p) => {
-        if (p.id !== id) return p;
-        const nextVotes = Math.max(0, p.votes + (alreadyVoted ? -1 : 1));
-        saveToolStat(id, nextVotes, p.visits);
-        return { ...p, votes: nextVotes };
-      })
-    );
   };
 
   const handleTrackVisit = (id: string) => {
@@ -714,20 +674,30 @@ export default function App() {
     }
 
     if (Array.isArray(adRows) && adRows.length > 0) {
+      const LEGACY_REMOVED_AD_IDS = new Set([
+        'demo-sidebar-2',
+        'uiux-featured-spot',
+        'uiux-sidebar-spot-1',
+        'uiux-subpage-spot',
+        'uiux-floating-spot',
+      ]);
       const delAds = (() => {
         try { return new Set<string>(JSON.parse(localStorage.getItem('pb_admin_deleted_ad_ids') || '[]')); } catch { return new Set<string>(); }
       })();
-      setBookedAds(
-        adRows
-          .filter((r) => !delAds.has(String(r.id)))
-          .map((r) => ({
+      const filteredRemoteAds = adRows
+        .filter((r) => {
+          const id = String(r.id);
+          const url = String(r.url || '').toLowerCase();
+          return !delAds.has(id) && !LEGACY_REMOVED_AD_IDS.has(id) && !url.includes('perplexity.ai');
+        })
+        .map((r) => ({
           id: String(r.id),
           spot: (r.spot as BookedAd['spot']) || 'sidebar',
           brandName: String(r.brand_name || ''),
           headline: String(r.headline || ''),
           url: String(r.url || ''),
           ctaText: String(r.cta_text || 'Try now'),
-          weekLabel: String(r.week_label || '7 Days'),
+          weekLabel: String(r.week_label || '30 Days'),
           startDate: r.start_date ? String(r.start_date) : undefined,
           durationDays: r.duration_days ? Number(r.duration_days) : undefined,
           bannerUrl: r.banner_url ? String(r.banner_url) : undefined,
@@ -735,8 +705,10 @@ export default function App() {
           status: (r.status as BookedAd['status']) || 'approved',
           rejectionReason: r.rejection_reason ? String(r.rejection_reason) : undefined,
           createdAt: r.created_at ? String(r.created_at) : undefined,
-        }))
-      );
+        }));
+      if (filteredRemoteAds.length > 0) {
+        setBookedAds(filteredRemoteAds);
+      }
     }
 
     if (Array.isArray(logRows) && logRows.length > 0) {
@@ -1161,9 +1133,9 @@ export default function App() {
 
     if (feedMode === 'top') {
       return [...base].sort((a, b) => {
-        if (b.votes !== a.votes) return b.votes - a.votes;
         if (Boolean(b.boosted) !== Boolean(a.boosted)) return b.boosted ? 1 : -1;
-        return 0;
+        if (Boolean(b.verified) !== Boolean(a.verified)) return b.verified ? 1 : -1;
+        return b.visits - a.visits;
       });
     }
 
@@ -1175,8 +1147,8 @@ export default function App() {
     });
   }, [publicProducts, feedMode, latestLaunchDate]);
 
-  const totalVotes = useMemo(
-    () => publicProducts.reduce((sum, p) => sum + p.votes, 0),
+  const totalFeatured = useMemo(
+    () => publicProducts.filter((p) => p.boosted || p.verified).length,
     [publicProducts]
   );
 
@@ -1221,14 +1193,12 @@ export default function App() {
         <ProductDetailPage
           product={detailProduct}
           allProducts={publicProducts}
-          votedIds={votedIds}
           savedIds={savedIds}
           compareIds={compareIds}
           reviews={reviews}
           userEmail={userEmail}
-          hasVoted={votedIds.includes(detailProduct.id)}
           isSaved={savedIds.includes(detailProduct.id)}
-          onToggleVote={handleToggleVote}
+          ads={activePublicAds}
           onToggleSave={handleToggleSave}
           onToggleCompare={handleToggleCompare}
           onAddReview={handleAddReview}
@@ -1240,7 +1210,7 @@ export default function App() {
     }
 
     if (route === '/alternatives' || route.startsWith('/alternatives/')) {
-      return <AlternativesPage currentRoute={route} onNavigate={navigate} />;
+      return <AlternativesPage currentRoute={route} onNavigate={navigate} ads={activePublicAds} />;
     }
 
     switch (route) {
@@ -1250,10 +1220,8 @@ export default function App() {
         return (
           <LeaderboardPage
             products={publicProducts}
-            votedIds={votedIds}
             savedIds={savedIds}
             compareIds={compareIds}
-            onToggleVote={handleToggleVote}
             onToggleSave={handleToggleSave}
             onToggleCompare={handleToggleCompare}
             onTrackVisit={handleTrackVisit}
@@ -1266,6 +1234,7 @@ export default function App() {
             products={publicProducts}
             savedIds={savedIds}
             compareIds={compareIds}
+            ads={activePublicAds}
             onToggleSave={handleToggleSave}
             onToggleCompare={handleToggleCompare}
             onSetCompareIds={setCompareIds}
@@ -1278,12 +1247,10 @@ export default function App() {
           <ToolComparePage
             products={publicProducts}
             compareIds={compareIds}
-            votedIds={votedIds}
             savedIds={savedIds}
             reviews={reviews}
             onToggleCompare={handleToggleCompare}
             onSetCompareIds={setCompareIds}
-            onToggleVote={handleToggleVote}
             onToggleSave={handleToggleSave}
             onTrackVisit={handleTrackVisit}
             onNavigate={navigate}
@@ -1291,7 +1258,7 @@ export default function App() {
         );
       case '/categories':
       case '/search':
-        return <SearchPage products={publicProducts} onNavigate={navigate} />;
+        return <SearchPage products={publicProducts} onNavigate={navigate} ads={activePublicAds} />;
       case '/pricing':
         return (
           <PricingPage
@@ -1412,7 +1379,7 @@ export default function App() {
               {statsOpen && (
                 <StatsTrafficCard
                   weekInfo={activeWeekInfo}
-                  totalVotes={totalVotes}
+                  totalFeatured={totalFeatured}
                   totalProducts={Math.max(publicProducts.length, TOTAL_ALTERN_COUNT)}
                   totalVisits={totalVisits}
                   totalCategories={Math.max(liveCategoryCount, PRODUCT_CATEGORIES.length - 1)}
@@ -1566,12 +1533,11 @@ export default function App() {
                     aria-label="Sort week products"
                     value={sortMode}
                     onChange={(e) =>
-                      setSortMode(e.target.value as 'default' | 'votes' | 'az')
+                      setSortMode(e.target.value as 'default' | 'az')
                     }
                     className="rounded-lg border border-line bg-surface px-2.5 py-1 text-[11.5px] font-medium text-ink focus:outline-none"
                   >
                     <option value="default">Sort: Featured</option>
-                    <option value="votes">Sort: Most upvoted</option>
                     <option value="az">Sort: A – Z</option>
                   </select>
                 </div>
@@ -1607,11 +1573,9 @@ export default function App() {
                           )
                         : categoryList.filter((p) => savedIds.includes(p.id));
                   const displayList =
-                    sortMode === 'votes'
-                      ? [...pricingList].sort((a, b) => b.votes - a.votes)
-                      : sortMode === 'az'
-                        ? [...pricingList].sort((a, b) => a.name.localeCompare(b.name))
-                        : pricingList;
+                    sortMode === 'az'
+                      ? [...pricingList].sort((a, b) => a.name.localeCompare(b.name))
+                      : pricingList;
                   const pagedList = displayList.slice(0, visibleCount);
                   const showFeedAd =
                     !q &&
@@ -1645,11 +1609,11 @@ export default function App() {
                   }
                   return (
                     <div className="space-y-4">
-                      {showFeedAd && (
+                      {showFeedAd && activePublicAds.length > 0 && (
                         <CommunityAdBanner
                           variant="compact"
                           badge="FEATURED COMMUNITY"
-                          activeAd={activePublicAds.find((a) => a.spot === 'subpage') ?? null}
+                          ads={activePublicAds}
                         />
                       )}
                       <ol className="space-y-3">
@@ -1660,10 +1624,8 @@ export default function App() {
                               <LaunchRowCard
                                 product={product}
                                 rank={rank}
-                                hasVoted={votedIds.includes(product.id)}
                                 isSaved={savedIds.includes(product.id)}
                                 isCompared={compareIds.includes(product.id)}
-                                onToggleVote={handleToggleVote}
                                 onToggleSave={handleToggleSave}
                                 onToggleCompare={handleToggleCompare}
                                 onNavigate={navigate}
@@ -1677,7 +1639,7 @@ export default function App() {
                               {showFeedAd && rank === 3 && (
                                 <FeaturedSpotAd
                                   onNavigate={navigate}
-                                  activeAd={activePublicAds.find((a) => a.spot === 'featured')}
+                                  activeAd={activePublicAds.find((a) => a.spot === 'featured') ?? activePublicAds[0]}
                                 />
                               )}
                             </React.Fragment>
@@ -1686,7 +1648,7 @@ export default function App() {
                         {showFeedAd && pagedList.length < 3 && (
                           <FeaturedSpotAd
                             onNavigate={navigate}
-                            activeAd={activePublicAds.find((a) => a.spot === 'featured')}
+                            activeAd={activePublicAds.find((a) => a.spot === 'featured') ?? activePublicAds[0]}
                           />
                         )}
                       </ol>
@@ -1729,7 +1691,7 @@ export default function App() {
               <RightSidebar
                 onNavigate={navigate}
                 embedded
-                sidebarAds={activePublicAds.filter((a) => a.spot === 'sidebar')}
+                sidebarAds={activePublicAds}
                 onSubscribeNewsletter={handleSubscribeNewsletter}
               />
             </div>
@@ -2050,37 +2012,6 @@ export default function App() {
           appendAuditLog('ADMIN_DELETE_PAYMENT', id, 'Deleted payment record');
           void supabaseDeleteRow('payments', 'id', id);
         }}
-        onSeedAllVotes={() => {
-          let count = 0;
-          const stats: Record<string, { votes: number; visits: number }> = {};
-          setProducts((prev) =>
-            prev.map((p, idx) => {
-              let h = 0x811c9dc5;
-              const key = `${p.id}:${idx}`;
-              for (let i = 0; i < key.length; i++) {
-                h ^= key.charCodeAt(i);
-                h = Math.imul(h, 0x01000193) >>> 0;
-              }
-              const isPopular = Boolean(p.boosted) || Boolean(p.verified) || idx < 12;
-              const seededVotes = p.boosted
-                ? 14 + (h % 12)
-                : isPopular
-                  ? h % 26
-                  : h % 20;
-              const seededVisits = p.boosted ? 6 + (h % 5) : seededVotes === 0 ? h % 3 : 2 + (h % 6);
-              count++;
-              stats[p.id] = { votes: seededVotes, visits: seededVisits };
-              return { ...p, votes: seededVotes, visits: seededVisits };
-            })
-          );
-          try {
-            localStorage.setItem('pb_tool_stats', JSON.stringify(stats));
-          } catch {
-            // ignore
-          }
-          appendAuditLog('ADMIN_SEED_VOTES', 'all_tools', `Set varied 0-19 / 0-25 votes across ${count} tools`);
-          return count;
-        }}
         onAddSubscriber={(sub) => {
           setSubscribers((prev) => [sub, ...prev.filter((s) => s.email !== sub.email)]);
           appendAuditLog('ADMIN_ADD_SUBSCRIBER', sub.email, `Source: ${sub.source}`);
@@ -2185,7 +2116,7 @@ export default function App() {
         {/* Column 3: Right Sidebar */}
         <RightSidebar
           onNavigate={navigate}
-          sidebarAds={activePublicAds.filter((a) => a.spot === 'sidebar')}
+          sidebarAds={activePublicAds}
           onSubscribeNewsletter={handleSubscribeNewsletter}
         />
       </div>

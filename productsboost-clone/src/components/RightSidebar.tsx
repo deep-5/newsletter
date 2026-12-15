@@ -29,7 +29,7 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
 
   const handleShareWinners = () => {
     if (!lastWeek || !first || !second || !third) return;
-    const text = `Last week's top launches on AIRABoost (${lastWeek.dateRange}): #1 ${first.name} (${first.votes} votes), #2 ${second.name}, #3 ${third.name}`;
+    const text = `Last week's top launches on AIRABoost (${lastWeek.dateRange}): #1 ${first.name}, #2 ${second.name}, #3 ${third.name}`;
     navigator.clipboard?.writeText(text).catch(() => {});
     setSharedCopied(true);
     setTimeout(() => setSharedCopied(false), 2000);
@@ -315,10 +315,10 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
               <div className="flex items-center justify-between pt-0.5">
                 <span className="inline-flex items-center gap-1 text-[11px] text-muted">
                   <Trophy className="w-3 h-3 text-gold" />
-                  Most upvoted
+                  Featured #1 Pick
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-md bg-gold px-2 py-0.5 text-[11px] font-bold text-[#1a1200] tabular-nums">
-                  ^ {first.votes}
+                  #1
                 </span>
               </div>
             </div>
@@ -356,10 +356,6 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
                   </div>
                   <div className="text-[12px] font-semibold text-ink truncate mt-0.5">
                     {item.name}
-                  </div>
-
-                  <div className="mt-2 inline-flex items-center gap-1 rounded-md border border-line bg-sunk px-2 py-0.5 text-[11px] font-semibold text-ink tabular-nums">
-                    ^ {item.votes}
                   </div>
                 </div>
               ))}
