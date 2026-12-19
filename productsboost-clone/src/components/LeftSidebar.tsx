@@ -1,13 +1,10 @@
 import React, { useState } from 'react';
 import {
   Rocket,
-  Award,
   LayoutGrid,
   ArrowLeftRight,
   Layers,
   GitCompare,
-  CreditCard,
-  Radio,
   Info,
   PlusSquare,
   FolderKanban,
@@ -28,14 +25,11 @@ interface LeftSidebarProps {
 
 const EXPLORE_ITEMS: { label: string; route: RoutePath; icon: LucideIcon }[] = [
   { label: 'Daily feed', route: '/', icon: Rocket },
-  { label: 'Hall of fame', route: '/leaderboard', icon: Award },
   { label: 'AI Stacks', route: '/stacks', icon: Layers },
   { label: 'Compare tools', route: '/compare', icon: GitCompare },
   { label: 'Categories', route: '/categories', icon: LayoutGrid },
   { label: 'Alternatives', route: '/alternatives', icon: ArrowLeftRight },
   { label: 'Claude Skills', route: '/skills', icon: Sparkles },
-  { label: 'Pricing', route: '/pricing', icon: CreditCard },
-  { label: 'Advertise', route: '/sponsor', icon: Radio },
   { label: 'About AIRABoost', route: '/about', icon: Info },
 ];
 

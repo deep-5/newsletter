@@ -59,7 +59,7 @@ export const FloatingSponsorAd: React.FC<FloatingSponsorAdProps> = ({
 
     for (const ad of prioritized) {
       if (!ad.brandName || !ad.url || ad.id === 'default-airaboost-spotlight') continue;
-      const key = ad.brandName.trim().toLowerCase();
+      const key = `${ad.brandName.trim().toLowerCase()}|${ad.url.trim().toLowerCase()}`;
       if (seen.has(key)) continue;
       seen.add(key);
       const dayProgress = getAdDayProgress(ad);
@@ -92,13 +92,12 @@ export const FloatingSponsorAd: React.FC<FloatingSponsorAdProps> = ({
     setImgFailed(false);
   }, [activeAd?.id]);
 
-  // Keep Admin Console, auth, and sponsor checkout focused without floating overlay
+  // Keep Admin Console and auth focused without floating overlay
   if (
     dismissed ||
     !activeAd ||
     currentRoute === '/admin' ||
-    currentRoute === '/login' ||
-    currentRoute === '/sponsor'
+    currentRoute === '/login'
   ) {
     return null;
   }
@@ -213,14 +212,7 @@ export const FloatingSponsorAd: React.FC<FloatingSponsorAdProps> = ({
               <span className="rounded bg-sunk border border-line px-1.5 py-0.5 text-[9.5px] font-bold text-ink tabular-nums">
                 {activeAd.dayBadge}
               </span>
-              <span
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  onNavigate('/sponsor');
-                }}
-                className="text-faint hover:text-ink transition-colors cursor-pointer tabular-nums"
-              >
+              <span className="text-faint tabular-nums">
                 {safeIndex + 1}/{playlist.length}
               </span>
             </div>

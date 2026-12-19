@@ -2359,7 +2359,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
 
                         {running.length === 0 ? (
                           <div className="rounded-lg border border-dashed border-line bg-surface px-3 py-2 text-[11.5px] text-muted">
-                            Slot is currently OPEN (&quot;Your ad here&quot; placeholder shown on site).
+                            Slot is currently OPEN.
                           </div>
                         ) : (
                           <div className="space-y-2">

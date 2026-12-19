@@ -258,13 +258,6 @@ export const SubmitPage: React.FC<{
                 Sign in to submit
               </button>
             )}
-            <button
-              type="button"
-              onClick={() => onNavigate('/pricing')}
-              className="text-[12.5px] text-muted hover:text-ink ml-auto"
-            >
-              See pricing →
-            </button>
           </div>
         </form>
       )}

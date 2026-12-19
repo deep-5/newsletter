@@ -13,7 +13,7 @@ export const AiraBoostLogo: React.FC<{
     className={`rounded-[9px] bg-white border border-line overflow-hidden flex items-center justify-center shrink-0 shadow-2xs ${className}`}
   >
     <img
-      src="/aira-logo.jpg"
+      src="/aira-logo.png"
       alt="AIRABoost logo"
       className="w-full h-full object-contain"
     />

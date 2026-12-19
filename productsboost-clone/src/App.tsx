@@ -39,12 +39,9 @@ import { FeaturedSpotAd } from './components/FeaturedSpotAd';
 import { CommunityAdBanner } from './components/CommunityAdBanner';
 import { FloatingSponsorAd } from './components/FloatingSponsorAd';
 import { SearchModal } from './components/SearchModal';
-import { PricingPage } from './pages/PricingPage';
-import { SponsorPage } from './pages/SponsorPage';
 import { AboutPage } from './pages/AboutPage';
 import { AdminPage } from './pages/AdminPage';
 import {
-  LeaderboardPage,
   SearchPage,
   ProductDetailPage,
 } from './pages/ExplorePages';
@@ -63,21 +60,17 @@ import {
 
 const VALID_STATIC_ROUTES: RoutePath[] = [
   '/',
-  '/leaderboard',
   '/categories',
   '/stacks',
   '/compare',
   '/search',
   '/alternatives',
   '/skills',
-  '/pricing',
-  '/sponsor',
   '/submit',
   '/dashboard',
   '/admin',
   '/login',
   '/about',
-  '/boost-your-product',
   '/privacy',
   '/terms',
   '/cookies',
@@ -221,7 +214,7 @@ export default function App() {
   const [prefillSubmitUrl, setPrefillSubmitUrl] = useState('');
   const [bookedAds, setBookedAds] = useState<BookedAd[]>(() => {
     try {
-      const saved = localStorage.getItem('pb_ads_v6');
+      const saved = localStorage.getItem('pb_ads_v7');
       if (saved !== null) {
         const parsed = JSON.parse(saved) as BookedAd[];
         if (Array.isArray(parsed)) {
@@ -361,7 +354,7 @@ export default function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem('pb_ads_v6', JSON.stringify(bookedAds));
+      localStorage.setItem('pb_ads_v7', JSON.stringify(bookedAds));
     } catch {
       // ignore storage error
     }
@@ -680,6 +673,7 @@ export default function App() {
         'uiux-sidebar-spot-1',
         'uiux-subpage-spot',
         'uiux-floating-spot',
+        'courses-hub-free',
       ]);
       const delAds = (() => {
         try { return new Set<string>(JSON.parse(localStorage.getItem('pb_admin_deleted_ad_ids') || '[]')); } catch { return new Set<string>(); }
@@ -688,7 +682,12 @@ export default function App() {
         .filter((r) => {
           const id = String(r.id);
           const url = String(r.url || '').toLowerCase();
-          return !delAds.has(id) && !LEGACY_REMOVED_AD_IDS.has(id) && !url.includes('perplexity.ai');
+          return (
+            !delAds.has(id) &&
+            !LEGACY_REMOVED_AD_IDS.has(id) &&
+            !url.includes('perplexity.ai') &&
+            !url.includes('t.me/courseshub_6')
+          );
         })
         .map((r) => ({
           id: String(r.id),
@@ -860,70 +859,6 @@ export default function App() {
       cleanEmail
     );
     return { ok: true };
-  };
-
-  const handleBookAd = (ad: BookedAd) => {
-    const preparedAd: BookedAd = {
-      ...ad,
-      status: ad.status || 'pending',
-      createdAt: ad.createdAt || new Date().toISOString(),
-    };
-    setBookedAds((prev) => [preparedAd, ...prev]);
-    const priceBySpot: Record<BookedAd['spot'], number> = {
-      featured: siteSettings.featuredAdPriceUsd,
-      floating: siteSettings.floatingAdPriceUsd,
-      sidebar: siteSettings.sidebarAdPriceUsd,
-      subpage: siteSettings.subpageAdPriceUsd,
-    };
-    const planBySpot: Record<BookedAd['spot'], PaymentRecord['plan']> = {
-      featured: 'featured_ad',
-      floating: 'floating_ad',
-      sidebar: 'sidebar_ad',
-      subpage: 'subpage_ad',
-    };
-    const amount = priceBySpot[ad.spot];
-    const pay: PaymentRecord = {
-      id: `pay-${Date.now()}`,
-      orderNumber: `AB-${Date.now().toString().slice(-6)}`,
-      userEmail: ad.ownerEmail || userEmail || 'sponsor@unknown.com',
-      plan: planBySpot[ad.spot],
-      itemLabel: `${ad.brandName} (${ad.weekLabel})`,
-      amountUsd: amount,
-      status: 'pending',
-      gateway: 'checkout_pending',
-      createdAt: new Date().toISOString(),
-    };
-    setPayments((prev) => [pay, ...prev]);
-    appendAuditLog(
-      'AD_BOOKED',
-      ad.brandName,
-      `${ad.spot} slot (${ad.weekLabel}) — $${amount} [${preparedAd.status}]`,
-      pay.userEmail
-    );
-    void supabaseUpsertRow('booked_ads', {
-      id: preparedAd.id,
-      spot: preparedAd.spot,
-      brand_name: preparedAd.brandName,
-      headline: preparedAd.headline,
-      url: preparedAd.url,
-      cta_text: preparedAd.ctaText,
-      week_label: preparedAd.weekLabel,
-      start_date: preparedAd.startDate || getTodayDateIST(),
-      duration_days: preparedAd.durationDays || (preparedAd.spot === 'floating' ? 30 : 7),
-      banner_url: preparedAd.bannerUrl || null,
-      owner_email: pay.userEmail,
-      status: preparedAd.status,
-    });
-    void supabaseUpsertRow('payments', {
-      id: pay.id,
-      order_number: pay.orderNumber,
-      user_email: pay.userEmail,
-      plan: pay.plan,
-      item_label: pay.itemLabel,
-      amount_usd: pay.amountUsd,
-      status: pay.status,
-      gateway: pay.gateway,
-    });
   };
 
   const handleSubscribeNewsletter = (
@@ -1216,18 +1151,6 @@ export default function App() {
     switch (route) {
       case '/skills':
         return <ClaudeSkillsPage />;
-      case '/leaderboard':
-        return (
-          <LeaderboardPage
-            products={publicProducts}
-            savedIds={savedIds}
-            compareIds={compareIds}
-            onToggleSave={handleToggleSave}
-            onToggleCompare={handleToggleCompare}
-            onTrackVisit={handleTrackVisit}
-            onNavigate={navigate}
-          />
-        );
       case '/stacks':
         return (
           <AiStacksPage
@@ -1259,32 +1182,6 @@ export default function App() {
       case '/categories':
       case '/search':
         return <SearchPage products={publicProducts} onNavigate={navigate} ads={activePublicAds} />;
-      case '/pricing':
-        return (
-          <PricingPage
-            onNavigate={navigate}
-            featuredPriceUsd={siteSettings.featuredAdPriceUsd}
-            sidebarPriceUsd={siteSettings.sidebarAdPriceUsd}
-            floatingPriceUsd={siteSettings.floatingAdPriceUsd}
-            subpagePriceUsd={siteSettings.subpageAdPriceUsd}
-          />
-        );
-      case '/sponsor':
-        return (
-          <SponsorPage
-            openSidebarSlots={Math.max(
-              0,
-              4 - activePublicAds.filter((a) => a.spot === 'sidebar').length
-            )}
-            onNavigate={navigate}
-            onBookAd={handleBookAd}
-            userEmail={userEmail}
-            featuredPriceUsd={siteSettings.featuredAdPriceUsd}
-            sidebarPriceUsd={siteSettings.sidebarAdPriceUsd}
-            floatingPriceUsd={siteSettings.floatingAdPriceUsd}
-            subpagePriceUsd={siteSettings.subpageAdPriceUsd}
-          />
-        );
       case '/submit':
         return (
           <SubmitPage
@@ -1328,8 +1225,6 @@ export default function App() {
             onNavigate={navigate}
           />
         );
-      case '/boost-your-product':
-        return <PricingPage onNavigate={navigate} />;
       case '/privacy':
       case '/terms':
       case '/cookies':
